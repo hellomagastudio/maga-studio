@@ -18,7 +18,7 @@ export function workIndex(ctx) {
     .join('');
 
   const body = `
-<section class="page-hero container">
+<section class="page-hero page-hero--band page-hero--lila container">
   <p class="label reveal">Selected work — ${all.length} proyectos</p>
   <h1 class="page-hero__title reveal">Proyectos</h1>
   <p class="page-hero__lead reveal">Identidades, empaques, piezas digitales y contenido. Una selección del trabajo de Maga Studio, presentada como merece cada marca.</p>

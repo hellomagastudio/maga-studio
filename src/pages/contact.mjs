@@ -5,7 +5,7 @@ import { site } from '../data/site.mjs';
 
 export function contactPage(ctx) {
   const body = `
-<section class="contact container" aria-labelledby="contact-title">
+<div class="contact-band"><section class="contact container" aria-labelledby="contact-title">
   <div class="contact__intro">
     <p class="label reveal">Contacto</p>
     <h1 class="contact__title reveal" id="contact-title">¡Hagamos <em>magia</em> juntos!</h1>
@@ -56,7 +56,7 @@ export function contactPage(ctx) {
     <p class="form__status" role="status" aria-live="polite" data-form-status></p>
     <p class="form__note">Al enviar aceptas que usemos tus datos solo para responder a tu mensaje.</p>
   </form>
-</section>`;
+</section></div>`;
 
   return layout({
     title: 'Contacto',

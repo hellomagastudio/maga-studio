@@ -11,7 +11,7 @@ const tools = {
 
 export function aboutPage(ctx) {
   const body = `
-<section class="page-hero container about-hero">
+<section class="page-hero page-hero--band page-hero--soft container about-hero">
   <p class="label reveal">El estudio</p>
   <h1 class="page-hero__title reveal">Diseño con <em>alma</em>,<br>oficio y criterio</h1>
 </section>

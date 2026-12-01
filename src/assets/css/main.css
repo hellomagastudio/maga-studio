@@ -734,3 +734,48 @@ h1 em, h2 em, h3 em, .intro__statement em { font-family: var(--serif); font-styl
   .site-header, .menu, .cta, .marquee, .strip { display: none; }
   .js .reveal { opacity: 1; transform: none; }
 }
+
+/* ==========================================================================
+   Capa de color — campos de marca en la parte superior de cada página
+   ========================================================================== */
+/* Cabecera en vino, como en la identidad original */
+.site-header { background: var(--vino); color: var(--cream); }
+.site-header.is-scrolled { border-bottom-color: var(--line-light); }
+.site-header .logo { color: var(--cream); }
+.site-header .site-nav a { color: var(--cream); }
+.site-header__cta.btn { background: var(--lila); color: var(--vino); }
+.site-header__cta.btn:hover { background: var(--cream); }
+
+/* Hero del inicio sobre vino */
+.hero { background: var(--vino); color: var(--cream); }
+.hero__eyebrow { color: var(--lila); }
+.hero__loc .muted { color: rgba(243, 241, 234, 0.6); }
+.hero__title { color: var(--cream); }
+.hero__title em { color: var(--lila); }
+.hero__intro p { color: rgba(243, 241, 234, 0.86); }
+.hero__index { border-top-color: var(--line-light); }
+.hero__index a { border-bottom-color: var(--line-light); color: rgba(243, 241, 234, 0.62); }
+.hero__index .t { color: var(--cream); }
+.hero__index a.is-active, .hero__index a:hover { color: var(--cream); }
+.hero__index a.is-active .t { color: var(--lila); }
+
+/* Estudio (intro) en lila suave */
+.intro { background: var(--lila-soft); }
+.intro .facts__item { border-top-color: rgba(71, 37, 47, 0.25); }
+
+/* Héroes de páginas internas como bandas de color a todo el ancho */
+.page-hero--band { background: var(--band); box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax); margin-bottom: clamp(3rem, 6vw, 5rem); }
+.page-hero--lila { --band: var(--lila); }
+.page-hero--soft { --band: var(--lila-soft); }
+.page-hero--vino { --band: var(--vino); color: var(--cream); }
+.page-hero--vino .page-hero__title { color: var(--cream); }
+.page-hero--vino .page-hero__title em { color: var(--lila); }
+.page-hero--vino .label { color: var(--lila); }
+.page-hero--vino .toc a { border-top-color: var(--line-light); }
+.page-hero--vino .toc a span { color: rgba(243, 241, 234, 0.6); }
+.page-hero--vino .toc a:hover { color: var(--lila); }
+.page-hero--lila .filters, .page-hero--lila + .work-index .filters { border-bottom-color: rgba(71, 37, 47, 0.3); }
+.contact-band { background: var(--lila-soft); }
+.contact-band .form { background: var(--cream); }
+/* Terracota más profunda sobre lila suave para mantener contraste AA */
+.intro .intro__statement em, .page-hero--soft .page-hero__title em, .contact-band .contact__title em { color: #a8402a; }

@@ -33,7 +33,7 @@ export function servicesPage(ctx) {
     .join('');
 
   const body = `
-<section class="page-hero container">
+<section class="page-hero page-hero--band page-hero--vino container">
   <p class="label reveal">Servicios</p>
   <h1 class="page-hero__title reveal">Cuatro formas de <em>hacer magia</em></h1>
   <p class="page-hero__lead reveal">Trabajamos cada disciplina por separado o como un sistema completo: de la identidad al empaque, del contenido a la pantalla.</p>

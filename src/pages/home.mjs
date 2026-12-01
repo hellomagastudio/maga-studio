@@ -34,13 +34,13 @@ export function home(ctx) {
       </figure>`,
         )
         .join('')}
-      ${img('star-lilac', { cls: 'hero__sticker', sizes: '140px', alt: '', eager: true })}
+      ${img('star-lime', { cls: 'hero__sticker', sizes: '140px', alt: '', eager: true })}
     </div>
 
     <div class="hero__intro">
       <p>Somos un estudio boutique de branding y dirección de arte. Creamos identidades, empaques y contenido que combinan estrategia, estética y funcionalidad.</p>
       <div class="hero__actions">
-        <a class="btn btn--pill btn--dark" href="/proyectos/">Ver proyectos ${arrow()}</a>
+        <a class="btn btn--pill btn--light" href="/proyectos/">Ver proyectos ${arrow()}</a>
         <a class="btn btn--text" href="/contacto/">Iniciar un proyecto</a>
       </div>
     </div>
