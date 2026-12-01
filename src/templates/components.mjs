@@ -219,7 +219,7 @@ export function closing(ctx, { title, text, tone = 'lila' } = {}) {
     <div class="closing__side reveal">
       <p class="lead">${text || ctx.t('Cuéntame qué quieres construir y te respondo personalmente con una propuesta a tu medida.', 'Tell me what you want to build and I’ll reply personally with a proposal made for you.')}</p>
       <div class="closing__actions">
-        <a class="btn ${tone === 'dark' ? 'btn--lila' : 'btn--dark'}" href="${ctx.u('/contacto/')}">${ctx.t('Pide un deseo', 'Make a wish')} ${arrow()}</a>
+        <a class="btn ${tone === 'dark' || tone === 'terra' ? 'btn--lila' : 'btn--dark'}" href="${ctx.u('/contacto/')}">${ctx.t('Pide un deseo', 'Make a wish')} ${arrow()}</a>
         <a class="link" href="mailto:${site.email}">${site.email}</a>
       </div>
     </div>
