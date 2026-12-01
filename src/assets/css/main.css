@@ -755,3 +755,9 @@ html.is-loading { overflow: hidden; }
 .process .step { padding-top: 1.5rem; border-top: 1px solid var(--line); }
 .btn--outline { border: 1px solid var(--dark); color: var(--dark); background: transparent; }
 .btn--outline:hover { background: var(--dark); color: var(--cream); }
+
+/* v8: cierre en naranja */
+.band--terra { background: var(--terra); color: var(--dark); }
+.band--terra .closing__title em { color: var(--cream); }
+.band--terra .link { color: var(--dark); }
+.band--terra .btn--dark:hover { background: var(--cream); color: var(--dark); }

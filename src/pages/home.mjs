@@ -108,7 +108,7 @@ export function home(ctx) {
     ${stacks(ctx)}
     <div class="center-row center-row--pair">
       <a class="btn btn--dark" href="${u('/proyectos/social-media/')}">${t('Ver redes sociales', 'See social media')} ${arrow()}</a>
-      <a class="btn btn--outline" href="${u('/tienda/')}?cat=gratis">${t('Descarga plantillas gratis', 'Download free templates')} ${arrow()}</a>
+      <a class="btn btn--outline" href="https://www.canva.com/p/magastudio/" target="_blank" rel="noopener">${t('Descarga plantillas gratis', 'Download free templates')} ${arrow()}</a>
     </div>
   </div>
 </section>`;
@@ -122,7 +122,7 @@ export function home(ctx) {
     </header>
     ${reelsGrid(ctx, { limit: 4 })}
     <div class="center-row center-row--pair">
-      <a class="btn btn--lila" href="${u('/tienda/')}?cat=video">${t('Explora mis plantillas de video', 'Explore my video templates')} ${arrow()}</a>
+      <a class="btn btn--lila" href="https://www.canva.com/p/magastudio/" target="_blank" rel="noopener">${t('Explora mis plantillas de video', 'Explore my video templates')} ${arrow()}</a>
       <a class="link link--light" href="${u('/proyectos/edicion-de-video/')}">${t('Ver los 9 reels', 'See all 9 reels')} ${arrow()}</a>
     </div>
   </div>
@@ -152,6 +152,6 @@ export function home(ctx) {
     title: t('Inicio', 'Home'),
     path: '/',
     bodyClass: 'page-home',
-    body: loader + hero + ribbonBand(ctx) + work + redes + video + start + processBlock(ctx) + leis + closing(ctx, { tone: 'dark' }),
+    body: loader + hero + ribbonBand(ctx) + work + redes + video + start + processBlock(ctx) + leis + closing(ctx, { tone: 'terra' }),
   });
 }
