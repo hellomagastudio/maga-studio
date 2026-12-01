@@ -357,4 +357,24 @@
       }
     });
   }
+
+  /* Versión B: stickers que se mueven con el scroll y cinta ondulada */
+  const floats = document.querySelectorAll('.float');
+  if (floats.length && !reduced) {
+    let pend = false;
+    const set = () => { document.documentElement.style.setProperty('--sy', Math.min(window.scrollY, 1200).toFixed(0)); pend = false; };
+    window.addEventListener('scroll', () => { if (!pend) { requestAnimationFrame(set); pend = true; } }, { passive: true });
+  }
+  const wave = document.querySelector('[data-wave]');
+  if (wave && !reduced) {
+    const unit = wave.getComputedTextLength() / Number(wave.dataset.reps || 1);
+    let off = 0, last = performance.now(), visible = true;
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(wave.closest('svg'));
+    const tick = (now) => {
+      const dt = Math.min(64, now - last); last = now;
+      if (visible) { off = (off + dt * 0.05) % unit; wave.setAttribute('startOffset', String(-off)); }
+      requestAnimationFrame(tick);
+    };
+    if (unit > 0) requestAnimationFrame(tick);
+  }
 })();

@@ -1,5 +1,5 @@
 import { layout } from '../templates/layout.mjs';
-import { img, star, arrow, esc, ribbonBand, stacks, reelsGrid, processBlock, closing, badgeBlock } from '../templates/components.mjs';
+import { img, star, arrow, esc, todo, ribbonBand, stacks, reelsGrid, processBlock, closing, badgeBlock } from '../templates/components.mjs';
 import { featured, brands, disciplineLabel } from '../data/brands.mjs';
 import { services } from '../data/services.mjs';
 import { site } from '../data/site.mjs';
@@ -20,10 +20,29 @@ export function home(ctx) {
     .split(' ')
     .map((w, i) => `<span class="w"><span style="--i:${i}">${w}</span></span>`)
     .join(' ');
+  /* Sello circular giratorio con texto */
+  const starPoly = star({ size: 60 }).match(/<polygon[^>]*>/)[0];
+  const seal = (text) => `<svg class="seal" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+    <defs><path id="seal-c" d="M100,100 m-70,0 a70,70 0 1,1 140,0 a70,70 0 1,1 -140,0"/></defs>
+    <circle cx="100" cy="100" r="99" class="seal__bg"/>
+    <g class="seal__ring"><text><textPath href="#seal-c" textLength="436" lengthAdjust="spacing">${text}</textPath></text></g>
+    <g transform="translate(72 72) scale(0.56)" class="seal__star">${starPoly}</g>
+  </svg>`;
+  const hello = t('Hola, soy Leis', 'Hi, I’m Leis');
+  const heroPhoto = (cls) => `<figure class="hero-photo ${cls}" aria-hidden="true">
+      <div class="hero-photo__blob">${img(ctx, 'leis', { sizes: '260px', alt: '', eager: true })}</div>
+      <span class="sticker sticker--lila">${hello} ${star({ size: 12 })}</span>
+    </figure>`;
   const hero = `
-<section class="hero hero--center band--cream" aria-labelledby="hero-title">
+<section class="hero hero--center hero--b band--cream" aria-labelledby="hero-title">
+  <div class="hero__deco" aria-hidden="true">
+    ${heroPhoto('float float--a')}
+    <div class="hero-seal float float--b">${seal(t('MAGA STUDIO ✷ PIDE UN DESEO ✷ ', 'MAGA STUDIO ✷ MAKE A WISH ✷ '))}</div>
+    <img class="hero-badge float float--c" src="${site.canvaBadge}" alt="" width="140" height="140" loading="eager">
+  </div>
   <div class="container hero__grid">
     <div class="hero__text">
+      ${heroPhoto('hero-photo--m')}
       <p class="label hero__kicker">Maga Studio · Leis Fereira</p>
       <h1 class="h1 hero__title" id="hero-title">${words}</h1>
       <p class="lead hero__lead">${t('Convertimos ideas, historias y visiones en marcas con identidad propia. Branding, packaging y dirección de arte.', 'We turn ideas, stories and visions into brands with an identity of their own. Branding, packaging and art direction.')}</p>
@@ -33,6 +52,25 @@ export function home(ctx) {
       </div>
     </div>
   </div>
+</section>`;
+
+  /* Franja de marcas (nombres reales del portafolio) */
+  const nameItems = (hidden) => featured.map((b) => `<li${hidden ? ' aria-hidden="true"' : ''}>${esc(b.name)}${star({ size: 12, cls: 'names__star' })}</li>`).join('');
+  const names = `
+<section class="names-band" aria-labelledby="names-title">
+  <p class="label names__label" id="names-title">${t('Marcas que he diseñado', 'Brands I’ve designed')}</p>
+  <div class="names"><ul class="names__track">${nameItems()}${nameItems(true)}</ul></div>
+</section>`;
+
+  /* Cinta ondulada */
+  const wavePath = (() => { let d = 'M0 70'; for (let x = 0; x < 9000; x += 720) d += ` Q${x + 180} 20 ${x + 360} 70 T${x + 720} 70`; return d; })();
+  const waveUnit = t('UN LUGAR DONDE LOS DESEOS SE CUMPLEN ✷ MAGA STUDIO ✷ ', 'A PLACE WHERE WISHES COME TRUE ✷ MAGA STUDIO ✷ ');
+  const wave = `
+<section class="wave-band band--cream" aria-label="${t('Un lugar donde los deseos se cumplen', 'A place where wishes come true')}">
+  <svg class="wave" viewBox="0 0 1440 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <path id="wave-p" d="${wavePath}" fill="none"/>
+    <text><textPath href="#wave-p" data-wave data-reps="8">${waveUnit.repeat(8)}</textPath></text>
+  </svg>
 </section>`;
 
   /* Proyectos destacados: dos filas de tarjetas que se desplazan */
@@ -71,6 +109,12 @@ export function home(ctx) {
       <span class="start-card__more">${t('Ver más', 'Learn more')} ${arrow()}</span>
     </a>
   </li>`;
+  const stLabel = { abierta: { es: 'Agenda abierta', en: 'Open' }, pocos: { es: 'Pocos cupos', en: 'Few spots' }, completa: { es: 'Completa', en: 'Fully booked' } };
+  const tracker = `<div class="tracker reveal">
+      <span class="tracker__title">${star({ size: 14 })} ${t('Agenda de proyectos', 'Project availability')}</span>
+      <ul class="tracker__months">${site.availability.map((m) => `<li class="tracker__m tracker__m--${m.status || 'todo'}"><span class="tracker__dot" aria-hidden="true"></span><b>${pick(m)}</b> ${m.status ? `<span>${pick(stLabel[m.status])}</span>` : todo(ctx)}</li>`).join('')}</ul>
+      <a class="link" href="${u('/contacto/')}">${t('Reserva tu cupo', 'Book your spot')} ${arrow()}</a>
+    </div>`;
   const start = `
 <section class="band band--cream start" aria-labelledby="start-title">
   <div class="container">
@@ -84,6 +128,7 @@ export function home(ctx) {
       <span class="video-strip__text"><span class="h3">${pick(s4.name)}</span><span>${pick(s4.lead)}</span></span>
       ${arrow('video-strip__arrow')}
     </a>
+    ${tracker}
   </div>
 </section>`;
 
@@ -142,6 +187,6 @@ export function home(ctx) {
     title: t('Inicio', 'Home'),
     path: '/',
     bodyClass: 'page-home',
-    body: loader + hero + ribbonBand(ctx) + work + redes + video + start + processBlock(ctx) + leis + closing(ctx, { tone: 'terra' }),
+    body: loader + hero + names + ribbonBand(ctx) + work + wave + redes + video + start + processBlock(ctx) + leis + closing(ctx, { tone: 'terra' }),
   });
 }

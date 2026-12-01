@@ -23,6 +23,12 @@ export const site = {
   // Ruta a tu CV en PDF (p. ej. '/assets/cv-leis.pdf'). Vacío = se muestra el espacio por completar.
   cvUrl: '',
   // Imagen de la insignia Canva Creator LATAM (p. ej. '/assets/brand/canva-creator.png'). Vacío = espacio por completar.
+  // Agenda de proyectos (indicador del inicio). status: 'abierta' | 'pocos' | 'completa' | '' (vacío = por completar)
+  availability: [
+    { es: 'Enero', en: 'January', status: '' },
+    { es: 'Febrero', en: 'February', status: '' },
+    { es: 'Marzo', en: 'March', status: '' },
+  ],
   canvaBadge: '/assets/brand/canva-creator-latam.webp',
   nav: [
     { label: { es: 'Proyectos', en: 'Work' }, href: '/proyectos/' },
