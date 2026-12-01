@@ -8,7 +8,7 @@ const out = process.argv[2];
 const MAXW = 1200;
 rmSync(out, { recursive: true, force: true });
 cpSync(join(root, 'dist'), out, { recursive: true });
-for (const f of ['404.html', '_headers', 'sitemap.xml', 'robots.txt', 'site.webmanifest', 'icon-512.png', 'apple-touch-icon.png']) rmSync(join(out, f), { force: true });
+for (const f of ['404.html', '_headers', 'sitemap.xml', 'robots.txt', 'site.webmanifest', 'icon-512.png', 'apple-touch-icon.png', 'assets/brand/og.jpg']) rmSync(join(out, f), { force: true });
 const walk = (d) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
 const used = new Set();
 const fix = (url, pre) => {
@@ -24,17 +24,18 @@ for (const file of walk(out).filter((f) => f.endsWith('.html'))) {
   const pre = relative(dirname(file), out).split('\\').join('/');
   const p = pre ? pre + '/' : '';
   let html = readFileSync(file, 'utf8');
-  html = html.replace(/ srcset="([^"]+)"/g, (_, set) => {
-    const items = set.split(', ').map((s) => s.split(' '));
-    const keep = items.filter(([, w]) => parseInt(w) <= MAXW);
-    return ` srcset="${(keep.length ? keep : [items[0]]).map(([u, w]) => fix(u, p) + ' ' + w).join(', ')}"`;
+  // Una sola versión por imagen (la mayor ≤ MAXW) para aligerar la vista previa.
+  const best = (set) => {
+    const items = set.split(', ').map((x) => x.split(' ')).map(([u, w]) => [u, parseInt(w)]);
+    const ok = items.filter(([, w]) => w <= MAXW);
+    return (ok.length ? ok.at(-1) : items[0])[0];
+  };
+  html = html.replace(/<img([^>]*?) src="([^"]+)" srcset="([^"]+)"/g, (_, pre, src, set) => {
+    const one = best(set);
+    return `<img${pre} src="${fix(one, p)}"`;
   });
-  html = html.replace(/ (href|src|poster|data-src)="(\/[^"]*)"/g, (_, a, u) => {
-    if (a === 'src' && /-(\d+)\.webp$/.test(u) && parseInt(u.match(/-(\d+)\.webp$/)[1]) > MAXW) {
-      u = u.replace(/-(\d+)\.webp$/, '-' + MAXW + '.webp');
-    }
-    return ` ${a}="${fix(u, p)}"`;
-  });
+  html = html.replace(/ sizes="[^"]*"/g, '');
+  html = html.replace(/ (href|src|poster|data-src)="(\/[^"]*)"/g, (_, a, u) => ` ${a}="${fix(u, p)}"`);
   html = html.replace(/ data-endpoint="[^"]*"/, ' data-endpoint=""');
   html = html.replace(/<link rel="(canonical|manifest|apple-touch-icon)"[^>]*>\n?/g, '');
   if (file === join(out, 'index.html')) {
