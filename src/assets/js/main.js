@@ -264,6 +264,10 @@
       }
       const data = new FormData(form);
       if (data.get('_honey')) return;
+      if (!form.dataset.endpoint) {
+        status.textContent = 'Vista previa: el envío del formulario se activa en el sitio publicado. Tu mensaje no se ha enviado.';
+        return;
+      }
       const payload = Object.fromEntries([...data.keys()].map((k) => [k, data.getAll(k).join(', ')]));
       submit.disabled = true;
       status.textContent = 'Enviando…';
