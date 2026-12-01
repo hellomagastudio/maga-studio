@@ -199,8 +199,8 @@ export function processBlock(ctx, { tone = 'dark' } = {}) {
       ${process
         .map(
           (p, i) => `<li class="step reveal">
-        <figure class="step__media">${img(ctx, p.image, { sizes: '(min-width: 900px) 23vw, 90vw' })}</figure>
-        <span class="step__num">${star({ size: 56, cls: 'step__star' })}<b>${i + 1}</b></span>
+        <figure class="step__media step__media--empty">${todo(ctx, ctx.t('ilustración 4:5', '4:5 illustration'))}</figure>
+        <span class="num-circle">0${i + 1}</span>
         <h3 class="h3 step__title">${ctx.pick(p.title)}</h3>
         <p>${ctx.pick(p.text)}</p>
       </li>`,
@@ -233,13 +233,13 @@ export function badgeBlock(ctx) {
   return `
 <div class="badge-block">
   <figure class="badge-block__badge">
-    ${site.canvaBadge ? `<img src="${site.canvaBadge}" alt="Canva Creator LATAM" width="160" height="160">` : `<div class="placeholder-frame">${star({ size: 28 })}<span>${ctx.t('Insignia Canva Creator LATAM', 'Canva Creator LATAM badge')}</span>${todo(ctx, ctx.t('imagen', 'image'))}</div>`}
+    ${site.canvaBadge ? `<img src="${site.canvaBadge}" alt="${ctx.t('Insignia Canva Creators', 'Canva Creators badge')}" width="320" height="320" loading="lazy">` : `<div class="placeholder-frame">${star({ size: 28 })}<span>${ctx.t('Insignia Canva Creator LATAM', 'Canva Creator LATAM badge')}</span>${todo(ctx, ctx.t('imagen', 'image'))}</div>`}
   </figure>
-  <dl class="facts">
-    <div><dt>${ctx.t('Experiencia', 'Experience')}</dt><dd>${ctx.t('8 años', '8 years')}</dd></div>
-    <div><dt>${ctx.t('Clientes', 'Clients')}</dt><dd>${ctx.t('Internacionales', 'International')}</dd></div>
-    <div><dt>Canva</dt><dd>Creator LATAM</dd></div>
-  </dl>
+  <ul class="facts facts--simple">
+    <li>${ctx.t('8 años de experiencia', '8 years of experience')}</li>
+    <li>${ctx.t('Clientes de todo el mundo', 'Clients worldwide')}</li>
+    <li>Canva Creator LATAM</li>
+  </ul>
 </div>`;
 }
 

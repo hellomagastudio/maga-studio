@@ -10,6 +10,7 @@ export const categories = [
   { key: 'canva', label: { es: 'Plantillas de Canva', en: 'Canva templates' } },
   { key: 'digital', label: { es: 'Productos digitales', en: 'Digital products' } },
   { key: 'kits', label: { es: 'Kits de marca', en: 'Brand kits' } },
+  { key: 'video', label: { es: 'Plantillas de video', en: 'Video templates' } },
   { key: 'gratis', label: { es: 'Recursos gratuitos', en: 'Free resources' } },
 ];
 
@@ -19,5 +20,6 @@ export const products = [
   empty('canva', 'compra'), empty('canva', 'compra'),
   empty('digital', 'compra'), empty('digital', 'compra'),
   empty('kits', 'compra'), empty('kits', 'compra'),
+  empty('video', 'compra'), empty('video', 'compra'),
   empty('gratis', 'descarga'), empty('gratis', 'descarga'),
 ];

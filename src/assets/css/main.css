@@ -697,3 +697,39 @@ html.is-loading { overflow: hidden; }
 }
 /* Datos junto a la insignia: tamaño Lead para que no se monten */
 .badge-block .facts dd { font-size: var(--fs-lead); line-height: 1.15; overflow-wrap: anywhere; }
+
+/* ==========================================================================
+   v6 — números en círculo, acento lila en servicios, proceso con ilustraciones
+   ========================================================================== */
+.num-circle { display: inline-grid; place-items: center; width: 52px; height: 52px; flex: none; border: 1px solid currentColor; border-radius: 50%; font: 500 var(--fs-small)/1 var(--sans); letter-spacing: 0.06em; }
+.band--dark .num-circle { color: var(--lila); }
+
+/* Separador fino también sobre fondo oscuro */
+.band--ruled > .container { border-top-color: var(--line); }
+
+/* ¿Por dónde empezamos? con acento lila */
+.start .start-card a { border-color: color-mix(in srgb, var(--lila) 45%, transparent); }
+.start .start-card__name em, .start .start-card__more, .start .video-strip .h3 { color: var(--lila); }
+.start .start-card__list span { border-color: color-mix(in srgb, var(--lila) 55%, transparent); color: var(--lila); }
+.start .start-card__lead, .start .video-strip__text > span:last-child { color: var(--cream); }
+.start .start-card a:hover, .start .video-strip:hover { background: var(--lila); color: var(--dark); }
+.start .start-card a:hover .num-circle, .start .start-card a:hover .start-card__more, .start .start-card a:hover .start-card__list span, .start .start-card a:hover .start-card__lead,
+.start .video-strip:hover .num-circle, .start .video-strip:hover .h3, .start .video-strip:hover .video-strip__text > span:last-child { color: var(--dark); border-color: color-mix(in srgb, var(--dark) 40%, transparent); }
+.start .video-strip { border-color: color-mix(in srgb, var(--lila) 45%, transparent); }
+
+/* Proceso: espacio para ilustraciones 4:5 */
+.step__media--empty { display: grid; place-items: center; aspect-ratio: 4 / 5; border: 1px dashed color-mix(in srgb, var(--lila) 60%, transparent); border-radius: 20px; margin-bottom: 0.5rem; }
+.step .num-circle { margin-top: 0.25rem; }
+
+/* Datos junto a la insignia */
+.facts--simple { display: grid; gap: 0; }
+.facts--simple li { padding: 0.65rem 0; border-bottom: 1px solid var(--line); font: 400 var(--fs-h3)/1.1 var(--serif); }
+.facts--simple li:last-child { border-bottom: 0; }
+.badge-block__badge img { border-radius: 50%; }
+
+/* Foto a color en el portafolio */
+.folio-about__photo img { filter: none; object-position: 50% 20%; }
+
+.center-row--pair { flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+.center-row--pair .link--light { margin-top: 0; }
+.facts.facts--simple { grid-template-columns: 1fr; }

@@ -30,7 +30,7 @@ export function home(ctx) {
   ${star({ size: 520, cls: 'hero__bigstar' })}
   <div class="container hero__grid">
     <div class="hero__text">
-      <p class="label hero__kicker">Maga Studio · ${pick(site.tagline)} · ${site.city}</p>
+      <p class="label hero__kicker">Maga Studio by Leis Fereira · ${site.city} · ${t('Todo el mundo', 'Worldwide')}</p>
       <h1 class="h1 hero__title" id="hero-title">${words}</h1>
       <p class="lead hero__lead">${t('Mi trabajo es encontrarla y hacerla visible: branding, packaging y dirección de arte para marcas que quieren verse como se sienten.', 'My work is finding it and making it visible: branding, packaging and art direction for brands that want to look the way they feel.')}</p>
       <div class="hero__paths">
@@ -74,7 +74,7 @@ export function home(ctx) {
   const startCard = (s, n) => `
   <li class="start-card reveal">
     <a href="${u('/servicios/')}#${s.slug}">
-      <span class="start-card__n">${star({ size: 26 })}<b>0${n}</b></span>
+      <span class="num-circle">0${n}</span>
       <span class="h2 start-card__name">${pick(s.name)}</span>
       <span class="start-card__lead">${pick(s.lead)}</span>
       <span class="start-card__list">${pick(s.includes).slice(0, 4).map((x) => `<span>${esc(x)}</span>`).join('')}</span>
@@ -82,7 +82,7 @@ export function home(ctx) {
     </a>
   </li>`;
   const start = `
-<section class="band band--cream" aria-labelledby="start-title">
+<section class="band band--dark band--ruled start" aria-labelledby="start-title">
   <div class="container">
     <header class="band-head">
       <p class="label reveal">${t('Servicios', 'Services')}</p>
@@ -90,7 +90,7 @@ export function home(ctx) {
     </header>
     <ol class="start-grid">${startCard(s1, 1)}${startCard(s2, 2)}${startCard(s3, 3)}</ol>
     <a class="video-strip reveal" href="${u('/servicios/')}#${s4.slug}">
-      <span class="start-card__n">${star({ size: 22 })}<b>04</b></span>
+      <span class="num-circle">04</span>
       <span class="video-strip__text"><span class="h3">${pick(s4.name)}</span><span>${pick(s4.lead)}</span></span>
       ${arrow('video-strip__arrow')}
     </a>
@@ -98,7 +98,7 @@ export function home(ctx) {
 </section>`;
 
   const redes = `
-<section class="band band--cream band--ruled" aria-labelledby="redes-title">
+<section class="band band--cream" aria-labelledby="redes-title">
   <div class="container">
     <header class="band-head">
       <p class="label reveal">${t('Por nichos', 'By niche')}</p>
@@ -106,7 +106,10 @@ export function home(ctx) {
       <p class="lead reveal">${t('Toca o desliza cada pila para ver las publicaciones.', 'Tap or swipe each stack to browse the posts.')}</p>
     </header>
     ${stacks(ctx)}
-    <div class="center-row"><a class="btn btn--dark" href="${u('/proyectos/social-media/')}">${t('Ver redes sociales', 'See social media')} ${arrow()}</a></div>
+    <div class="center-row center-row--pair">
+      <a class="btn btn--dark" href="${u('/proyectos/social-media/')}">${t('Ver redes sociales', 'See social media')} ${arrow()}</a>
+      <a class="btn btn--outline" href="${u('/tienda/')}?cat=gratis">${t('Descarga plantillas gratis', 'Download free templates')} ${arrow()}</a>
+    </div>
   </div>
 </section>`;
 
@@ -118,7 +121,10 @@ export function home(ctx) {
       <p class="lead reveal">${t('Pasa el mouse para ver el reel; toca el botón para escucharlo.', 'Hover to preview a reel; tap the button to hear it.')}</p>
     </header>
     ${reelsGrid(ctx, { limit: 4 })}
-    <div class="center-row"><a class="btn btn--lila" href="${u('/proyectos/edicion-de-video/')}">${t('Ver los 9 reels', 'See all 9 reels')} ${arrow()}</a></div>
+    <div class="center-row center-row--pair">
+      <a class="btn btn--lila" href="${u('/tienda/')}?cat=video">${t('Explora mis plantillas de video', 'Explore my video templates')} ${arrow()}</a>
+      <a class="link link--light" href="${u('/proyectos/edicion-de-video/')}">${t('Ver los 9 reels', 'See all 9 reels')} ${arrow()}</a>
+    </div>
   </div>
 </section>`;
 

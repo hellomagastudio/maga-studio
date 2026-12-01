@@ -192,6 +192,8 @@
   /* ---------- Filtros (tienda) ---------- */
   const shop = $('[data-shop-filters]');
   if (shop) {
+    const pre = new URLSearchParams(location.search).get('cat');
+    if (pre) setTimeout(() => $(`[data-filter="${CSS.escape(pre)}"]`, shop)?.click(), 0);
     shop.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-filter]');
       if (!btn) return;
