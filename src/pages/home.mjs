@@ -16,7 +16,7 @@ export function home(ctx) {
 </div>`;
 
   /* Hero: título palabra por palabra + columnas de portadas en movimiento */
-  const words = t('Toda marca guarda un poco de <em>magia</em>.', 'Every brand holds a little <em>magic</em>.')
+  const words = t('Crear es un acto de <em>magia</em>.', 'Creating is an act of <em>magic</em>.')
     .split(' ')
     .map((w, i) => `<span class="w"><span style="--i:${i}">${w}</span></span>`)
     .join(' ');
@@ -26,7 +26,7 @@ export function home(ctx) {
     <div class="hero__text">
       <p class="label hero__kicker">Maga Studio · Leis Fereira</p>
       <h1 class="h1 hero__title" id="hero-title">${words}</h1>
-      <p class="lead hero__lead">${t('Mi trabajo es encontrarla y hacerla visible: branding, packaging y dirección de arte para marcas que quieren verse como se sienten.', 'My work is finding it and making it visible: branding, packaging and art direction for brands that want to look the way they feel.')}</p>
+      <p class="lead hero__lead">${t('Convertimos ideas, historias y visiones en marcas con identidad propia. Branding, packaging y dirección de arte.', 'We turn ideas, stories and visions into brands with an identity of their own. Branding, packaging and art direction.')}</p>
       <div class="hero__paths">
         <a class="path" href="${u('/contacto/')}"><span class="path__k">${t('Para marcas', 'For brands')}</span><span class="path__v">${t('Pide un deseo', 'Make a wish')} ${arrow()}</span></a>
         <a class="path" href="${u('/sobre-mi/')}"><span class="path__k">${t('Para equipos', 'For teams')}</span><span class="path__v">${t('Ver mi perfil', 'See my profile')} ${arrow()}</span></a>
