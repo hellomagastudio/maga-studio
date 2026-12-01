@@ -1,264 +1,224 @@
 import { layout } from '../templates/layout.mjs';
-import { img, arrow, ctaBlock, esc, projectCard, ratio } from '../templates/components.mjs';
-import { projects, social, reels, disciplines } from '../data/projects.mjs';
+import { img, imgMeta, arrow, esc, star, brandCard, stacks, todo, fill, closing } from '../templates/components.mjs';
+import { brands, featured, more, disciplineLabel } from '../data/brands.mjs';
+import { social, reels } from '../data/collections.mjs';
 import { site } from '../data/site.mjs';
 
-const all = [...projects, social, reels];
+const lightbox = (ctx) => `
+<dialog class="lightbox" data-lightbox-dialog aria-label="${ctx.t('Imagen ampliada', 'Enlarged image')}">
+  <button type="button" class="lightbox__close" data-lightbox-close>${ctx.t('Cerrar', 'Close')} ✕</button>
+  <img alt="" data-lightbox-img>
+</dialog>`;
+
+const crumbs = (ctx, name, slug) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: ctx.t('Inicio', 'Home'), item: site.url + ctx.u('/') },
+    { '@type': 'ListItem', position: 2, name: ctx.t('Proyectos', 'Work'), item: site.url + ctx.u('/proyectos/') },
+    { '@type': 'ListItem', position: 3, name, item: site.url + ctx.u(`/proyectos/${slug}/`) },
+  ],
+});
 
 /* ---------- Índice de proyectos ---------- */
 export function workIndex(ctx) {
-  // Ritmo editorial: cada tarjeta ocupa un ancho distinto en la retícula.
-  const rhythm = ['w7', 'w5 drop', 'w5', 'w7 drop-sm', 'w6', 'w6 drop', 'w8', 'w4 drop', 'w12'];
-  const sizes = { w4: '(min-width: 900px) 33vw, 94vw', w5: '(min-width: 900px) 42vw, 94vw', w6: '(min-width: 900px) 50vw, 94vw', w7: '(min-width: 900px) 58vw, 94vw', w8: '(min-width: 900px) 66vw, 94vw', w12: '94vw' };
-  const cards = all
-    .map((p, i) => {
-      const r = rhythm[i % rhythm.length];
-      return projectCard(p, { index: String(i + 1).padStart(2, '0'), cls: `reveal ${r}`, sizes: sizes[r.split(' ')[0]], eager: i < 2 });
-    })
-    .join('');
-
+  const { t, u } = ctx;
+  const pairs = [];
+  for (let i = 0; i < featured.length; i += 2) pairs.push(featured.slice(i, i + 2));
+  const filters = [
+    ['all', t('Todo', 'All')],
+    ['branding', 'Branding'],
+    ['packaging', 'Packaging'],
+    ['otros', t('Otros: papelería y digital', 'Other: stationery & digital')],
+  ];
   const body = `
-<section class="page-hero page-hero--band page-hero--lila container">
-  <p class="label reveal">Selected work — ${all.length} proyectos</p>
-  <h1 class="page-hero__title reveal">Proyectos</h1>
-  <p class="page-hero__lead reveal">Identidades, empaques, piezas digitales y contenido. Una selección del trabajo de Maga Studio, presentada como merece cada marca.</p>
-</section>
-<section class="container work-index" aria-labelledby="work-list-title">
-  <h2 class="visually-hidden" id="work-list-title">Lista de proyectos</h2>
-  <div class="filters reveal" role="group" aria-label="Filtrar por disciplina" data-filters>
-    ${disciplines.map((d, i) => `<button type="button" class="filter${i === 0 ? ' is-active' : ''}" data-filter="${d.key}" aria-pressed="${i === 0}">${d.label}</button>`).join('')}
+<section class="band band--dark page-hero">
+  <div class="container">
+    <p class="label reveal">${t('Portafolio', 'Portfolio')} · ${brands.length} ${t('marcas', 'brands')}</p>
+    <h1 class="display reveal">${t('Marcas <em>diseñadas</em>', 'Designed <em>brands</em>')}</h1>
+    <p class="lead page-hero__lead reveal">${t('Branding, packaging y piezas personalizadas. Primero, una selección de casos; después, todas las demás marcas.', 'Branding, packaging and custom pieces. First a selection of case studies, then every other brand.')}</p>
   </div>
-  <p class="visually-hidden" aria-live="polite" data-filter-status></p>
-  <div class="work-grid" data-work-grid>${cards}</div>
 </section>
-${ctaBlock()}`;
+<section class="band band--cream work-index">
+  <div class="container">
+    <div class="filters" role="group" aria-label="${t('Filtrar por disciplina', 'Filter by discipline')}" data-filters>
+      ${filters.map(([k, l], i) => `<button type="button" class="filter${i === 0 ? ' is-active' : ''}" data-filter="${k}" aria-pressed="${i === 0}">${l}</button>`).join('')}
+    </div>
+    <p class="visually-hidden" aria-live="polite" data-filter-status></p>
 
-  return layout({
-    title: 'Proyectos',
-    description: 'Proyectos de identidad de marca, diseño de empaques, diseño digital, social media y edición de video de Maga Studio.',
+    <section class="work-group" aria-labelledby="featured-title" data-group>
+      <h2 class="label work-group__title" id="featured-title">${t('Casos destacados', 'Featured cases')}</h2>
+      ${pairs.map((p, r) => `<div class="pair${r % 2 ? ' pair--flip' : ''}">${p.map((b, k) => `<div class="reveal" data-card>${brandCard(ctx, b, { index: String(r * 2 + k + 1).padStart(2, '0'), size: k === 0 ? 'lg' : 'md', eager: r === 0 })}</div>`).join('')}</div>`).join('')}
+    </section>
+
+    <section class="work-group" aria-labelledby="more-title" data-group>
+      <h2 class="h2 work-group__head" id="more-title">${t('Más <em>marcas</em>', 'More <em>brands</em>')}</h2>
+      <div class="more-grid">${more.map((b) => `<div class="reveal" data-card>${brandCard(ctx, b, { size: 'sm' })}</div>`).join('')}</div>
+    </section>
+  </div>
+</section>
+<section class="band band--dark" aria-labelledby="col-title">
+  <div class="container">
+    <header class="band-head"><h2 class="h2 reveal" id="col-title">${t('Colecciones', 'Collections')}</h2></header>
+    <div class="collections">
+      <a class="collection-card reveal" href="${u('/proyectos/social-media/')}">
+        <span class="collection-card__media">${img(ctx, 'podcast-1', { sizes: '(min-width: 900px) 22vw, 45vw', alt: '' })}${img(ctx, 'fitness-1', { sizes: '(min-width: 900px) 22vw, 45vw', alt: '' })}</span>
+        <span class="h3">${ctx.pick(social.name)}</span><span class="link link--light">${t('Ver por nichos', 'Browse by niche')} ${arrow()}</span>
+      </a>
+      <a class="collection-card reveal" href="${u('/proyectos/edicion-de-video/')}">
+        <span class="collection-card__media">${img(ctx, 'reel-unboxing', { sizes: '(min-width: 900px) 22vw, 45vw', alt: '' })}${img(ctx, 'reel-moda-lifestyle', { sizes: '(min-width: 900px) 22vw, 45vw', alt: '' })}</span>
+        <span class="h3">${ctx.pick(reels.name)}</span><span class="link link--light">${t('Ver reels', 'See reels')} ${arrow()}</span>
+      </a>
+    </div>
+  </div>
+</section>
+${closing(ctx)}`;
+  return layout(ctx, {
+    title: t('Proyectos', 'Work'),
+    description: t('Portafolio de Maga Studio: casos de branding, packaging y diseños personalizados.', 'Maga Studio portfolio: branding, packaging and custom design case studies.'),
     path: '/proyectos/',
-    current: '/proyectos/',
     bodyClass: 'page-work',
-    version: ctx.version,
     body,
   });
-}
-
-/* ---------- Galería ---------- */
-function galleryRow(row, theme) {
-  const sizesFor = { full: '(min-width: 1400px) 1320px, 94vw', pair: '(min-width: 900px) 47vw, 94vw', 'pair-offset': '(min-width: 900px) 47vw, 94vw', trio: '(min-width: 900px) 31vw, 94vw', single: '(min-width: 900px) 50vw, 94vw' };
-  const figs = row.images
-    .map(
-      (n) => `<figure class="gallery__item reveal" style="--bg:${theme.bg};--ar:${ratio(n)}">
-      <button class="zoomable" type="button" data-lightbox="${n}" aria-label="Ampliar imagen">${img(n, { sizes: sizesFor[row.layout] })}</button>
-    </figure>`,
-    )
-    .join('');
-  return `<div class="gallery gallery--${row.layout}">${figs}</div>`;
-}
-
-function nextOf(slug) {
-  const i = all.findIndex((p) => p.slug === slug);
-  return all[(i + 1) % all.length];
-}
-
-function nextBlock(p) {
-  const n = nextOf(p.slug);
-  return `
-<nav class="next" aria-label="Siguiente proyecto" style="--next-bg:${n.theme.bg};--next-fg:${n.theme.fg}">
-  <a href="/proyectos/${n.slug}/" class="next__link">
-    <span class="label">Siguiente proyecto</span>
-    <span class="next__title">${esc(n.name)} ${arrow('next__arrow')}</span>
-    <span class="next__cat">${esc(n.categories.join(' · '))}</span>
-    <span class="next__media">${img(n.cover, { sizes: '(min-width: 900px) 40vw, 90vw', alt: '' })}</span>
-  </a>
-</nav>`;
-}
-
-function caseHero(p, heroImage) {
-  return `
-<header class="case-hero" style="--case-bg:${p.theme.bg};--case-fg:${p.theme.fg};--case-accent:${p.theme.accent}">
-  <div class="container case-hero__grid">
-    <nav class="breadcrumb" aria-label="Ruta"><a href="/proyectos/">Proyectos</a> <span aria-hidden="true">/</span> <span aria-current="page">${esc(p.name)}</span></nav>
-    <h1 class="case-hero__title" style="view-transition-name: title-${p.slug}">${esc(p.name)}</h1>
-    <p class="case-hero__summary">${esc(p.summary)}</p>
-    <figure class="case-hero__media">${img(heroImage, { sizes: '(min-width: 1400px) 1320px, 94vw', eager: true, priority: true })}</figure>
-  </div>
-</header>`;
-}
-
-function metaList(p, extra = []) {
-  const rows = [
-    ['Proyecto', p.name],
-    ['Industria', p.industry],
-    ['Categoría', p.categories.join(', ')],
-    ...extra,
-  ];
-  return `<dl class="case-meta">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
-}
-
-function caseLd(p) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'CreativeWork',
-    name: p.name,
-    about: p.industry,
-    genre: p.categories.join(', '),
-    description: p.summary,
-    url: `${site.url}/proyectos/${p.slug}/`,
-    image: `${site.url}/assets/img/${p.cover}-1200.webp`,
-    creator: { '@id': `${site.url}/#studio` },
-  };
-}
-
-function crumbsLd(p) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Inicio', item: site.url + '/' },
-      { '@type': 'ListItem', position: 2, name: 'Proyectos', item: site.url + '/proyectos/' },
-      { '@type': 'ListItem', position: 3, name: p.name, item: `${site.url}/proyectos/${p.slug}/` },
-    ],
-  };
 }
 
 /* ---------- Caso de estudio ---------- */
-export function caseStudy(p, ctx) {
-  // La imagen del hero no se repite en la galería.
-  const rows = p.gallery
-    .map((r) => {
-      const images = r.images.filter((n) => n !== p.hero);
-      return { layout: images.length === 1 && r.images.length > 1 ? 'single' : r.layout, images };
-    })
-    .filter((r) => r.images.length);
-  const [first, ...rest] = rows;
+function galleryRows(images) {
+  // Ritmo editorial: completa, par, completa, par…  Los pares se recortan a la misma proporción.
+  const rows = [];
+  let i = 0, full = true;
+  while (i < images.length) {
+    if (full || i === images.length - 1) { rows.push({ type: 'full', items: [images[i]] }); i += 1; }
+    else { rows.push({ type: 'pair', items: images.slice(i, i + 2) }); i += 2; }
+    full = !full;
+  }
+  return rows;
+}
+
+export function caseStudy(ctx, b) {
+  const { t, u, pick } = ctx;
+  const idx = brands.indexOf(b);
+  const prev = brands[(idx - 1 + brands.length) % brands.length];
+  const next = brands[(idx + 1) % brands.length];
+  const tags = b.disciplines.map((d) => pick(disciplineLabel[d])).join(' · ');
+  const figure = (im, sizes, extra = '') => {
+    const tall = im.h / im.w > 2.2;
+    return `<figure class="case-fig reveal${im.kind === 'branding' ? ' anim-logo' : ''}${tall ? ' case-fig--tall' : ''}${extra}">
+      <button class="zoomable" type="button" data-lightbox aria-label="${t('Ampliar imagen', 'Enlarge image')}">${img(ctx, 'pf/' + im.id, { sizes })}</button>
+    </figure>`;
+  };
+  const rest = b.images.filter((im) => im.id !== b.cover.id);
   const body = `
 <article class="case">
-  ${caseHero(p, p.hero)}
-  <section class="container case-intro">
-    ${metaList(p, [['Aplicaciones', p.applications.join(', ')]])}
-    <div class="case-text">
-      <div class="case-text__block reveal"><h2 class="label">(A) Contexto</h2><p>${esc(p.context)}</p></div>
-      <div class="case-text__block reveal"><h2 class="label">(B) Concepto creativo</h2><p>${esc(p.concept)}</p></div>
+  <header class="band band--dark case-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="${t('Ruta', 'Breadcrumb')}"><a href="${u('/proyectos/')}">${t('Proyectos', 'Work')}</a> / <span aria-current="page">${esc(b.name)}</span></nav>
+      <p class="label">${t('Caso', 'Case')} ${String(idx + 1).padStart(2, '0')} / ${brands.length} · ${tags}</p>
+      <h1 class="h1 case-hero__title" style="view-transition-name: t-${b.slug}">${esc(b.name)}</h1>
+      <p class="lead case-hero__lead">${b.resumen ? esc(pick(b.resumen)) : todo(ctx, t('resumen en una línea', 'one-line summary'))}</p>
+    </div>
+  </header>
+  <div class="case-cover">
+    <div class="container">${figure(b.cover, '(min-width: 1400px) 1320px, 94vw', ' case-fig--cover')}</div>
+  </div>
+  <section class="band band--cream case-body">
+    <div class="container">
+      <dl class="case-meta">
+        <div><dt>${t('Cliente', 'Client')}</dt><dd>${fill(ctx, b.cliente, t('¿se puede mostrar?', 'can it be shown?'))}</dd></div>
+        <div><dt>${t('Industria', 'Industry')}</dt><dd>${fill(ctx, b.industria, t('industria', 'industry'))}</dd></div>
+        <div><dt>${t('Año', 'Year')}</dt><dd>${fill(ctx, b.ano, t('año', 'year'))}</dd></div>
+        <div><dt>${t('Disciplinas', 'Disciplines')}</dt><dd>${tags}</dd></div>
+      </dl>
+      <div class="case-text">
+        <div class="reveal"><h2 class="label">${t('Contexto', 'Context')}</h2><p>${fill(ctx, b.contexto, t('contexto del proyecto', 'project context'))}</p></div>
+        <div class="reveal"><h2 class="label">${t('Concepto', 'Concept')}</h2><p>${fill(ctx, b.concepto, t('concepto creativo', 'creative concept'))}</p></div>
+        <div class="reveal"><h2 class="label">${t('Solución visual', 'Visual solution')}</h2><p>${fill(ctx, b.solucion, t('solución visual', 'visual solution'))}</p></div>
+      </div>
+      <div class="case-gallery">
+        ${galleryRows(rest).map((r) => `<div class="gallery gallery--${r.type}">${r.items.map((im) => figure(im, r.type === 'full' ? '(min-width: 1400px) 1320px, 94vw' : '(min-width: 900px) 47vw, 94vw')).join('')}</div>`).join('')}
+      </div>
     </div>
   </section>
-  <section class="container case-gallery" aria-label="Galería de aplicaciones">
-    ${first ? galleryRow(first, p.theme) : ''}
-    <div class="case-text case-text--solo">
-      <div class="case-text__block reveal"><h2 class="label">(C) Solución visual</h2><p class="case-text__big">${esc(p.solution)}</p></div>
+  <nav class="band band--lila case-nav" aria-label="${t('Más casos', 'More cases')}">
+    <div class="container case-nav__grid">
+      <a class="case-nav__link" href="${u(`/proyectos/${prev.slug}/`)}"><span class="label">← ${t('Anterior', 'Previous')}</span><span class="h2">${esc(prev.name)}</span></a>
+      <a class="case-nav__all link" href="${u('/proyectos/')}">${t('Todas las marcas', 'All brands')}</a>
+      <a class="case-nav__link case-nav__link--next" href="${u(`/proyectos/${next.slug}/`)}"><span class="label">${t('Siguiente', 'Next')} →</span><span class="h2">${esc(next.name)}</span></a>
     </div>
-    ${rest.map((r) => galleryRow(r, p.theme)).join('')}
-  </section>
-  ${nextBlock(p)}
+  </nav>
 </article>
-${lightbox()}`;
-  return layout({
-    title: `${p.name} — ${p.categories[0]}`,
-    description: `${p.name} (${p.industry}): ${p.summary} Caso de estudio de Maga Studio.`,
-    path: `/proyectos/${p.slug}/`,
-    current: '/proyectos/',
+${lightbox(ctx)}`;
+  return layout(ctx, {
+    title: `${b.name} — ${tags}`,
+    description: t(`${b.name}: caso de estudio de ${tags.toLowerCase()} por Maga Studio.`, `${b.name}: ${tags.toLowerCase()} case study by Maga Studio.`),
+    path: `/proyectos/${b.slug}/`,
     bodyClass: 'page-case',
-    version: ctx.version,
-    ogImage: `/assets/img/${p.cover}-1200.webp`,
-    theme: p.theme.bg,
-    jsonld: [caseLd(p), crumbsLd(p)],
+    ogImage: `/assets/img/pf/${b.cover.id}-1200.webp`.replace(/-1200\.webp$/, `-${imgMeta('pf/' + b.cover.id).widths.find((w) => w >= 1200) ?? imgMeta('pf/' + b.cover.id).widths.at(-1)}.webp`),
+    jsonld: [
+      { '@context': 'https://schema.org', '@type': 'CreativeWork', name: b.name, genre: tags, url: site.url + u(`/proyectos/${b.slug}/`), creator: { '@id': `${site.url}/#studio` } },
+      crumbs(ctx, b.name, b.slug),
+    ],
     body,
   });
 }
 
-/* ---------- Social media ---------- */
+/* ---------- Redes sociales ---------- */
 export function socialPage(ctx) {
-  const p = social;
-  const groups = p.groups
-    .map(
-      (g, gi) => `
-  <section class="collection" aria-labelledby="g-${gi}">
-    <header class="collection__head reveal">
-      <span class="collection__n">0${gi + 1}</span>
-      <h2 class="collection__title" id="g-${gi}">${esc(g.title)}</h2>
-      <p class="collection__note">${esc(g.note)}</p>
-    </header>
-    <div class="post-grid post-grid--${g.images.length === 9 ? 'nine' : 'six'}">
-      ${g.images.map((n) => `<figure class="post reveal"><button class="zoomable" type="button" data-lightbox="${n}" aria-label="Ampliar publicación">${img(n, { sizes: '(min-width: 900px) 30vw, 46vw' })}</button></figure>`).join('')}
-    </div>
-  </section>`,
-    )
-    .join('');
+  const { t, pick } = ctx;
   const body = `
-<article class="case">
-  ${caseHero(p, 'social-hero')}
-  <section class="container case-intro">
-    ${metaList(p, [['Formatos', 'Publicaciones, carruseles e historias']])}
-    <div class="case-text"><div class="case-text__block reveal"><h2 class="label">Sobre esta colección</h2><p>${esc(p.intro)}</p></div></div>
-  </section>
-  <div class="container">${groups}</div>
-  ${nextBlock(p)}
-</article>
-${lightbox()}`;
-  return layout({
-    title: 'Social media',
-    description: 'Diseño para redes sociales: sistemas de contenido para podcast, fitness y wellness, marca personal y lifestyle. Maga Studio.',
-    path: `/proyectos/${p.slug}/`,
-    current: '/proyectos/',
-    bodyClass: 'page-case page-social',
-    version: ctx.version,
-    ogImage: '/assets/img/social-hero-1200.webp',
-    theme: p.theme.bg,
-    jsonld: [caseLd(p), crumbsLd(p)],
+<section class="band band--dark page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="${t('Ruta', 'Breadcrumb')}"><a href="${ctx.u('/proyectos/')}">${t('Proyectos', 'Work')}</a> / <span aria-current="page">${pick(social.name)}</span></nav>
+    <h1 class="display reveal" style="view-transition-name: t-social-media">${t('Redes <em>sociales</em>', 'Social <em>media</em>')}</h1>
+    <p class="lead page-hero__lead reveal">${pick(social.intro)}</p>
+  </div>
+</section>
+<section class="band band--lila" aria-labelledby="niches-title">
+  <div class="container"><h2 class="visually-hidden" id="niches-title">${t('Nichos', 'Niches')}</h2>${stacks(ctx)}</div>
+</section>
+${closing(ctx, { title: t('¿Tu feed necesita <em>magia</em>?', 'Does your feed need <em>magic</em>?') })}`;
+  return layout(ctx, {
+    title: pick(social.name),
+    description: t('Diseño para redes sociales por nichos: podcast, fitness y wellness, marca personal, lifestyle y plantillas.', 'Social media design by niche: podcast, fitness & wellness, personal brand, lifestyle and templates.'),
+    path: '/proyectos/social-media/',
+    bodyClass: 'page-social',
+    jsonld: [crumbs(ctx, pick(social.name), 'social-media')],
     body,
   });
 }
 
 /* ---------- Edición de video ---------- */
 export function videoPage(ctx) {
-  const p = reels;
-  const items = p.items
+  const { t, pick } = ctx;
+  const items = reels.items
     .map(
-      (r, i) => `
-    <figure class="reel reveal">
-      <figcaption class="reel__label"><span>${String(i + 1).padStart(2, '0')}</span> ${esc(r.label)}</figcaption>
+      (r, i) => `<figure class="reel reveal">
       <div class="reel__frame" data-reel>
-        <video playsinline preload="none" poster="/assets/img/reel-${r.slug}-720.webp" data-src="/assets/video/${r.slug}.mp4" aria-label="Reel: ${esc(r.label)}"></video>
-        <button type="button" class="reel__play" data-reel-play aria-label="Reproducir reel: ${esc(r.label)}"><span aria-hidden="true">▶</span></button>
+        <video playsinline muted loop preload="none" poster="/assets/img/reel-${r.slug}-720.webp" data-src="/assets/video/${r.slug}.mp4" aria-label="Reel: ${esc(pick(r.label))}"></video>
+        <button type="button" class="reel__play" data-reel-play aria-label="${t('Reproducir con sonido', 'Play with sound')}: ${esc(pick(r.label))}"><span aria-hidden="true">▶</span></button>
       </div>
+      <figcaption class="reel__label"><span>${String(i + 1).padStart(2, '0')}</span> ${esc(pick(r.label))}</figcaption>
     </figure>`,
     )
     .join('');
   const body = `
-<article class="case">
-  <header class="case-hero case-hero--video" style="--case-bg:${p.theme.bg};--case-fg:${p.theme.fg};--case-accent:${p.theme.accent}">
-    <div class="container case-hero__grid">
-      <nav class="breadcrumb" aria-label="Ruta"><a href="/proyectos/">Proyectos</a> <span aria-hidden="true">/</span> <span aria-current="page">${esc(p.name)}</span></nav>
-      <h1 class="case-hero__title" style="view-transition-name: title-${p.slug}">${esc(p.name)}</h1>
-      <p class="case-hero__summary">${esc(p.summary)}</p>
-    </div>
-  </header>
-  <section class="container case-intro">
-    ${metaList(p, [['Formato', 'Reels verticales 9:16']])}
-    <div class="case-text"><div class="case-text__block reveal"><h2 class="label">Sobre esta colección</h2><p>${esc(p.intro)}</p></div></div>
-  </section>
-  <section class="container reels" aria-label="Reels">${items}</section>
-  ${nextBlock(p)}
-</article>`;
-  return layout({
-    title: 'Edición de video',
-    description: 'Edición de video y reels verticales: tutoriales, unboxing, voice over, promoción, bienestar, moda, inspiracional y e-commerce. Maga Studio.',
-    path: `/proyectos/${p.slug}/`,
-    current: '/proyectos/',
-    bodyClass: 'page-case page-video',
-    version: ctx.version,
-    ogImage: '/assets/img/reel-ecommerce-720.webp',
-    theme: p.theme.bg,
-    jsonld: [caseLd(p), crumbsLd(p)],
+<section class="band band--dark page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="${t('Ruta', 'Breadcrumb')}"><a href="${ctx.u('/proyectos/')}">${t('Proyectos', 'Work')}</a> / <span aria-current="page">${pick(reels.name)}</span></nav>
+    <h1 class="display reveal" style="view-transition-name: t-edicion-de-video">${t('Edición de <em>video</em>', 'Video <em>editing</em>')}</h1>
+    <p class="lead page-hero__lead reveal">${pick(reels.intro)}</p>
+  </div>
+</section>
+<section class="band band--dark band--flush" aria-label="Reels">
+  <div class="container reels-grid">${items}</div>
+</section>
+${closing(ctx)}`;
+  return layout(ctx, {
+    title: pick(reels.name),
+    description: t('Edición de reels: tutoriales, unboxing, voice over, promoción, bienestar, moda, inspiracional y e-commerce.', 'Reel editing: tutorials, unboxing, voice-over, promo, wellbeing, fashion, inspirational and e-commerce.'),
+    path: '/proyectos/edicion-de-video/',
+    bodyClass: 'page-video',
+    jsonld: [crumbs(ctx, pick(reels.name), 'edicion-de-video')],
     body,
   });
-}
-
-export function lightbox() {
-  return `
-<dialog class="lightbox" data-lightbox-dialog aria-label="Imagen ampliada">
-  <button type="button" class="lightbox__close" data-lightbox-close aria-label="Cerrar">Cerrar ✕</button>
-  <img alt="" data-lightbox-img>
-</dialog>`;
 }

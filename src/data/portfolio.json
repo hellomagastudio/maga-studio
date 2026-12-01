@@ -1,0 +1,2464 @@
+{
+ "brands": [
+  {
+   "slug": "academy-coffee-y-teas",
+   "order": 1,
+   "name": "Academy Coffee & Teas",
+   "disciplines": [
+    "packaging"
+   ],
+   "images": [
+    {
+     "id": "academy-coffee-y-teas-01",
+     "w": 4000,
+     "h": 3200,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "packaging",
+     "original": "01-marcas/01-academy-coffee-y-teas/academy-coffee-y-teas-empaque-01.webp"
+    },
+    {
+     "id": "academy-coffee-y-teas-02",
+     "w": 4000,
+     "h": 3200,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "packaging",
+     "original": "01-marcas/01-academy-coffee-y-teas/academy-coffee-y-teas-empaque-02.webp"
+    },
+    {
+     "id": "academy-coffee-y-teas-03",
+     "w": 4000,
+     "h": 3200,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "packaging",
+     "original": "01-marcas/01-academy-coffee-y-teas/academy-coffee-y-teas-empaque-03.webp"
+    },
+    {
+     "id": "academy-coffee-y-teas-04",
+     "w": 4000,
+     "h": 6000,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "packaging",
+     "original": "01-marcas/01-academy-coffee-y-teas/academy-coffee-y-teas-empaque-04.webp"
+    },
+    {
+     "id": "academy-coffee-y-teas-05",
+     "w": 4000,
+     "h": 6000,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "packaging",
+     "original": "01-marcas/01-academy-coffee-y-teas/academy-coffee-y-teas-empaque-05.webp"
+    },
+    {
+     "id": "academy-coffee-y-teas-06",
+     "w": 8000,
+     "h": 4501,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "packaging",
+     "original": "01-marcas/01-academy-coffee-y-teas/academy-coffee-y-teas-empaque-06.webp"
+    }
+   ],
+   "info": {
+    "industria": "",
+    "categoria": "",
+    "ano": "",
+    "cliente": "",
+    "contexto": "",
+    "concepto": "",
+    "solucion": ""
+   }
+  },
+  {
+   "slug": "aire",
+   "order": 2,
+   "name": "Aire",
+   "disciplines": [
+    "branding"
+   ],
+   "images": [
+    {
+     "id": "aire-01",
+     "w": 1920,
+     "h": 1080,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      1920
+     ],
+     "kind": "branding",
+     "original": "01-marcas/02-aire/aire-identidad-01.webp"
+    },
+    {
+     "id": "aire-02",
+     "w": 1920,
+     "h": 1080,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      1920
+     ],
+     "kind": "branding",
+     "original": "01-marcas/02-aire/aire-identidad-02.webp"
+    },
+    {
+     "id": "aire-03",
+     "w": 1920,
+     "h": 1080,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      1920
+     ],
+     "kind": "branding",
+     "original": "01-marcas/02-aire/aire-identidad-03.webp"
+    },
+    {
+     "id": "aire-04",
+     "w": 1920,
+     "h": 1080,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      1920
+     ],
+     "kind": "branding",
+     "original": "01-marcas/02-aire/aire-identidad-04.webp"
+    },
+    {
+     "id": "aire-05",
+     "w": 1920,
+     "h": 1080,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      1920
+     ],
+     "kind": "branding",
+     "original": "01-marcas/02-aire/aire-identidad-05.jpg"
+    }
+   ],
+   "info": {
+    "industria": "",
+    "categoria": "",
+    "ano": "",
+    "cliente": "",
+    "contexto": "",
+    "concepto": "",
+    "solucion": ""
+   }
+  },
+  {
+   "slug": "almazen",
+   "order": 3,
+   "name": "Almazen",
+   "disciplines": [
+    "packaging",
+    "branding"
+   ],
+   "images": [
+    {
+     "id": "almazen-01",
+     "w": 5693,
+     "h": 3201,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "packaging",
+     "original": "01-marcas/03-almazen/almazen-empaque-01.webp"
+    },
+    {
+     "id": "almazen-02",
+     "w": 2244,
+     "h": 2804,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2244
+     ],
+     "kind": "branding",
+     "original": "01-marcas/03-almazen/almazen-identidad-01.webp"
+    },
+    {
+     "id": "almazen-03",
+     "w": 5693,
+     "h": 3201,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/03-almazen/almazen-identidad-02.webp"
+    },
+    {
+     "id": "almazen-04",
+     "w": 5692,
+     "h": 3201,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/03-almazen/almazen-identidad-03.webp"
+    }
+   ],
+   "info": {
+    "industria": "",
+    "categoria": "",
+    "ano": "",
+    "cliente": "",
+    "contexto": "",
+    "concepto": "",
+    "solucion": ""
+   }
+  },
+  {
+   "slug": "anka",
+   "order": 4,
+   "name": "Anka",
+   "disciplines": [
+    "packaging"
+   ],
+   "images": [
+    {
+     "id": "anka-01",
+     "w": 2000,
+     "h": 1400,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2000
+     ],
+     "kind": "packaging",
+     "original": "01-marcas/04-anka/anka-empaque-01.webp"
+    },
+    {
+     "id": "anka-02",
+     "w": 8000,
+     "h": 4501,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "packaging",
+     "original": "01-marcas/04-anka/anka-empaque-02.webp"
+    }
+   ],
+   "info": {
+    "industria": "",
+    "categoria": "",
+    "ano": "",
+    "cliente": "",
+    "contexto": "",
+    "concepto": "",
+    "solucion": ""
+   }
+  },
+  {
+   "slug": "anmei-zhu",
+   "order": 5,
+   "name": "Anmei Zhu",
+   "disciplines": [
+    "branding",
+    "redes"
+   ],
+   "images": [
+    {
+     "id": "anmei-zhu-01",
+     "w": 1920,
+     "h": 1080,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      1920
+     ],
+     "kind": "branding",
+     "original": "01-marcas/05-anmei-zhu/anmei-zhu-identidad-01.jpg"
+    },
+    {
+     "id": "anmei-zhu-02",
+     "w": 1920,
+     "h": 1080,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      1920
+     ],
+     "kind": "branding",
+     "original": "01-marcas/05-anmei-zhu/anmei-zhu-identidad-02.webp"
+    },
+    {
+     "id": "anmei-zhu-03",
+     "w": 1920,
+     "h": 1080,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      1920
+     ],
+     "kind": "branding",
+     "original": "01-marcas/05-anmei-zhu/anmei-zhu-identidad-03.webp"
+    },
+    {
+     "id": "anmei-zhu-04",
+     "w": 1920,
+     "h": 1080,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      1920
+     ],
+     "kind": "redes",
+     "original": "01-marcas/05-anmei-zhu/anmei-zhu-redes-01.webp"
+    }
+   ],
+   "info": {
+    "industria": "",
+    "categoria": "",
+    "ano": "",
+    "cliente": "",
+    "contexto": "",
+    "concepto": "",
+    "solucion": ""
+   }
+  },
+  {
+   "slug": "astro",
+   "order": 6,
+   "name": "Astro",
+   "disciplines": [
+    "digital"
+   ],
+   "images": [
+    {
+     "id": "astro-01",
+     "w": 3840,
+     "h": 3840,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "digital",
+     "original": "01-marcas/06-astro/astro-digital-01.webp"
+    },
+    {
+     "id": "astro-02",
+     "w": 3333,
+     "h": 3333,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "digital",
+     "original": "01-marcas/06-astro/astro-digital-02.webp"
+    },
+    {
+     "id": "astro-03",
+     "w": 3333,
+     "h": 3333,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "digital",
+     "original": "01-marcas/06-astro/astro-digital-03.webp"
+    }
+   ],
+   "info": {
+    "industria": "",
+    "categoria": "",
+    "ano": "",
+    "cliente": "",
+    "contexto": "",
+    "concepto": "",
+    "solucion": ""
+   }
+  },
+  {
+   "slug": "atelaye",
+   "order": 7,
+   "name": "Atelaye",
+   "disciplines": [
+    "packaging",
+    "branding"
+   ],
+   "images": [
+    {
+     "id": "atelaye-01",
+     "w": 6000,
+     "h": 4002,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "packaging",
+     "original": "01-marcas/07-atelaye/atelaye-empaque-01.webp"
+    },
+    {
+     "id": "atelaye-02",
+     "w": 1920,
+     "h": 1080,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      1920
+     ],
+     "kind": "branding",
+     "original": "01-marcas/07-atelaye/atelaye-identidad-01.jpg"
+    },
+    {
+     "id": "atelaye-03",
+     "w": 8001,
+     "h": 4501,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/07-atelaye/atelaye-identidad-02.webp"
+    },
+    {
+     "id": "atelaye-04",
+     "w": 8001,
+     "h": 4501,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/07-atelaye/atelaye-identidad-03.webp"
+    }
+   ],
+   "info": {
+    "industria": "",
+    "categoria": "",
+    "ano": "",
+    "cliente": "",
+    "contexto": "",
+    "concepto": "",
+    "solucion": ""
+   }
+  },
+  {
+   "slug": "aura-coffee",
+   "order": 8,
+   "name": "Aura Coffee",
+   "disciplines": [
+    "packaging"
+   ],
+   "images": [
+    {
+     "id": "aura-coffee-01",
+     "w": 1440,
+     "h": 1800,
+     "widths": [
+      480,
+      800,
+      1200,
+      1440
+     ],
+     "kind": "packaging",
+     "original": "01-marcas/08-aura-coffee/aura-coffee-empaque-01.webp"
+    },
+    {
+     "id": "aura-coffee-02",
+     "w": 4000,
+     "h": 4000,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "packaging",
+     "original": "01-marcas/08-aura-coffee/aura-coffee-empaque-02.webp"
+    },
+    {
+     "id": "aura-coffee-03",
+     "w": 1290,
+     "h": 1744,
+     "widths": [
+      480,
+      800,
+      1200,
+      1290
+     ],
+     "kind": "packaging",
+     "original": "01-marcas/08-aura-coffee/aura-coffee-empaque-03.webp"
+    }
+   ],
+   "info": {
+    "industria": "",
+    "categoria": "",
+    "ano": "",
+    "cliente": "",
+    "contexto": "",
+    "concepto": "",
+    "solucion": ""
+   }
+  },
+  {
+   "slug": "bachelorella",
+   "order": 9,
+   "name": "Bachelorella",
+   "disciplines": [
+    "branding"
+   ],
+   "images": [
+    {
+     "id": "bachelorella-01",
+     "w": 3509,
+     "h": 2481,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/09-bachelorella/bachelorella-identidad-01.webp"
+    },
+    {
+     "id": "bachelorella-02",
+     "w": 3509,
+     "h": 2481,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/09-bachelorella/bachelorella-identidad-02.webp"
+    },
+    {
+     "id": "bachelorella-03",
+     "w": 3509,
+     "h": 2481,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/09-bachelorella/bachelorella-identidad-03.webp"
+    },
+    {
+     "id": "bachelorella-04",
+     "w": 3000,
+     "h": 2000,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/09-bachelorella/bachelorella-identidad-04.webp"
+    }
+   ],
+   "info": {
+    "industria": "",
+    "categoria": "",
+    "ano": "",
+    "cliente": "",
+    "contexto": "",
+    "concepto": "",
+    "solucion": ""
+   }
+  },
+  {
+   "slug": "banana-brunch",
+   "order": 10,
+   "name": "Banana Brunch",
+   "disciplines": [
+    "branding"
+   ],
+   "images": [
+    {
+     "id": "banana-brunch-01",
+     "w": 8001,
+     "h": 4500,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/10-banana-brunch/banana-brunch-identidad-01.webp"
+    },
+    {
+     "id": "banana-brunch-02",
+     "w": 8001,
+     "h": 4500,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/10-banana-brunch/banana-brunch-identidad-02.webp"
+    },
+    {
+     "id": "banana-brunch-03",
+     "w": 8001,
+     "h": 4500,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/10-banana-brunch/banana-brunch-identidad-03.webp"
+    },
+    {
+     "id": "banana-brunch-04",
+     "w": 8001,
+     "h": 4501,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/10-banana-brunch/banana-brunch-identidad-04.webp"
+    }
+   ],
+   "info": {
+    "industria": "",
+    "categoria": "",
+    "ano": "",
+    "cliente": "",
+    "contexto": "",
+    "concepto": "",
+    "solucion": ""
+   }
+  },
+  {
+   "slug": "bare-skin",
+   "order": 11,
+   "name": "Bare Skin",
+   "disciplines": [
+    "packaging",
+    "branding",
+    "redes"
+   ],
+   "images": [
+    {
+     "id": "bare-skin-01",
+     "w": 5692,
+     "h": 3200,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "packaging",
+     "original": "01-marcas/11-bare-skin/bare-skin-empaque-01.webp"
+    },
+    {
+     "id": "bare-skin-02",
+     "w": 5692,
+     "h": 3200,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "packaging",
+     "original": "01-marcas/11-bare-skin/bare-skin-empaque-02.webp"
+    },
+    {
+     "id": "bare-skin-03",
+     "w": 5692,
+     "h": 3200,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "packaging",
+     "original": "01-marcas/11-bare-skin/bare-skin-empaque-03.webp"
+    },
+    {
+     "id": "bare-skin-04",
+     "w": 5692,
+     "h": 3201,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/11-bare-skin/bare-skin-identidad-01.webp"
+    },
+    {
+     "id": "bare-skin-05",
+     "w": 5692,
+     "h": 3200,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "redes",
+     "original": "01-marcas/11-bare-skin/bare-skin-redes-01.webp"
+    }
+   ],
+   "info": {
+    "industria": "",
+    "categoria": "",
+    "ano": "",
+    "cliente": "",
+    "contexto": "",
+    "concepto": "",
+    "solucion": ""
+   }
+  },
+  {
+   "slug": "boemia",
+   "order": 12,
+   "name": "Boemia",
+   "disciplines": [
+    "branding"
+   ],
+   "images": [
+    {
+     "id": "boemia-01",
+     "w": 1080,
+     "h": 1251,
+     "widths": [
+      480,
+      800,
+      1080
+     ],
+     "kind": "branding",
+     "original": "01-marcas/12-boemia/boemia-identidad-01.webp"
+    },
+    {
+     "id": "boemia-02",
+     "w": 1080,
+     "h": 1251,
+     "widths": [
+      480,
+      800,
+      1080
+     ],
+     "kind": "branding",
+     "original": "01-marcas/12-boemia/boemia-identidad-02.webp"
+    },
+    {
+     "id": "boemia-03",
+     "w": 4200,
+     "h": 3600,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/12-boemia/boemia-identidad-03.webp"
+    }
+   ],
+   "info": {
+    "industria": "",
+    "categoria": "",
+    "ano": "",
+    "cliente": "",
+    "contexto": "",
+    "concepto": "",
+    "solucion": ""
+   }
+  },
+  {
+   "slug": "botanical-repair",
+   "order": 13,
+   "name": "Botanical Repair",
+   "disciplines": [
+    "packaging"
+   ],
+   "images": [
+    {
+     "id": "botanical-repair-01",
+     "w": 1080,
+     "h": 1350,
+     "widths": [
+      480,
+      800,
+      1080
+     ],
+     "kind": "packaging",
+     "original": "01-marcas/13-botanical-repair/botanical-repair-empaque-01.webp"
+    },
+    {
+     "id": "botanical-repair-02",
+     "w": 1080,
+     "h": 1350,
+     "widths": [
+      480,
+      800,
+      1080
+     ],
+     "kind": "packaging",
+     "original": "01-marcas/13-botanical-repair/botanical-repair-empaque-02.jpg"
+    },
+    {
+     "id": "botanical-repair-03",
+     "w": 1080,
+     "h": 1350,
+     "widths": [
+      480,
+      800,
+      1080
+     ],
+     "kind": "packaging",
+     "original": "01-marcas/13-botanical-repair/botanical-repair-empaque-03.webp"
+    }
+   ],
+   "info": {
+    "industria": "",
+    "categoria": "",
+    "ano": "",
+    "cliente": "",
+    "contexto": "",
+    "concepto": "",
+    "solucion": ""
+   }
+  },
+  {
+   "slug": "champagne-pages",
+   "order": 14,
+   "name": "Champagne Pages",
+   "disciplines": [
+    "branding"
+   ],
+   "images": [
+    {
+     "id": "champagne-pages-01",
+     "w": 5692,
+     "h": 3200,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/14-champagne-pages/champagne-pages-identidad-01.webp"
+    },
+    {
+     "id": "champagne-pages-02",
+     "w": 5692,
+     "h": 3200,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/14-champagne-pages/champagne-pages-identidad-02.webp"
+    },
+    {
+     "id": "champagne-pages-03",
+     "w": 5692,
+     "h": 3201,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/14-champagne-pages/champagne-pages-identidad-03.webp"
+    },
+    {
+     "id": "champagne-pages-04",
+     "w": 8001,
+     "h": 4500,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/14-champagne-pages/champagne-pages-identidad-04.webp"
+    }
+   ],
+   "info": {
+    "industria": "",
+    "categoria": "",
+    "ano": "",
+    "cliente": "",
+    "contexto": "",
+    "concepto": "",
+    "solucion": ""
+   }
+  },
+  {
+   "slug": "costal-colombia",
+   "order": 15,
+   "name": "Costal Colombia",
+   "disciplines": [
+    "branding"
+   ],
+   "images": [
+    {
+     "id": "costal-colombia-01",
+     "w": 5732,
+     "h": 3703,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/15-costal-colombia/costal-colombia-identidad-01.webp"
+    },
+    {
+     "id": "costal-colombia-02",
+     "w": 5732,
+     "h": 3704,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/15-costal-colombia/costal-colombia-identidad-02.webp"
+    },
+    {
+     "id": "costal-colombia-03",
+     "w": 5732,
+     "h": 3704,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/15-costal-colombia/costal-colombia-identidad-03.webp"
+    },
+    {
+     "id": "costal-colombia-04",
+     "w": 5732,
+     "h": 3703,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/15-costal-colombia/costal-colombia-identidad-04.webp"
+    }
+   ],
+   "info": {
+    "industria": "",
+    "categoria": "",
+    "ano": "",
+    "cliente": "",
+    "contexto": "",
+    "concepto": "",
+    "solucion": ""
+   }
+  },
+  {
+   "slug": "eusora",
+   "order": 16,
+   "name": "Eusora",
+   "disciplines": [
+    "packaging"
+   ],
+   "images": [
+    {
+     "id": "eusora-01",
+     "w": 3000,
+     "h": 4000,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "packaging",
+     "original": "01-marcas/16-eusora/eusora-empaque-01.webp"
+    }
+   ],
+   "info": {
+    "industria": "",
+    "categoria": "",
+    "ano": "",
+    "cliente": "",
+    "contexto": "",
+    "concepto": "",
+    "solucion": ""
+   }
+  },
+  {
+   "slug": "hayan",
+   "order": 17,
+   "name": "Hayan",
+   "disciplines": [
+    "packaging"
+   ],
+   "images": [
+    {
+     "id": "hayan-01",
+     "w": 5000,
+     "h": 3334,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "packaging",
+     "original": "01-marcas/17-hayan/hayan-empaque-01.webp"
+    }
+   ],
+   "info": {
+    "industria": "",
+    "categoria": "",
+    "ano": "",
+    "cliente": "",
+    "contexto": "",
+    "concepto": "",
+    "solucion": ""
+   }
+  },
+  {
+   "slug": "inner-elixir",
+   "order": 18,
+   "name": "Inner Elixir",
+   "disciplines": [
+    "packaging",
+    "branding"
+   ],
+   "images": [
+    {
+     "id": "inner-elixir-01",
+     "w": 4500,
+     "h": 3002,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "packaging",
+     "original": "01-marcas/18-inner-elixir/inner-elixir-empaque-01.webp"
+    },
+    {
+     "id": "inner-elixir-02",
+     "w": 1920,
+     "h": 1080,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      1920
+     ],
+     "kind": "branding",
+     "original": "01-marcas/18-inner-elixir/inner-elixir-identidad-01.webp"
+    },
+    {
+     "id": "inner-elixir-03",
+     "w": 1920,
+     "h": 1080,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      1920
+     ],
+     "kind": "branding",
+     "original": "01-marcas/18-inner-elixir/inner-elixir-identidad-02.webp"
+    }
+   ],
+   "info": {
+    "industria": "",
+    "categoria": "",
+    "ano": "",
+    "cliente": "",
+    "contexto": "",
+    "concepto": "",
+    "solucion": ""
+   }
+  },
+  {
+   "slug": "intro-glow",
+   "order": 19,
+   "name": "Intro Glow",
+   "disciplines": [
+    "branding"
+   ],
+   "images": [
+    {
+     "id": "intro-glow-01",
+     "w": 4500,
+     "h": 3000,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/19-intro-glow/intro-glow-identidad-01.webp"
+    },
+    {
+     "id": "intro-glow-02",
+     "w": 3000,
+     "h": 2300,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/19-intro-glow/intro-glow-identidad-02.webp"
+    },
+    {
+     "id": "intro-glow-03",
+     "w": 8000,
+     "h": 4501,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/19-intro-glow/intro-glow-identidad-03.webp"
+    },
+    {
+     "id": "intro-glow-04",
+     "w": 1920,
+     "h": 1080,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      1920
+     ],
+     "kind": "branding",
+     "original": "01-marcas/19-intro-glow/intro-glow-identidad-04.webp"
+    }
+   ],
+   "info": {
+    "industria": "",
+    "categoria": "",
+    "ano": "",
+    "cliente": "",
+    "contexto": "",
+    "concepto": "",
+    "solucion": ""
+   }
+  },
+  {
+   "slug": "job1stop",
+   "order": 20,
+   "name": "Job1Stop",
+   "disciplines": [
+    "branding"
+   ],
+   "images": [
+    {
+     "id": "job1stop-01",
+     "w": 6400,
+     "h": 4800,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/20-job1stop/job1stop-identidad-01.webp"
+    },
+    {
+     "id": "job1stop-02",
+     "w": 8001,
+     "h": 4501,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/20-job1stop/job1stop-identidad-02.webp"
+    },
+    {
+     "id": "job1stop-03",
+     "w": 8000,
+     "h": 4501,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/20-job1stop/job1stop-identidad-03.webp"
+    },
+    {
+     "id": "job1stop-04",
+     "w": 8001,
+     "h": 4500,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/20-job1stop/job1stop-identidad-04.webp"
+    }
+   ],
+   "info": {
+    "industria": "",
+    "categoria": "",
+    "ano": "",
+    "cliente": "",
+    "contexto": "",
+    "concepto": "",
+    "solucion": ""
+   }
+  },
+  {
+   "slug": "koala-drinks",
+   "order": 21,
+   "name": "Koala Drinks",
+   "disciplines": [
+    "packaging",
+    "branding"
+   ],
+   "images": [
+    {
+     "id": "koala-drinks-01",
+     "w": 5693,
+     "h": 3201,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "packaging",
+     "original": "01-marcas/21-koala-drinks/koala-drinks-empaque-01.webp"
+    },
+    {
+     "id": "koala-drinks-02",
+     "w": 5693,
+     "h": 3201,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/21-koala-drinks/koala-drinks-identidad-01.webp"
+    }
+   ],
+   "info": {
+    "industria": "",
+    "categoria": "",
+    "ano": "",
+    "cliente": "",
+    "contexto": "",
+    "concepto": "",
+    "solucion": ""
+   }
+  },
+  {
+   "slug": "kooch-y-co",
+   "order": 22,
+   "name": "Kooch & Co",
+   "disciplines": [
+    "packaging"
+   ],
+   "images": [
+    {
+     "id": "kooch-y-co-01",
+     "w": 5460,
+     "h": 3642,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "packaging",
+     "original": "01-marcas/22-kooch-y-co/kooch-y-co-empaque-01.webp"
+    }
+   ],
+   "info": {
+    "industria": "",
+    "categoria": "",
+    "ano": "",
+    "cliente": "",
+    "contexto": "",
+    "concepto": "",
+    "solucion": ""
+   }
+  },
+  {
+   "slug": "luxe-styling",
+   "order": 23,
+   "name": "Luxe Styling",
+   "disciplines": [
+    "branding"
+   ],
+   "images": [
+    {
+     "id": "luxe-styling-01",
+     "w": 8001,
+     "h": 4501,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/23-luxe-styling/luxe-styling-identidad-01.webp"
+    },
+    {
+     "id": "luxe-styling-02",
+     "w": 8001,
+     "h": 4500,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/23-luxe-styling/luxe-styling-identidad-02.webp"
+    },
+    {
+     "id": "luxe-styling-03",
+     "w": 8001,
+     "h": 4500,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/23-luxe-styling/luxe-styling-identidad-03.webp"
+    }
+   ],
+   "info": {
+    "industria": "",
+    "categoria": "",
+    "ano": "",
+    "cliente": "",
+    "contexto": "",
+    "concepto": "",
+    "solucion": ""
+   }
+  },
+  {
+   "slug": "matemagic",
+   "order": 24,
+   "name": "Matemagic",
+   "disciplines": [
+    "packaging"
+   ],
+   "images": [
+    {
+     "id": "matemagic-01",
+     "w": 1024,
+     "h": 768,
+     "widths": [
+      480,
+      800,
+      1024
+     ],
+     "kind": "packaging",
+     "original": "01-marcas/24-matemagic/matemagic-empaque-01.webp"
+    }
+   ],
+   "info": {
+    "industria": "",
+    "categoria": "",
+    "ano": "",
+    "cliente": "",
+    "contexto": "",
+    "concepto": "",
+    "solucion": ""
+   }
+  },
+  {
+   "slug": "melu-bonilla",
+   "order": 25,
+   "name": "Melu Bonilla",
+   "disciplines": [
+    "branding"
+   ],
+   "images": [
+    {
+     "id": "melu-bonilla-01",
+     "w": 1920,
+     "h": 1080,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      1920
+     ],
+     "kind": "branding",
+     "original": "01-marcas/25-melu-bonilla/melu-bonilla-identidad-01.webp"
+    },
+    {
+     "id": "melu-bonilla-02",
+     "w": 8001,
+     "h": 4501,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/25-melu-bonilla/melu-bonilla-identidad-02.webp"
+    },
+    {
+     "id": "melu-bonilla-03",
+     "w": 8001,
+     "h": 4501,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/25-melu-bonilla/melu-bonilla-identidad-03.webp"
+    },
+    {
+     "id": "melu-bonilla-04",
+     "w": 8000,
+     "h": 4430,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/25-melu-bonilla/melu-bonilla-identidad-04.webp"
+    }
+   ],
+   "info": {
+    "industria": "",
+    "categoria": "",
+    "ano": "",
+    "cliente": "",
+    "contexto": "",
+    "concepto": "",
+    "solucion": ""
+   }
+  },
+  {
+   "slug": "mylk-mate",
+   "order": 26,
+   "name": "Mylk Mate",
+   "disciplines": [
+    "packaging",
+    "branding"
+   ],
+   "images": [
+    {
+     "id": "mylk-mate-01",
+     "w": 736,
+     "h": 491,
+     "widths": [
+      480,
+      736
+     ],
+     "kind": "packaging",
+     "original": "01-marcas/26-mylk-mate/mylk-mate-empaque-01.webp"
+    },
+    {
+     "id": "mylk-mate-02",
+     "w": 736,
+     "h": 491,
+     "widths": [
+      480,
+      736
+     ],
+     "kind": "branding",
+     "original": "01-marcas/26-mylk-mate/mylk-mate-identidad-01.webp"
+    },
+    {
+     "id": "mylk-mate-03",
+     "w": 736,
+     "h": 491,
+     "widths": [
+      480,
+      736
+     ],
+     "kind": "branding",
+     "original": "01-marcas/26-mylk-mate/mylk-mate-identidad-02.webp"
+    }
+   ],
+   "info": {
+    "industria": "",
+    "categoria": "",
+    "ano": "",
+    "cliente": "",
+    "contexto": "",
+    "concepto": "",
+    "solucion": ""
+   }
+  },
+  {
+   "slug": "ne-y-sens",
+   "order": 27,
+   "name": "Ne&sens",
+   "disciplines": [
+    "packaging"
+   ],
+   "images": [
+    {
+     "id": "ne-y-sens-01",
+     "w": 4000,
+     "h": 4613,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "packaging",
+     "original": "01-marcas/27-ne-y-sens/ne-y-sens-empaque-01.webp"
+    }
+   ],
+   "info": {
+    "industria": "",
+    "categoria": "",
+    "ano": "",
+    "cliente": "",
+    "contexto": "",
+    "concepto": "",
+    "solucion": ""
+   }
+  },
+  {
+   "slug": "neuma",
+   "order": 28,
+   "name": "Neuma",
+   "disciplines": [
+    "branding"
+   ],
+   "images": [
+    {
+     "id": "neuma-01",
+     "w": 1456,
+     "h": 816,
+     "widths": [
+      480,
+      800,
+      1200,
+      1456
+     ],
+     "kind": "branding",
+     "original": "01-marcas/28-neuma/neuma-identidad-01.webp"
+    },
+    {
+     "id": "neuma-02",
+     "w": 8001,
+     "h": 4501,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/28-neuma/neuma-identidad-02.webp"
+    },
+    {
+     "id": "neuma-03",
+     "w": 8000,
+     "h": 4501,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/28-neuma/neuma-identidad-03.webp"
+    }
+   ],
+   "info": {
+    "industria": "",
+    "categoria": "",
+    "ano": "",
+    "cliente": "",
+    "contexto": "",
+    "concepto": "",
+    "solucion": ""
+   }
+  },
+  {
+   "slug": "nuo-gallery",
+   "order": 29,
+   "name": "Nuo Gallery",
+   "disciplines": [
+    "branding"
+   ],
+   "images": [
+    {
+     "id": "nuo-gallery-01",
+     "w": 4267,
+     "h": 3201,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/29-nuo-gallery/nuo-gallery-identidad-01.webp"
+    },
+    {
+     "id": "nuo-gallery-02",
+     "w": 4267,
+     "h": 3201,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/29-nuo-gallery/nuo-gallery-identidad-02.webp"
+    },
+    {
+     "id": "nuo-gallery-03",
+     "w": 4267,
+     "h": 3201,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/29-nuo-gallery/nuo-gallery-identidad-03.webp"
+    }
+   ],
+   "info": {
+    "industria": "",
+    "categoria": "",
+    "ano": "",
+    "cliente": "",
+    "contexto": "",
+    "concepto": "",
+    "solucion": ""
+   }
+  },
+  {
+   "slug": "onar",
+   "order": 30,
+   "name": "Onar",
+   "disciplines": [
+    "packaging",
+    "branding"
+   ],
+   "images": [
+    {
+     "id": "onar-01",
+     "w": 5000,
+     "h": 3334,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "packaging",
+     "original": "01-marcas/30-onar/onar-empaque-01.webp"
+    },
+    {
+     "id": "onar-02",
+     "w": 4000,
+     "h": 2857,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "packaging",
+     "original": "01-marcas/30-onar/onar-empaque-02.webp"
+    },
+    {
+     "id": "onar-03",
+     "w": 5000,
+     "h": 3334,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/30-onar/onar-identidad-01.webp"
+    }
+   ],
+   "info": {
+    "industria": "",
+    "categoria": "",
+    "ano": "",
+    "cliente": "",
+    "contexto": "",
+    "concepto": "",
+    "solucion": ""
+   }
+  },
+  {
+   "slug": "ouro",
+   "order": 31,
+   "name": "Ouro",
+   "disciplines": [
+    "packaging",
+    "branding"
+   ],
+   "images": [
+    {
+     "id": "ouro-01",
+     "w": 4800,
+     "h": 3584,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "packaging",
+     "original": "01-marcas/31-ouro/ouro-empaque-01.webp"
+    },
+    {
+     "id": "ouro-02",
+     "w": 4800,
+     "h": 3584,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "packaging",
+     "original": "01-marcas/31-ouro/ouro-empaque-02.webp"
+    },
+    {
+     "id": "ouro-03",
+     "w": 4800,
+     "h": 3584,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "packaging",
+     "original": "01-marcas/31-ouro/ouro-empaque-03.webp"
+    },
+    {
+     "id": "ouro-04",
+     "w": 4800,
+     "h": 3584,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/31-ouro/ouro-identidad-01.webp"
+    }
+   ],
+   "info": {
+    "industria": "",
+    "categoria": "",
+    "ano": "",
+    "cliente": "",
+    "contexto": "",
+    "concepto": "",
+    "solucion": ""
+   }
+  },
+  {
+   "slug": "peppy-ram",
+   "order": 32,
+   "name": "Peppy Ram",
+   "disciplines": [
+    "packaging"
+   ],
+   "images": [
+    {
+     "id": "peppy-ram-01",
+     "w": 2200,
+     "h": 1540,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2200
+     ],
+     "kind": "packaging",
+     "original": "01-marcas/32-peppy-ram/peppy-ram-empaque-01.webp"
+    },
+    {
+     "id": "peppy-ram-02",
+     "w": 2200,
+     "h": 1540,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2200
+     ],
+     "kind": "packaging",
+     "original": "01-marcas/32-peppy-ram/peppy-ram-empaque-02.webp"
+    }
+   ],
+   "info": {
+    "industria": "",
+    "categoria": "",
+    "ano": "",
+    "cliente": "",
+    "contexto": "",
+    "concepto": "",
+    "solucion": ""
+   }
+  },
+  {
+   "slug": "pinou",
+   "order": 33,
+   "name": "Pinou",
+   "disciplines": [
+    "papeleria"
+   ],
+   "images": [
+    {
+     "id": "pinou-01",
+     "w": 3000,
+     "h": 2000,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "papeleria",
+     "original": "01-marcas/33-pinou/pinou-papeleria-01.webp"
+    }
+   ],
+   "info": {
+    "industria": "",
+    "categoria": "",
+    "ano": "",
+    "cliente": "",
+    "contexto": "",
+    "concepto": "",
+    "solucion": ""
+   }
+  },
+  {
+   "slug": "poggesi",
+   "order": 34,
+   "name": "Poggesi",
+   "disciplines": [
+    "packaging"
+   ],
+   "images": [
+    {
+     "id": "poggesi-01",
+     "w": 6000,
+     "h": 4000,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "packaging",
+     "original": "01-marcas/34-poggesi/poggesi-empaque-01.webp"
+    },
+    {
+     "id": "poggesi-02",
+     "w": 6000,
+     "h": 4000,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "packaging",
+     "original": "01-marcas/34-poggesi/poggesi-empaque-02.webp"
+    },
+    {
+     "id": "poggesi-03",
+     "w": 6000,
+     "h": 4000,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "packaging",
+     "original": "01-marcas/34-poggesi/poggesi-empaque-03.webp"
+    }
+   ],
+   "info": {
+    "industria": "",
+    "categoria": "",
+    "ano": "",
+    "cliente": "",
+    "contexto": "",
+    "concepto": "",
+    "solucion": ""
+   }
+  },
+  {
+   "slug": "reinvent",
+   "order": 35,
+   "name": "Reinvent",
+   "disciplines": [
+    "branding"
+   ],
+   "images": [
+    {
+     "id": "reinvent-01",
+     "w": 8001,
+     "h": 4501,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/35-reinvent/reinvent-identidad-01.webp"
+    },
+    {
+     "id": "reinvent-02",
+     "w": 8000,
+     "h": 4501,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/35-reinvent/reinvent-identidad-02.webp"
+    },
+    {
+     "id": "reinvent-03",
+     "w": 8001,
+     "h": 4500,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/35-reinvent/reinvent-identidad-03.webp"
+    },
+    {
+     "id": "reinvent-04",
+     "w": 8000,
+     "h": 4500,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/35-reinvent/reinvent-identidad-04.webp"
+    }
+   ],
+   "info": {
+    "industria": "",
+    "categoria": "",
+    "ano": "",
+    "cliente": "",
+    "contexto": "",
+    "concepto": "",
+    "solucion": ""
+   }
+  },
+  {
+   "slug": "roam-society",
+   "order": 36,
+   "name": "Roam Society",
+   "disciplines": [
+    "branding"
+   ],
+   "images": [
+    {
+     "id": "roam-society-01",
+     "w": 3000,
+     "h": 2000,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/36-roam-society/roam-society-identidad-01.jpg"
+    },
+    {
+     "id": "roam-society-02",
+     "w": 4697,
+     "h": 18413,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/36-roam-society/roam-society-identidad-02.jpg"
+    }
+   ],
+   "info": {
+    "industria": "",
+    "categoria": "",
+    "ano": "",
+    "cliente": "",
+    "contexto": "",
+    "concepto": "",
+    "solucion": ""
+   }
+  },
+  {
+   "slug": "roma",
+   "order": 37,
+   "name": "Roma",
+   "disciplines": [
+    "branding"
+   ],
+   "images": [
+    {
+     "id": "roma-01",
+     "w": 2175,
+     "h": 4571,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2175
+     ],
+     "kind": "branding",
+     "original": "01-marcas/37-roma/roma-identidad-01.webp"
+    },
+    {
+     "id": "roma-02",
+     "w": 3600,
+     "h": 2400,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/37-roma/roma-identidad-02.webp"
+    }
+   ],
+   "info": {
+    "industria": "",
+    "categoria": "",
+    "ano": "",
+    "cliente": "",
+    "contexto": "",
+    "concepto": "",
+    "solucion": ""
+   }
+  },
+  {
+   "slug": "the-habit-base",
+   "order": 38,
+   "name": "The Habit Base",
+   "disciplines": [
+    "branding",
+    "redes"
+   ],
+   "images": [
+    {
+     "id": "the-habit-base-01",
+     "w": 1920,
+     "h": 1080,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      1920
+     ],
+     "kind": "branding",
+     "original": "01-marcas/38-the-habit-base/the-habit-base-identidad-01.webp"
+    },
+    {
+     "id": "the-habit-base-02",
+     "w": 1920,
+     "h": 1080,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      1920
+     ],
+     "kind": "branding",
+     "original": "01-marcas/38-the-habit-base/the-habit-base-identidad-02.webp"
+    },
+    {
+     "id": "the-habit-base-03",
+     "w": 1920,
+     "h": 1080,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      1920
+     ],
+     "kind": "branding",
+     "original": "01-marcas/38-the-habit-base/the-habit-base-identidad-03.webp"
+    },
+    {
+     "id": "the-habit-base-04",
+     "w": 1920,
+     "h": 1080,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      1920
+     ],
+     "kind": "branding",
+     "original": "01-marcas/38-the-habit-base/the-habit-base-identidad-04.webp"
+    },
+    {
+     "id": "the-habit-base-05",
+     "w": 1920,
+     "h": 1080,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      1920
+     ],
+     "kind": "redes",
+     "original": "01-marcas/38-the-habit-base/the-habit-base-redes-01.webp"
+    }
+   ],
+   "info": {
+    "industria": "",
+    "categoria": "",
+    "ano": "",
+    "cliente": "",
+    "contexto": "",
+    "concepto": "",
+    "solucion": ""
+   }
+  },
+  {
+   "slug": "vesta-jewelry",
+   "order": 39,
+   "name": "Vesta Jewelry",
+   "disciplines": [
+    "branding"
+   ],
+   "images": [
+    {
+     "id": "vesta-jewelry-01",
+     "w": 1152,
+     "h": 864,
+     "widths": [
+      480,
+      800,
+      1152
+     ],
+     "kind": "branding",
+     "original": "01-marcas/39-vesta-jewelry/vesta-jewelry-identidad-01.webp"
+    },
+    {
+     "id": "vesta-jewelry-02",
+     "w": 1152,
+     "h": 864,
+     "widths": [
+      480,
+      800,
+      1152
+     ],
+     "kind": "branding",
+     "original": "01-marcas/39-vesta-jewelry/vesta-jewelry-identidad-02.webp"
+    },
+    {
+     "id": "vesta-jewelry-03",
+     "w": 5000,
+     "h": 3334,
+     "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2400
+     ],
+     "kind": "branding",
+     "original": "01-marcas/39-vesta-jewelry/vesta-jewelry-identidad-03.webp"
+    }
+   ],
+   "info": {
+    "industria": "",
+    "categoria": "",
+    "ano": "",
+    "cliente": "",
+    "contexto": "",
+    "concepto": "",
+    "solucion": ""
+   }
+  }
+ ],
+ "social": [
+  {
+   "id": "redes-plantillas-instagram-01",
+   "w": 1080,
+   "h": 1080,
+   "widths": [
+    480,
+    800,
+    1080
+   ]
+  },
+  {
+   "id": "redes-plantillas-instagram-02",
+   "w": 1080,
+   "h": 1080,
+   "widths": [
+    480,
+    800,
+    1080
+   ]
+  },
+  {
+   "id": "redes-plantillas-instagram-03",
+   "w": 1080,
+   "h": 1080,
+   "widths": [
+    480,
+    800,
+    1080
+   ]
+  },
+  {
+   "id": "redes-plantillas-skincare-01",
+   "w": 1080,
+   "h": 1080,
+   "widths": [
+    480,
+    800,
+    1080
+   ]
+  }
+ ]
+}

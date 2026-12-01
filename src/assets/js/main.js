@@ -2,10 +2,10 @@
 (() => {
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const EN = document.documentElement.lang === 'en';
+  const T = (es, en) => (EN ? en : es);
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-  requestAnimationFrame(() => document.body.classList.add('is-loaded'));
 
   /* ---------- Intro (una vez por sesión) ---------- */
   const loader = $('[data-loader]');
@@ -17,7 +17,6 @@
       document.documentElement.classList.add('is-loading');
       const count = $('[data-loader-count]', loader);
       const t0 = performance.now();
-      const dur = 1800;
       let done = false;
       const finish = () => {
         if (done) return;
@@ -28,7 +27,7 @@
         setTimeout(() => loader.remove(), 1100);
       };
       const tick = (t) => {
-        const p = Math.min(1, (t - t0) / dur);
+        const p = Math.min(1, (t - t0) / 1800);
         count.textContent = String(Math.round(p * 100)).padStart(3, '0');
         if (p < 1 && !done) requestAnimationFrame(tick); else finish();
       };
@@ -38,20 +37,16 @@
     }
   }
 
-  /* ---------- Cabecera: se oculta al bajar, aparece al subir ---------- */
+  /* ---------- Scroll: cabecera y manifiesto ---------- */
   const header = $('[data-header]');
-  let lastY = window.scrollY;
-  let ticking = false;
-  const rotators = $$('.hero__sticker, .philosophy__star, .cta__star, .talk__star, .manifest__star');
   const manifest = $('[data-manifest]');
+  let lastY = window.scrollY, ticking = false;
   const onScroll = () => {
     const y = window.scrollY;
     if (header && !document.body.classList.contains('menu-open')) {
-      header.classList.toggle('is-scrolled', y > 8);
-      header.classList.toggle('is-hidden', y > 300 && y > lastY + 2);
-      if (y < lastY - 2) header.classList.remove('is-hidden');
+      if (y > 300 && y > lastY + 2) header.classList.add('is-hidden');
+      if (y < lastY - 2 || y < 300) header.classList.remove('is-hidden');
     }
-    if (!reduced) rotators.forEach((el) => el.style.setProperty('--rot', (y * 0.08).toFixed(2)));
     if (manifest && !reduced) {
       const r = manifest.getBoundingClientRect();
       const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - window.innerHeight)));
@@ -71,7 +66,7 @@
     const setOpen = (open) => {
       toggle.setAttribute('aria-expanded', String(open));
       document.body.classList.toggle('menu-open', open);
-      label.textContent = open ? 'Cerrar' : 'Menú';
+      label.textContent = open ? label.dataset.close : label.dataset.open;
       if (open) {
         menu.hidden = false;
         requestAnimationFrame(() => menu.classList.add('is-open'));
@@ -85,123 +80,64 @@
       }
     };
     toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && document.body.classList.contains('menu-open')) { setOpen(false); toggle.focus(); }
-    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('menu-open')) { setOpen(false); toggle.focus(); } });
     $$('a', menu).forEach((a) => a.addEventListener('click', () => setOpen(false)));
-    window.matchMedia('(min-width: 1101px)').addEventListener('change', (e) => e.matches && setOpen(false));
+    window.matchMedia('(min-width: 1181px)').addEventListener('change', (e) => e.matches && setOpen(false));
   }
 
-  /* ---------- Apariciones al hacer scroll ---------- */
+  /* ---------- Apariciones ---------- */
   const reveals = $$('.reveal');
   if ('IntersectionObserver' in window && !reduced) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const el = entry.target;
-        // Escalonado suave entre hermanos que entran a la vez.
-        const siblings = [...el.parentElement.children].filter((c) => c.classList.contains('reveal'));
-        const i = Math.max(0, siblings.indexOf(el));
-        el.style.setProperty('--d', `${Math.min(i % 4, 3) * 0.08}s`);
-        el.classList.add('is-in');
-        io.unobserve(el);
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    const io = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const sib = [...el.parentElement.children].filter((c) => c.classList.contains('reveal'));
+      el.style.setProperty('--d', `${Math.min(Math.max(0, sib.indexOf(el)) % 4, 3) * 0.08}s`);
+      el.classList.add('is-in');
+      io.unobserve(el);
+    }), { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
     reveals.forEach((el) => io.observe(el));
-  } else {
-    reveals.forEach((el) => el.classList.add('is-in'));
-  }
+  } else reveals.forEach((el) => el.classList.add('is-in'));
 
-  /* ---------- Marquee: pausa fuera de pantalla ---------- */
+  /* ---------- Cinta: pausa fuera de pantalla ---------- */
   if ('IntersectionObserver' in window) {
-    const mo = new IntersectionObserver((entries) => entries.forEach((e) => e.target.classList.toggle('is-paused', !e.isIntersecting)));
-    $$('.marquee').forEach((m) => mo.observe(m));
+    const mo = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-paused', !e.isIntersecting)));
+    $$('.ribbon').forEach((m) => mo.observe(m));
   }
 
-  /* ---------- Hero: el índice cambia la imagen ---------- */
-  const heroMedia = $('[data-hero-media]');
-  if (heroMedia) {
-    const slides = $$('[data-slide]', heroMedia);
-    const triggers = $$('[data-slide-trigger]');
-    let current = 0;
-    let timer;
-    const show = (i) => {
-      current = i;
-      slides.forEach((s, k) => s.classList.toggle('is-active', k === i));
-      triggers.forEach((t, k) => t.classList.toggle('is-active', k === i));
-    };
-    triggers.forEach((t) => {
-      const i = Number(t.dataset.slideTrigger);
-      t.addEventListener('mouseenter', () => { show(i); clearInterval(timer); });
-      t.addEventListener('focus', () => { show(i); clearInterval(timer); });
-    });
-    // Rotación lenta y única mientras nadie interactúa (se detiene al primer hover).
-    if (!reduced) {
-      timer = setInterval(() => {
-        if (document.hidden) return;
-        show((current + 1) % slides.length);
-      }, 6000);
-    }
-  }
-
-  /* ---------- Índice de proyectos con vista previa que sigue al cursor ---------- */
-  const list = $('[data-preview-list]');
-  if (list && finePointer) {
-    const box = $('[data-preview-box]', list);
-    const items = $$('[data-preview-item]', box);
-    let x = 0, y = 0, tx = 0, ty = 0, raf;
+  /* ---------- Cursor estrella ---------- */
+  const cursor = $('.cursor');
+  if (cursor && finePointer && !reduced) {
+    let x = -100, y = -100, cx = -100, cy = -100, raf = 0;
     const loop = () => {
-      x += (tx - x) * 0.18; y += (ty - y) * 0.18;
-      box.style.setProperty('--x', `${x}px`);
-      box.style.setProperty('--y', `${y}px`);
-      raf = requestAnimationFrame(loop);
+      cx += (x - cx) * 0.18; cy += (y - cy) * 0.18;
+      cursor.style.transform = `translate3d(${cx + 14}px, ${cy + 14}px, 0)`;
+      raf = Math.abs(x - cx) + Math.abs(y - cy) > 0.3 ? requestAnimationFrame(loop) : 0;
     };
-    $$('[data-preview]', list).forEach((a) => {
-      a.addEventListener('mouseenter', () => {
-        items.forEach((it) => it.classList.toggle('is-active', it.dataset.previewItem === a.dataset.preview));
-        box.classList.add('is-visible');
-        if (!raf) loop();
-      });
-      a.addEventListener('mouseleave', () => box.classList.remove('is-visible'));
-      a.addEventListener('mousemove', (e) => { tx = e.clientX + 24; ty = e.clientY - 160; });
-    });
-    list.addEventListener('mouseleave', () => { cancelAnimationFrame(raf); raf = null; });
+    window.addEventListener('mousemove', (e) => {
+      x = e.clientX; y = e.clientY;
+      cursor.classList.add('is-on');
+      if (!raf) raf = requestAnimationFrame(loop);
+      cursor.classList.toggle('is-hover', !!e.target.closest('a, button, img, video, label, [data-stack]'));
+    }, { passive: true });
+    document.addEventListener('mouseleave', () => cursor.classList.remove('is-on'));
   }
 
-  /* ---------- Tira horizontal: arrastrar con el mouse ---------- */
-  $$('[data-drag-scroll]').forEach((rail) => {
-    if (!finePointer) return;
-    let down = false, startX = 0, startLeft = 0, moved = false;
-    rail.addEventListener('pointerdown', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      down = true; moved = false; startX = e.clientX; startLeft = rail.scrollLeft;
-    });
-    window.addEventListener('pointermove', (e) => {
-      if (!down) return;
-      const dx = e.clientX - startX;
-      if (Math.abs(dx) > 4) { moved = true; rail.classList.add('is-dragging'); }
-      rail.scrollLeft = startLeft - dx;
-    });
-    window.addEventListener('pointerup', () => { down = false; rail.classList.remove('is-dragging'); });
-    rail.addEventListener('click', (e) => { if (moved) e.preventDefault(); }, true);
-  });
-
-  /* ---------- Filtros de proyectos ---------- */
+  /* ---------- Filtros (portafolio) ---------- */
   const filters = $('[data-filters]');
   if (filters) {
-    const grid = $('[data-work-grid]');
-    const cards = $$('.work-card', grid);
     const status = $('[data-filter-status]');
     const apply = (key, btn) => {
       $$('.filter', filters).forEach((b) => { const on = b === btn; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', String(on)); });
       let n = 0;
-      cards.forEach((c) => {
-        const show = key === 'all' || c.dataset.discipline.split(' ').includes(key);
+      $$('[data-card]').forEach((c) => {
+        const groups = $('.brand-card', c).dataset.groups.split(' ');
+        const show = key === 'all' || groups.includes(key);
         c.hidden = !show;
         if (show) { n++; c.classList.add('is-in'); }
       });
-      grid.classList.toggle('is-filtered', key !== 'all');
-      status.textContent = `${n} proyecto${n === 1 ? '' : 's'}`;
+      $$('[data-group]').forEach((g) => { g.hidden = !$$('[data-card]', g).some((c) => !c.hidden); });
+      status.textContent = T(`${n} marcas`, `${n} brands`);
     };
     filters.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-filter]');
@@ -211,26 +147,74 @@
     });
   }
 
-  /* ---------- Reels: carga el video solo al reproducir ---------- */
+  /* ---------- Filtros (tienda) ---------- */
+  const shop = $('[data-shop-filters]');
+  if (shop) {
+    shop.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-filter]');
+      if (!btn) return;
+      $$('.filter', shop).forEach((b) => { const on = b === btn; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', String(on)); });
+      $$('.product').forEach((p) => { p.hidden = !(btn.dataset.filter === 'all' || p.dataset.cat === btn.dataset.filter); if (!p.hidden) p.classList.add('is-in'); });
+    });
+  }
+
+  /* ---------- Pilas de publicaciones ---------- */
+  $$('[data-stack]').forEach((stack) => {
+    const cards = $$('.stack__card', stack);
+    const deck = $('.stack__deck', stack);
+    const counter = $('[data-stack-i]', stack);
+    const n = cards.length;
+    let i = 0;
+    const render = () => {
+      cards.forEach((c, k) => { c.dataset.pos = String((k - i + n) % n); c.style.transform = ''; c.setAttribute('aria-hidden', String(k !== i)); });
+      counter.textContent = String(i + 1);
+    };
+    const go = (d) => { i = (i + d + n) % n; render(); };
+    $('[data-stack-prev]', stack).addEventListener('click', () => go(-1));
+    $('[data-stack-next]', stack).addEventListener('click', () => go(1));
+    deck.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
+    let sx = null, dx = 0;
+    deck.addEventListener('pointerdown', (e) => { sx = e.clientX; dx = 0; stack.classList.add('is-dragging'); deck.setPointerCapture?.(e.pointerId); });
+    deck.addEventListener('pointermove', (e) => {
+      if (sx === null) return;
+      dx = e.clientX - sx;
+      const top = cards[i];
+      top.style.transform = `translateX(${dx}px) rotate(${dx / 18}deg)`;
+    });
+    const end = () => {
+      if (sx === null) return;
+      stack.classList.remove('is-dragging');
+      sx = null;
+      if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1); else cards[i].style.transform = '';
+    };
+    deck.addEventListener('pointerup', end);
+    deck.addEventListener('pointercancel', end);
+    render();
+  });
+
+  /* ---------- Reels ---------- */
+  const playing = () => $$('.reel video').filter((v) => !v.paused);
   $$('[data-reel]').forEach((frame) => {
     const video = $('video', frame);
     const btn = $('[data-reel-play]', frame);
-    const figure = frame.closest('.reel');
+    const fig = frame.closest('.reel');
+    const load = () => { if (!video.getAttribute('src')) video.src = video.dataset.src; };
+    if (finePointer && !reduced) {
+      frame.addEventListener('mouseenter', () => { if (fig.classList.contains('is-playing')) return; load(); video.muted = true; video.play().catch(() => {}); fig.classList.add('is-previewing'); });
+      frame.addEventListener('mouseleave', () => { if (fig.classList.contains('is-playing')) return; video.pause(); fig.classList.remove('is-previewing'); });
+    }
     btn.addEventListener('click', () => {
-      $$('.reel.is-playing video').forEach((v) => { if (v !== video) v.pause(); });
-      if (!video.src) video.src = video.dataset.src;
+      playing().forEach((v) => { if (v !== video) { v.pause(); v.closest('.reel').classList.remove('is-playing', 'is-previewing'); } });
+      load();
+      video.muted = false;
+      video.loop = false;
       video.controls = true;
+      video.currentTime = 0;
       video.play().catch(() => {});
-      figure.classList.add('is-playing');
+      fig.classList.add('is-playing');
     });
-    video.addEventListener('play', () => {
-      $$('.reel video').forEach((v) => { if (v !== video) v.pause(); });
-      figure.classList.add('is-playing');
-    });
-    video.addEventListener('ended', () => { figure.classList.remove('is-playing'); video.controls = false; });
+    video.addEventListener('ended', () => { fig.classList.remove('is-playing'); video.controls = false; video.loop = true; });
   });
-
-  /* ---------- Carrusel de reels: botones anterior / siguiente ---------- */
   $$('[data-reel-rail]').forEach((rail) => {
     const track = $('[data-rail-track]', rail);
     const step = () => { const it = $('.reel', track); return it ? (it.getBoundingClientRect().width + 24) * 2 : 400; };
@@ -238,31 +222,19 @@
     $('[data-rail-next]', rail)?.addEventListener('click', () => track.scrollBy({ left: step(), behavior: reduced ? 'auto' : 'smooth' }));
   });
 
-  /* ---------- Carruseles de redes: pausa fuera de pantalla ---------- */
-  if ('IntersectionObserver' in window) {
-    const ro = new IntersectionObserver((entries) => entries.forEach((e) => e.target.classList.toggle('is-paused', !e.isIntersecting)));
-    $$('.rail').forEach((r) => ro.observe(r));
-  }
-
   /* ---------- Lightbox ---------- */
   const dialog = $('[data-lightbox-dialog]');
   if (dialog && typeof dialog.showModal === 'function') {
     const big = $('[data-lightbox-img]', dialog);
     let opener;
-    $$('[data-lightbox]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const src = $('img', btn);
-        opener = btn;
-        big.src = src.currentSrc || src.src;
-        big.srcset = src.srcset;
-        big.sizes = '92vw';
-        big.alt = src.alt;
-        dialog.showModal();
-      });
-    });
-    const close = () => { dialog.close(); };
-    $('[data-lightbox-close]', dialog).addEventListener('click', close);
-    dialog.addEventListener('click', (e) => { if (e.target === dialog) close(); });
+    $$('[data-lightbox]').forEach((btn) => btn.addEventListener('click', () => {
+      const im = $('img', btn);
+      opener = btn;
+      big.srcset = im.srcset; big.sizes = '92vw'; big.src = im.currentSrc || im.src; big.alt = im.alt;
+      dialog.showModal();
+    }));
+    $('[data-lightbox-close]', dialog).addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
     dialog.addEventListener('close', () => opener?.focus());
   }
 
@@ -273,14 +245,15 @@
     $('.logo')?.focus({ preventScroll: true });
   }));
 
-  /* ---------- Formulario de contacto ---------- */
+  /* ---------- Formulario "Pide un deseo" ---------- */
   const form = $('[data-contact-form]');
   if (form) {
     const status = $('[data-form-status]', form);
     const submit = $('[data-submit]', form);
-    const params = new URLSearchParams(location.search);
-    const pre = params.get('servicio');
-    if (pre) { const box = $(`[data-service="${CSS.escape(pre)}"]`, form); if (box) box.checked = true; }
+    let legacy = {};
+    try { legacy = JSON.parse(form.dataset.legacy || '{}'); } catch (e) {}
+    const pre = new URLSearchParams(location.search).get('servicio');
+    if (pre) { const box = $(`[data-service="${CSS.escape(legacy[pre] || pre)}"]`, form); if (box) box.checked = true; }
 
     const fields = [
       { el: $('#f-name', form), err: $('#f-name-err', form), ok: (v) => v.trim().length > 1 },
@@ -297,10 +270,10 @@
     fields.forEach((f) => f.el.addEventListener('blur', () => { if (f.el.value) check(f); }));
     fields.forEach((f) => f.el.addEventListener('input', () => { if (f.el.getAttribute('aria-invalid') === 'true') check(f); }));
 
-    const mailtoFallback = (data) => {
-      const lines = [`Nombre: ${data.get('nombre')}`, `Correo: ${data.get('email')}`, `Marca: ${data.get('marca') || '-'}`, `Servicios: ${data.getAll('servicios').join(', ') || '-'}`, '', data.get('mensaje')];
+    const mailto = (data) => {
+      const lines = [`${T('Nombre', 'Name')}: ${data.get('nombre')}`, `Email: ${data.get('email')}`, `${T('Marca', 'Brand')}: ${data.get('marca') || '-'}`, `${T('Servicios', 'Services')}: ${data.getAll('servicios').join(', ') || '-'}`, '', data.get('mensaje')];
       const to = form.action.split('/').pop();
-      return `mailto:${to}?subject=${encodeURIComponent('Nuevo proyecto — ' + data.get('nombre'))}&body=${encodeURIComponent(lines.join('\n'))}`;
+      return `mailto:${to}?subject=${encodeURIComponent(T('Nuevo deseo', 'New wish') + ' — ' + data.get('nombre'))}&body=${encodeURIComponent(lines.join('\n'))}`;
     };
 
     form.addEventListener('submit', async (e) => {
@@ -309,33 +282,29 @@
       const results = fields.map(check);
       if (results.includes(false)) {
         fields[results.indexOf(false)].el.focus();
-        status.textContent = 'Revisa los campos marcados.';
+        status.textContent = T('Revisa los campos marcados.', 'Please check the highlighted fields.');
         status.classList.add('is-error');
         return;
       }
       const data = new FormData(form);
       if (data.get('_honey')) return;
       if (!form.dataset.endpoint) {
-        status.textContent = 'Vista previa: el envío del formulario se activa en el sitio publicado. Tu mensaje no se ha enviado.';
+        status.textContent = T('Vista previa: el envío se activa en el sitio publicado. Tu mensaje no se ha enviado.', 'Preview: sending is enabled on the live site. Your message was not sent.');
         return;
       }
       const payload = Object.fromEntries([...data.keys()].map((k) => [k, data.getAll(k).join(', ')]));
       submit.disabled = true;
-      status.textContent = 'Enviando…';
+      status.textContent = T('Enviando…', 'Sending…');
       try {
-        const res = await fetch(form.dataset.endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(payload),
-        });
+        const res = await fetch(form.dataset.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) });
         const json = await res.json().catch(() => ({}));
         if (!res.ok || json.success === 'false' || json.success === false) throw new Error(json.message || res.status);
         form.reset();
         fields.forEach((f) => f.el.removeAttribute('aria-invalid'));
-        status.textContent = '¡Gracias! Recibimos tu mensaje y te escribiremos muy pronto. ✶';
+        status.textContent = T('¡Deseo recibido! Te escribo muy pronto. ✷', 'Wish received! I’ll write to you very soon. ✷');
         status.classList.add('is-success');
       } catch (err) {
-        status.innerHTML = `No pudimos enviar el formulario. <a class="link-underline" href="${mailtoFallback(data)}">Envíanos el mensaje por correo</a>.`;
+        status.innerHTML = `${T('No pude enviar el formulario.', 'I couldn’t send the form.')} <a class="link" href="${mailto(data)}">${T('Envíame el mensaje por correo', 'Send it to me by email')}</a>.`;
         status.classList.add('is-error');
       } finally {
         submit.disabled = false;

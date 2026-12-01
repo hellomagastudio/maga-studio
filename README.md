@@ -42,12 +42,30 @@ scripts/
   serve.mjs               Servidor local
 ```
 
+## Idiomas
+
+El sitio se genera en español (raíz) y en inglés (`/en/`). Todos los textos se escriben
+como `t('texto en español', 'English text')` en las páginas, o como `{ es, en }` en los datos.
+
+## Portafolio (39 marcas)
+
+1. Los originales viven en `originales/maga-portafolio/01-marcas/<nn-marca>/` (no se publican).
+2. `node scripts/import-portfolio.mjs` genera los WebP en `src/assets/img/pf/` y `src/data/portfolio.json`.
+3. Textos, portada y destacados se editan en `src/data/brands.mjs` (`featuredOrder` y `editorial`).
+   Lo que esté vacío aparece en el sitio como **Por completar**.
+
+## Otros datos
+
+- `src/data/services.mjs`: servicios, cinta y proceso "Así se cumple un deseo".
+- `src/data/collections.mjs`: nichos de redes sociales y reels.
+- `src/data/shop.mjs`: categorías y productos de la Tienda.
+- `src/data/site.mjs`: contacto, redes, CV (`cvUrl`) e insignia Canva (`canvaBadge`).
+
 ## Editar contenido
 
-- **Agregar un proyecto:** añade sus imágenes en `scripts/asset-map.json`, ejecuta
-  `node scripts/process-assets.mjs <carpeta-originales>` y crea la entrada en
-  `src/data/projects.mjs` (la página del caso se genera sola).
-- **Textos de casos de estudio:** `context`, `concept` y `solution` en `projects.mjs`.
+- **Agregar una marca:** crea su carpeta en `originales/maga-portafolio/01-marcas/` y vuelve a
+  ejecutar `node scripts/import-portfolio.mjs`; la página del caso se genera sola.
+- **Textos de casos de estudio:** `resumen`, `contexto`, `concepto` y `solucion` en `brands.mjs`.
 - **Contacto y redes:** `src/data/site.mjs`.
 
 ## Formulario de contacto

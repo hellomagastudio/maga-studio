@@ -1,0 +1,12 @@
+Marca: Ouro
+Industria: 
+Categoria: 
+Ano: 
+Cliente (se puede mostrar?): 
+Portada elegida: 
+
+Contexto:
+
+Concepto:
+
+Solucion visual:
