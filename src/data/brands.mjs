@@ -7,12 +7,26 @@ import { readFileSync } from 'node:fs';
 
 const raw = JSON.parse(readFileSync(new URL('./portfolio.json', import.meta.url), 'utf8'));
 
+// Marcas que NO se publican (sus archivos siguen en originales/, solo salen del sitio).
+export const hiddenSlugs = ['banana-brunch', 'reinvent', 'academy-coffee-y-teas', 'boemia', 'bachelorella', 'roma', 'vesta-jewelry'];
+
 // Los 12 casos que se muestran primero (en este orden). El resto va a "Más marcas".
 export const featuredOrder = [
-  'champagne-pages', 'academy-coffee-y-teas', 'intro-glow', 'bare-skin',
-  'job1stop', 'the-habit-base', 'ouro', 'aura-coffee',
-  'costal-colombia', 'reinvent', 'atelaye', 'banana-brunch',
+  'champagne-pages', 'ouro', 'intro-glow', 'bare-skin',
+  'atelaye', 'the-habit-base', 'costal-colombia', 'inner-elixir',
+  'aire', 'anmei-zhu', 'job1stop', 'aura-coffee',
 ];
+
+// Portada: número de imagen dentro de la carpeta (1 = primera, en orden alfabético).
+// Se elige la imagen más limpia y representativa: logo o producto principal.
+const covers = {
+  'bare-skin': 4, aire: 2, almazen: 4, astro: 2, 'aura-coffee': 2, 'anmei-zhu': 2,
+  'champagne-pages': 3, job1stop: 1, 'luxe-styling': 3, 'melu-bonilla': 1, onar: 2, ouro: 3, 'roam-society': 2,
+};
+// Marcas que muestran solo la portada, sin galería.
+const coverOnly = ['aura-coffee', 'job1stop'];
+// Punto focal de la portada cuando se recorta (object-position). Por defecto, centro.
+const focus = { 'roam-society': '50% 0%', pinou: '28% 50%' };
 
 // Textos por marca. Completa: industria, ano, cliente, resumen, contexto, concepto, solucion.
 // cover: índice de la imagen de portada (1 = primera). hover: imagen que aparece al pasar el mouse.
@@ -106,14 +120,17 @@ export const disciplineLabel = {
 // Grupo principal para filtrar: branding, packaging u otros.
 const group = (d) => (d === 'branding' || d === 'packaging' ? d : 'otros');
 
-export const brands = raw.brands.map((b) => {
+export const brands = raw.brands.filter((b) => !hiddenSlugs.includes(b.slug)).map((b) => {
   const e = editorial[b.slug] || {};
-  const cover = b.images[(e.cover || 1) - 1];
-  const hover = b.images[(e.hover || 2) - 1] || null;
+  const cover = b.images[(covers[b.slug] || 1) - 1];
+  const images = coverOnly.includes(b.slug) ? [cover] : b.images;
+  const hover = images.find((im) => im.id !== cover.id) || null;
   return {
     ...b,
+    images,
     cover,
     hover,
+    focus: focus[b.slug] || '50% 50%',
     groups: [...new Set(b.disciplines.map(group))],
     featured: featuredOrder.includes(b.slug),
     industria: e.industria || '',

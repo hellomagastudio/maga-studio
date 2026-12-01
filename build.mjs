@@ -1,12 +1,12 @@
 // Generador estático de Maga Studio. Sin dependencias: `node build.mjs`.
 // Genera el sitio en español (raíz) y en inglés (/en/) dentro de dist/.
-import { rmSync, mkdirSync, writeFileSync, cpSync, readFileSync } from 'node:fs';
+import { rmSync, mkdirSync, writeFileSync, cpSync, readFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { site } from './src/data/site.mjs';
-import { brands } from './src/data/brands.mjs';
+import { brands, hiddenSlugs } from './src/data/brands.mjs';
 import { LANGS, makeCtx } from './src/i18n.mjs';
 import { home } from './src/pages/home.mjs';
 import { workIndex, caseStudy, socialPage, videoPage } from './src/pages/work.mjs';
@@ -29,6 +29,10 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 cpSync(join(src, 'assets'), join(out, 'assets'), { recursive: true });
 cpSync(join(src, 'static'), out, { recursive: true });
+// Las marcas ocultas no se publican: se retiran sus imágenes de dist/.
+for (const f of readdirSync(join(out, 'assets/img/pf'))) {
+  if (hiddenSlugs.some((s) => f.startsWith(s + '-'))) rmSync(join(out, 'assets/img/pf', f));
+}
 
 const routes = (ctx) => [
   ['/', () => home(ctx)],

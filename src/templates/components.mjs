@@ -137,7 +137,7 @@ export function brandCard(ctx, b, { index, size = 'md', eager = false } = {}) {
   return `
 <article class="brand-card brand-card--${size}" data-groups="${b.groups.join(' ')}">
   <a href="${ctx.u(`/proyectos/${b.slug}/`)}" class="brand-card__link">
-    <div class="brand-card__media${b.hover ? ' has-hover' : ''}">
+    <div class="brand-card__media${b.hover ? ' has-hover' : ''}" style="--focus:${b.focus}">
       ${img(ctx, 'pf/' + b.cover.id, { sizes, eager, cls: 'brand-card__a' })}
       ${b.hover ? img(ctx, 'pf/' + b.hover.id, { sizes, cls: 'brand-card__b', alt: '' }) : ''}
     </div>

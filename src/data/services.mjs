@@ -57,7 +57,7 @@ export const services = [
       en: ['Packaging and labels', 'Stationery', 'Digital pieces', 'Landing pages and web', 'Presentation mockups'],
     },
     image: 'pf/ouro-01',
-    projects: ['academy-coffee-y-teas', 'ouro', 'astro'],
+    projects: ['ouro', 'atelaye', 'astro'],
   },
   {
     slug: 'edicion-de-video',
@@ -101,7 +101,7 @@ export const process = [
   {
     title: { es: 'Queda lista para vivir', en: 'Ready to live' },
     text: { es: 'Te entrego los archivos finales y una guía para usar tu marca con confianza.', en: 'I deliver the final files and a guide so you can use your brand with confidence.' },
-    image: 'pf/academy-coffee-y-teas-05',
+    image: 'pf/almazen-03',
   },
 ];
 

@@ -103,7 +103,7 @@ export function caseStudy(ctx, b) {
   const tags = b.disciplines.map((d) => pick(disciplineLabel[d])).join(' · ');
   const figure = (im, sizes, extra = '') => {
     const tall = im.h / im.w > 2.2;
-    return `<figure class="case-fig reveal${im.kind === 'branding' ? ' anim-logo' : ''}${tall ? ' case-fig--tall' : ''}${extra}">
+    return `<figure class="case-fig reveal${im.kind === 'branding' ? ' anim-logo' : ''}${tall ? ' case-fig--tall' : ''}${extra}"${im.id === b.cover.id ? ` style="--focus:${b.focus}"` : ''}>
       <button class="zoomable" type="button" data-lightbox aria-label="${t('Ampliar imagen', 'Enlarge image')}">${img(ctx, 'pf/' + im.id, { sizes })}</button>
     </figure>`;
   };
