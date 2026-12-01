@@ -793,3 +793,7 @@ body:has(.band--terra:hover) .cursor { color: var(--lila); }
   .hero--center .hero__paths { width: 100%; flex-direction: column; align-items: stretch; }
   .btn--wide { min-width: 0; width: 100%; }
 }
+/* Cinta: mayúsculas y tamaño menor (19–22px en negrita para mantener el contraste AA sobre naranja) */
+.ribbon { padding-block: 0.9rem; }
+.ribbon__item { font: 700 clamp(1.1875rem, 1rem + 0.4vw, 1.375rem)/1 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; gap: 1.5rem; padding-right: 1.5rem; }
+.ribbon__star { width: 14px; height: 14px; }
