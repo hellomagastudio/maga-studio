@@ -20,14 +20,8 @@ export function home(ctx) {
     .split(' ')
     .map((w, i) => `<span class="w"><span style="--i:${i}">${w}</span></span>`)
     .join(' ');
-  const col = (list, cls) => {
-    const items = list.map((b) => `<span class="hero__tile">${img(ctx, 'pf/' + b.cover.id, { sizes: '260px', alt: '' })}</span>`).join('');
-    return `<div class="hero__col ${cls}"><div class="hero__col-track">${items}${items}</div></div>`;
-  };
-  const half = Math.ceil(brands.length / 2);
   const hero = `
-<section class="hero band--dark" aria-labelledby="hero-title">
-  ${star({ size: 520, cls: 'hero__bigstar' })}
+<section class="hero hero--center band--cream" aria-labelledby="hero-title">
   <div class="container hero__grid">
     <div class="hero__text">
       <p class="label hero__kicker">Maga Studio by Leis Fereira · ${site.city} · ${t('Todo el mundo', 'Worldwide')}</p>
@@ -37,10 +31,6 @@ export function home(ctx) {
         <a class="path" href="${u('/contacto/')}"><span class="path__k">${t('Para marcas', 'For brands')}</span><span class="path__v">${t('Pide un deseo', 'Make a wish')} ${arrow()}</span></a>
         <a class="path" href="${u('/sobre-mi/')}"><span class="path__k">${t('Para equipos', 'For teams')}</span><span class="path__v">${t('Ver mi perfil', 'See my profile')} ${arrow()}</span></a>
       </div>
-    </div>
-    <div class="hero__cols" aria-hidden="true">
-      ${col(brands.slice(0, half), 'hero__col--up')}
-      ${col(brands.slice(half), 'hero__col--down')}
     </div>
   </div>
 </section>`;
