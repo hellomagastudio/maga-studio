@@ -123,6 +123,41 @@
     document.addEventListener('mouseleave', () => cursor.classList.remove('is-on'));
   }
 
+  /* ---------- Collage del portafolio: parallax suave ---------- */
+  const parallax = $$('[data-parallax]');
+  if (parallax.length && !reduced) {
+    const hero = parallax[0].closest('section');
+    let pending = false;
+    const move = () => {
+      const r = hero.getBoundingClientRect();
+      if (r.bottom > 0) parallax.forEach((el) => el.style.setProperty('--py', `${(-r.top * parseFloat(el.style.getPropertyValue('--s'))).toFixed(1)}px`));
+      pending = false;
+    };
+    window.addEventListener('scroll', () => { if (!pending) { requestAnimationFrame(move); pending = true; } }, { passive: true });
+  }
+
+  /* ---------- Carrusel "Marcas que diseñé" ---------- */
+  $$('[data-slider]').forEach((sl) => {
+    const track = $('[data-slider-track]', sl);
+    const thumb = $('[data-slider-thumb]', sl);
+    const update = () => {
+      const w = Math.min(1, track.clientWidth / track.scrollWidth);
+      const l = track.scrollLeft / track.scrollWidth;
+      thumb.style.setProperty('--w', `${(w * 100).toFixed(2)}%`);
+      thumb.style.setProperty('--l', `${(l * 100).toFixed(2)}%`);
+    };
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+    if (finePointer) {
+      let down = false, sx = 0, start = 0, moved = false;
+      track.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; down = true; moved = false; sx = e.clientX; start = track.scrollLeft; });
+      window.addEventListener('pointermove', (e) => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 4) { moved = true; track.classList.add('is-dragging'); } track.scrollLeft = start - dx; });
+      window.addEventListener('pointerup', () => { down = false; track.classList.remove('is-dragging'); });
+      track.addEventListener('click', (e) => { if (moved) { e.preventDefault(); moved = false; } }, true);
+    }
+  });
+
   /* ---------- Filtros (portafolio) ---------- */
   const filters = $('[data-filters]');
   if (filters) {

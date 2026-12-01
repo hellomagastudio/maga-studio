@@ -20,62 +20,111 @@ const crumbs = (ctx, name, slug) => ({
   ],
 });
 
-/* ---------- Índice de proyectos ---------- */
+/* ---------- Índice de proyectos (portafolio) ---------- */
+// Posiciones del collage del hero: [izquierda %, arriba %, ancho vw, velocidad parallax]
+const COLLAGE = [
+  [3, 6, 9.5, 0.12], [62, 2, 8.5, -0.08], [84, 26, 9.5, 0.16], [25, 54, 9, -0.1],
+  [6, 64, 9.5, 0.06], [44, 74, 8.5, 0.14], [68, 60, 9.5, -0.12], [33, 4, 7, 0.1],
+];
+
 export function workIndex(ctx) {
-  const { t, u } = ctx;
-  const pairs = [];
-  for (let i = 0; i < featured.length; i += 2) pairs.push(featured.slice(i, i + 2));
+  const { t, u, pick } = ctx;
   const filters = [
     ['all', t('Todo', 'All')],
     ['branding', 'Branding'],
     ['packaging', 'Packaging'],
     ['otros', t('Otros: papelería y digital', 'Other: stationery & digital')],
   ];
+  const collage = featured.slice(0, COLLAGE.length).map((b, i) => {
+    const [x, y, w, s] = COLLAGE[i];
+    return `<a class="collage__item" href="${u(`/proyectos/${b.slug}/`)}" style="--x:${x}%;--y:${y}%;--w:${w}vw;--s:${s}" data-parallax tabindex="-1" aria-hidden="true">${img(ctx, 'pf/' + b.cover.id, { sizes: '200px', alt: '' })}</a>`;
+  }).join('');
+  const tagsOf = (b) => (b.industria ? pick(b.industria) : b.disciplines.filter((d) => d !== 'redes').map((d) => pick(disciplineLabel[d])).join(' · '));
+  const slide = (b) => `
+    <article class="slide">
+      <a class="slide__media" href="${u(`/proyectos/${b.slug}/`)}" tabindex="-1" aria-hidden="true" style="--focus:${b.focus}">${img(ctx, 'pf/' + b.cover.id, { sizes: '(min-width: 900px) 30vw, 78vw', alt: '' })}</a>
+      <h3 class="slide__name" style="view-transition-name: t-${b.slug}">${esc(b.name)}</h3>
+      <p class="slide__ind">${esc(tagsOf(b))}</p>
+      <p class="slide__desc">${b.resumen ? esc(pick(b.resumen)) : todo(ctx, t('descripción breve', 'short description'))}</p>
+      <a class="slide__link link" href="${u(`/proyectos/${b.slug}/`)}">${t('Ver proyecto', 'View project')} ${arrow()}<span class="visually-hidden">: ${esc(b.name)}</span></a>
+    </article>`;
+
   const body = `
-<section class="band band--dark page-hero">
-  <div class="container">
-    <p class="label reveal">${t('Portafolio', 'Portfolio')} · ${brands.length} ${t('marcas', 'brands')}</p>
-    <h1 class="display reveal">${t('Marcas <em>diseñadas</em>', 'Designed <em>brands</em>')}</h1>
-    <p class="lead page-hero__lead reveal">${t('Branding, packaging y piezas personalizadas. Primero, una selección de casos; después, todas las demás marcas.', 'Branding, packaging and custom pieces. First a selection of case studies, then every other brand.')}</p>
+<section class="band band--cream folio-hero" aria-labelledby="folio-title">
+  <div class="collage" aria-hidden="true">${collage}</div>
+  <div class="container folio-hero__inner">
+    <p class="label reveal">[ ${t('Portafolio', 'Portfolio')} · ${brands.length} ${t('marcas', 'brands')} ]</p>
+    <h1 class="display folio-hero__title reveal" id="folio-title">${t('Mi <em>portafolio</em>', 'My <em>portfolio</em>')}</h1>
   </div>
 </section>
-<section class="band band--cream work-index">
-  <div class="container">
-    <div class="filters" role="group" aria-label="${t('Filtrar por disciplina', 'Filter by discipline')}" data-filters>
-      ${filters.map(([k, l], i) => `<button type="button" class="filter${i === 0 ? ' is-active' : ''}" data-filter="${k}" aria-pressed="${i === 0}">${l}</button>`).join('')}
+
+<section class="band band--dark folio-about" aria-labelledby="folio-about-title">
+  <div class="container folio-about__grid">
+    <div class="folio-about__text">
+      <p class="label reveal">[ ${t('Sobre mí', 'About me')} ]</p>
+      <h2 class="h1 reveal" id="folio-about-title">${t('Soy <em>Leis</em>', 'I’m <em>Leis</em>')}</h2>
+      <p class="reveal">${t(
+        'Soy Leis, diseñadora de marcas especializada en branding y creadora de Maga Studio. Mi enfoque une estrategia, dirección de arte y atención al detalle para crear marcas claras, estéticas y funcionales.',
+        'I’m Leis, a brand designer specialised in branding and the creator of Maga Studio. My approach brings together strategy, art direction and attention to detail to create clear, beautiful and functional brands.',
+      )}</p>
+      <p class="reveal">${t(
+        'Una marca no empieza con un logo, sino con una estrategia clara: quién eres, cómo hablas y qué quieres transmitir. Por eso parto de tus valores y tus referencias para construir algo único, que se sienta tuyo.',
+        'A brand doesn’t start with a logo but with a clear strategy: who you are, how you speak and what you want to convey. That’s why I start from your values and references to build something unique that feels like yours.',
+      )}</p>
+      <a class="link link--light reveal" href="${u('/sobre-mi/')}">${t('Conoce mi perfil', 'See my profile')} ${arrow()}</a>
     </div>
+    <figure class="folio-about__photo reveal">${img(ctx, 'leis', { sizes: '(min-width: 900px) 34vw, 90vw' })}</figure>
+  </div>
+</section>
+
+<section class="band band--cream" aria-labelledby="designed-title">
+  <div class="container">
+    <p class="label reveal">[ ${t('Proyectos', 'Projects')} ]</p>
+    <h2 class="h1 folio-title reveal" id="designed-title">${t('Marcas que <em>diseñé</em>', 'Brands I <em>designed</em>')}</h2>
+  </div>
+  <div class="slider" data-slider>
+    <div class="slider__track" data-slider-track tabindex="0" aria-label="${t('Casos destacados (desliza horizontalmente)', 'Featured cases (scroll horizontally)')}">${featured.map(slide).join('')}</div>
+    <div class="container slider__foot">
+      <div class="slider__bar" aria-hidden="true"><span data-slider-thumb></span></div>
+      <p class="slider__hint">${t('Desliza para ver más', 'Swipe to see more')} ${arrow()}</p>
+    </div>
+  </div>
+</section>
+
+<section class="band band--dark work-index" aria-labelledby="more-title">
+  <div class="container">
+    <header class="band-head band-head--split">
+      <div>
+        <p class="label reveal">[ ${t('Todas las marcas', 'All brands')} ]</p>
+        <h2 class="h1 reveal" id="more-title">${t('Más <em>marcas</em>', 'More <em>brands</em>')}</h2>
+      </div>
+      <div class="filters filters--light" role="group" aria-label="${t('Filtrar por disciplina', 'Filter by discipline')}" data-filters>
+        ${filters.map(([k, l], i) => `<button type="button" class="filter${i === 0 ? ' is-active' : ''}" data-filter="${k}" aria-pressed="${i === 0}">${l}</button>`).join('')}
+      </div>
+    </header>
     <p class="visually-hidden" aria-live="polite" data-filter-status></p>
-
-    <section class="work-group" aria-labelledby="featured-title" data-group>
-      <h2 class="label work-group__title" id="featured-title">${t('Casos destacados', 'Featured cases')}</h2>
-      ${pairs.map((p, r) => `<div class="pair${r % 2 ? ' pair--flip' : ''}">${p.map((b, k) => `<div class="reveal" data-card>${brandCard(ctx, b, { index: String(r * 2 + k + 1).padStart(2, '0'), size: k === 0 ? 'lg' : 'md', eager: r === 0 })}</div>`).join('')}</div>`).join('')}
-    </section>
-
-    <section class="work-group" aria-labelledby="more-title" data-group>
-      <h2 class="h2 work-group__head" id="more-title">${t('Más <em>marcas</em>', 'More <em>brands</em>')}</h2>
+    <section class="work-group" data-group aria-label="${t('Más marcas', 'More brands')}">
       <div class="more-grid">${more.map((b) => `<div class="reveal" data-card>${brandCard(ctx, b, { size: 'sm' })}</div>`).join('')}</div>
     </section>
-  </div>
-</section>
-<section class="band band--dark" aria-labelledby="col-title">
-  <div class="container">
-    <header class="band-head"><h2 class="h2 reveal" id="col-title">${t('Colecciones', 'Collections')}</h2></header>
+    <header class="band-head folio-collections"><p class="label reveal">[ ${t('Colecciones', 'Collections')} ]</p><h2 class="h2 reveal" id="col-title">${t('Redes y <em>video</em>', 'Social & <em>video</em>')}</h2></header>
     <div class="collections">
       <a class="collection-card reveal" href="${u('/proyectos/social-media/')}">
         <span class="collection-card__media">${img(ctx, 'podcast-1', { sizes: '(min-width: 900px) 22vw, 45vw', alt: '' })}${img(ctx, 'fitness-1', { sizes: '(min-width: 900px) 22vw, 45vw', alt: '' })}</span>
-        <span class="h3">${ctx.pick(social.name)}</span><span class="link link--light">${t('Ver por nichos', 'Browse by niche')} ${arrow()}</span>
+        <span class="h3">${pick(social.name)}</span><span class="link link--light">${t('Ver por nichos', 'Browse by niche')} ${arrow()}</span>
       </a>
       <a class="collection-card reveal" href="${u('/proyectos/edicion-de-video/')}">
         <span class="collection-card__media">${img(ctx, 'reel-unboxing', { sizes: '(min-width: 900px) 22vw, 45vw', alt: '' })}${img(ctx, 'reel-moda-lifestyle', { sizes: '(min-width: 900px) 22vw, 45vw', alt: '' })}</span>
-        <span class="h3">${ctx.pick(reels.name)}</span><span class="link link--light">${t('Ver reels', 'See reels')} ${arrow()}</span>
+        <span class="h3">${pick(reels.name)}</span><span class="link link--light">${t('Ver reels', 'See reels')} ${arrow()}</span>
       </a>
     </div>
+  
   </div>
 </section>
+
 ${closing(ctx)}`;
   return layout(ctx, {
-    title: t('Proyectos', 'Work'),
-    description: t('Portafolio de Maga Studio: casos de branding, packaging y diseños personalizados.', 'Maga Studio portfolio: branding, packaging and custom design case studies.'),
+    title: t('Portafolio', 'Portfolio'),
+    description: t('Portafolio de Maga Studio: marcas diseñadas por Leis, entre branding, packaging y diseños personalizados.', 'Maga Studio portfolio: brands designed by Leis across branding, packaging and custom design.'),
     path: '/proyectos/',
     bodyClass: 'page-work',
     body,
