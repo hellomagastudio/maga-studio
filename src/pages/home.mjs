@@ -24,7 +24,7 @@ export function home(ctx) {
   const polaroid = (slug, cls) => {
     const b = bySlug[slug];
     return `<a class="polaroid ${cls}" href="${u(`/proyectos/${b.slug}/`)}" style="--focus:${b.focus}">
-      <span class="polaroid__photo">${img(ctx, 'pf/' + b.cover.id, { sizes: '(min-width: 1200px) 280px, 160px', alt: esc(b.name), eager: true })}</span>
+      <span class="polaroid__photo">${img(ctx, 'pf/' + b.cover.id, { sizes: '(min-width: 1200px) 280px, 160px', alt: '', eager: true })}</span>
       <span class="polaroid__cap">${esc(b.name)}</span>
     </a>`;
   };
