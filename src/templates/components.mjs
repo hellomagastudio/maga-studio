@@ -151,47 +151,39 @@ export function brandCard(ctx, b, { index, size = 'md', eager = false } = {}) {
 }
 
 /* ---------- Pilas de publicaciones por nicho ---------- */
-export function stacks(ctx, { compact = false } = {}) {
-  return `<div class="stacks${compact ? ' stacks--compact' : ''}">${social.niches
-    .map((n) => `
-  <div class="stack" data-stack>
+export function stacks(ctx) {
+  const tones = ['dark', 'terra', 'lila'];
+  return `<div class="stacks">${social.niches
+    .map((n, k) => `
+  <div class="stack stack--${tones[k % tones.length]}" data-stack>
+    <p class="label stack__kicker">${ctx.t('Publicaciones', 'Posts')}</p>
     <div class="stack__deck" tabindex="0" role="region" aria-roledescription="${ctx.t('carrusel', 'carousel')}" aria-label="${esc(ctx.pick(n.title))}">
-      ${n.images.map((im, i) => `<figure class="stack__card" data-pos="${i}">${img(ctx, im, { sizes: '(min-width: 900px) 24vw, 70vw' })}</figure>`).join('')}
+      ${n.images.map((im, i) => `<figure class="stack__card" data-pos="${i}"><span class="stack__inner">${img(ctx, im, { sizes: '(min-width: 900px) 24vw, 70vw' })}</span></figure>`).join('')}
     </div>
     <div class="stack__bar">
+      <button type="button" class="stack__arrow" data-stack-prev aria-label="${ctx.t('Anterior', 'Previous')}">←</button>
       <h3 class="stack__title">${esc(ctx.pick(n.title))}</h3>
-      <div class="stack__ctrl">
-        <button type="button" class="round-btn" data-stack-prev aria-label="${ctx.t('Anterior', 'Previous')}">←</button>
-        <span class="stack__count" aria-live="polite"><b data-stack-i>1</b>/${n.images.length}</span>
-        <button type="button" class="round-btn" data-stack-next aria-label="${ctx.t('Siguiente', 'Next')}">→</button>
-      </div>
+      <span class="stack__count" aria-live="polite"><b data-stack-i>1</b> / ${n.images.length}</span>
+      <button type="button" class="stack__arrow" data-stack-next aria-label="${ctx.t('Siguiente', 'Next')}">→</button>
     </div>
   </div>`)
     .join('')}</div>`;
 }
 
-/* ---------- Reels ---------- */
-export function reelsRail(ctx) {
-  return `
-<div class="reel-rail" data-reel-rail>
-  <div class="reel-rail__track" data-rail-track tabindex="0" aria-label="${ctx.t('Reels (desplázate horizontalmente)', 'Reels (scroll horizontally)')}">
-    ${reels.items
-      .map(
-        (r, i) => `<figure class="reel">
+/* ---------- Reels: tarjetas redondeadas con texto sobre la imagen ---------- */
+export function reelCard(ctx, r, i) {
+  return `<figure class="reel">
       <div class="reel__frame" data-reel>
         <video playsinline muted loop preload="none" poster="/assets/img/reel-${r.slug}-720.webp" data-src="/assets/video/${r.slug}.mp4" aria-label="Reel: ${esc(ctx.pick(r.label))}"></video>
         <button type="button" class="reel__play" data-reel-play aria-label="${ctx.t('Reproducir con sonido', 'Play with sound')}: ${esc(ctx.pick(r.label))}"><span aria-hidden="true">▶</span></button>
+        <figcaption class="reel__cap"><span class="reel__name">${esc(ctx.pick(r.label))}</span><span class="reel__sub">${ctx.t('Edición de video', 'Video editing')} · ${String(i + 1).padStart(2, '0')}</span></figcaption>
       </div>
-      <figcaption class="reel__label"><span>${String(i + 1).padStart(2, '0')}</span> ${esc(ctx.pick(r.label))}</figcaption>
-    </figure>`,
-      )
-      .join('')}
-  </div>
-  <div class="container reel-rail__nav">
-    <button type="button" class="round-btn" data-rail-prev aria-label="${ctx.t('Reels anteriores', 'Previous reels')}">←</button>
-    <button type="button" class="round-btn" data-rail-next aria-label="${ctx.t('Reels siguientes', 'Next reels')}">→</button>
-  </div>
-</div>`;
+    </figure>`;
+}
+
+export function reelsGrid(ctx, { limit } = {}) {
+  const items = limit ? reels.items.slice(0, limit) : reels.items;
+  return `<div class="reels-grid${limit ? ' reels-grid--four' : ''}">${items.map((r, i) => reelCard(ctx, r, i)).join('')}</div>`;
 }
 
 /* ---------- Proceso ---------- */
@@ -220,15 +212,15 @@ export function processBlock(ctx, { tone = 'dark' } = {}) {
 }
 
 /* ---------- Cierre "Pide un deseo" ---------- */
-export function closing(ctx, { title, text } = {}) {
+export function closing(ctx, { title, text, tone = 'lila' } = {}) {
   return `
-<section class="band band--lila closing" aria-labelledby="closing-title">
+<section class="band band--${tone} closing" aria-labelledby="closing-title">
   <div class="container closing__grid">
     <h2 class="h1 closing__title reveal" id="closing-title">${title || ctx.t('¿Tienes un <em>deseo</em> para tu marca?', 'Got a <em>wish</em> for your brand?')}</h2>
     <div class="closing__side reveal">
       <p class="lead">${text || ctx.t('Cuéntame qué quieres construir y te respondo personalmente con una propuesta a tu medida.', 'Tell me what you want to build and I’ll reply personally with a proposal made for you.')}</p>
       <div class="closing__actions">
-        <a class="btn btn--dark" href="${ctx.u('/contacto/')}">${ctx.t('Pide un deseo', 'Make a wish')} ${arrow()}</a>
+        <a class="btn ${tone === 'dark' ? 'btn--lila' : 'btn--dark'}" href="${ctx.u('/contacto/')}">${ctx.t('Pide un deseo', 'Make a wish')} ${arrow()}</a>
         <a class="link" href="mailto:${site.email}">${site.email}</a>
       </div>
     </div>

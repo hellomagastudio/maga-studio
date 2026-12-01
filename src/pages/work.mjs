@@ -1,5 +1,5 @@
 import { layout } from '../templates/layout.mjs';
-import { img, imgMeta, arrow, esc, star, brandCard, stacks, todo, fill, closing } from '../templates/components.mjs';
+import { img, imgMeta, arrow, esc, star, brandCard, stacks, reelsGrid, todo, fill, closing } from '../templates/components.mjs';
 import { brands, featured, more, disciplineLabel } from '../data/brands.mjs';
 import { social, reels } from '../data/collections.mjs';
 import { site } from '../data/site.mjs';
@@ -103,9 +103,9 @@ export function workIndex(ctx) {
       </div>
     </header>
     <p class="visually-hidden" aria-live="polite" data-filter-status></p>
-    <section class="work-group" data-group aria-label="${t('Más marcas', 'More brands')}">
+    <div class="work-group" data-group>
       <div class="more-grid">${more.map((b) => `<div class="reveal" data-card>${brandCard(ctx, b, { size: 'sm' })}</div>`).join('')}</div>
-    </section>
+    </div>
     <header class="band-head folio-collections"><p class="label reveal">[ ${t('Colecciones', 'Collections')} ]</p><h2 class="h2 reveal" id="col-title">${t('Redes y <em>video</em>', 'Social & <em>video</em>')}</h2></header>
     <div class="collections">
       <a class="collection-card reveal" href="${u('/proyectos/social-media/')}">
@@ -222,10 +222,10 @@ export function socialPage(ctx) {
     <p class="lead page-hero__lead reveal">${pick(social.intro)}</p>
   </div>
 </section>
-<section class="band band--lila" aria-labelledby="niches-title">
+<section class="band band--cream" aria-labelledby="niches-title">
   <div class="container"><h2 class="visually-hidden" id="niches-title">${t('Nichos', 'Niches')}</h2>${stacks(ctx)}</div>
 </section>
-${closing(ctx, { title: t('¿Tu feed necesita <em>magia</em>?', 'Does your feed need <em>magic</em>?') })}`;
+${closing(ctx, { title: t('¿Tu feed necesita <em>magia</em>?', 'Does your feed need <em>magic</em>?'), tone: 'dark' })}`;
   return layout(ctx, {
     title: pick(social.name),
     description: t('Diseño para redes sociales por nichos: podcast, fitness y wellness, marca personal, lifestyle y plantillas.', 'Social media design by niche: podcast, fitness & wellness, personal brand, lifestyle and templates.'),
@@ -239,17 +239,6 @@ ${closing(ctx, { title: t('¿Tu feed necesita <em>magia</em>?', 'Does your feed 
 /* ---------- Edición de video ---------- */
 export function videoPage(ctx) {
   const { t, pick } = ctx;
-  const items = reels.items
-    .map(
-      (r, i) => `<figure class="reel reveal">
-      <div class="reel__frame" data-reel>
-        <video playsinline muted loop preload="none" poster="/assets/img/reel-${r.slug}-720.webp" data-src="/assets/video/${r.slug}.mp4" aria-label="Reel: ${esc(pick(r.label))}"></video>
-        <button type="button" class="reel__play" data-reel-play aria-label="${t('Reproducir con sonido', 'Play with sound')}: ${esc(pick(r.label))}"><span aria-hidden="true">▶</span></button>
-      </div>
-      <figcaption class="reel__label"><span>${String(i + 1).padStart(2, '0')}</span> ${esc(pick(r.label))}</figcaption>
-    </figure>`,
-    )
-    .join('');
   const body = `
 <section class="band band--dark page-hero">
   <div class="container">
@@ -259,7 +248,7 @@ export function videoPage(ctx) {
   </div>
 </section>
 <section class="band band--dark band--flush" aria-label="Reels">
-  <div class="container reels-grid">${items}</div>
+  <div class="container">${reelsGrid(ctx)}</div>
 </section>
 ${closing(ctx)}`;
   return layout(ctx, {

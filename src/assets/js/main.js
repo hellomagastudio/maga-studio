@@ -7,12 +7,15 @@
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
+  const ready = () => document.body.classList.add('is-ready');
+
   /* ---------- Intro (una vez por sesión) ---------- */
   const loader = $('[data-loader]');
+  if (!loader) requestAnimationFrame(ready);
   if (loader) {
     let seen = false;
     try { seen = sessionStorage.getItem('maga-intro') === '1'; } catch (e) {}
-    if (seen || reduced) loader.remove();
+    if (seen || reduced) { loader.remove(); requestAnimationFrame(ready); }
     else {
       document.documentElement.classList.add('is-loading');
       const count = $('[data-loader-count]', loader);
@@ -22,6 +25,7 @@
         if (done) return;
         done = true;
         loader.classList.add('is-done');
+        setTimeout(ready, 350);
         document.documentElement.classList.remove('is-loading');
         try { sessionStorage.setItem('maga-intro', '1'); } catch (e) {}
         setTimeout(() => loader.remove(), 1100);
@@ -41,8 +45,11 @@
   const header = $('[data-header]');
   const manifest = $('[data-manifest]');
   let lastY = window.scrollY, ticking = false;
+  const logoStar = $('.logo__star');
   const onScroll = () => {
     const y = window.scrollY;
+    if (header) header.classList.toggle('is-compact', y > 60);
+    if (logoStar && !reduced) logoStar.style.setProperty('--spin', `${(y * 0.25).toFixed(1)}deg`);
     if (header && !document.body.classList.contains('menu-open')) {
       if (y > 300 && y > lastY + 2) header.classList.add('is-hidden');
       if (y < lastY - 2 || y < 300) header.classList.remove('is-hidden');
@@ -220,7 +227,9 @@
       if (sx === null) return;
       stack.classList.remove('is-dragging');
       sx = null;
-      if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1); else cards[i].style.transform = '';
+      if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+      else if (Math.abs(dx) < 6) go(1);
+      else cards[i].style.transform = '';
     };
     deck.addEventListener('pointerup', end);
     deck.addEventListener('pointercancel', end);

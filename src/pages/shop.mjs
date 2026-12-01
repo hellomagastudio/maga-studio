@@ -37,7 +37,7 @@ export function shopPage(ctx) {
     <div class="shop-grid" data-shop-grid>${products.map(card).join('')}</div>
   </div>
 </section>
-${closing(ctx, { title: t('¿Buscas algo <em>a medida</em>?', 'Looking for something <em>custom</em>?') })}`;
+${closing(ctx, { title: t('¿Buscas algo <em>a medida</em>?', 'Looking for something <em>custom</em>?'), tone: 'dark' })}`;
   return layout(ctx, {
     title: t('Tienda', 'Shop'),
     description: t('Productos digitales y colecciones de Canva de Maga Studio.', 'Digital products and Canva collections by Maga Studio.'),
