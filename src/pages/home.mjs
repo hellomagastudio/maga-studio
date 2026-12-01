@@ -24,7 +24,7 @@ export function home(ctx) {
 <section class="hero hero--center band--cream" aria-labelledby="hero-title">
   <div class="container hero__grid">
     <div class="hero__text">
-      <p class="label hero__kicker">Maga Studio by Leis Fereira · ${site.city} · ${t('Todo el mundo', 'Worldwide')}</p>
+      <p class="label hero__kicker">Maga Studio · Leis Fereira</p>
       <h1 class="h1 hero__title" id="hero-title">${words}</h1>
       <p class="lead hero__lead">${t('Mi trabajo es encontrarla y hacerla visible: branding, packaging y dirección de arte para marcas que quieren verse como se sienten.', 'My work is finding it and making it visible: branding, packaging and art direction for brands that want to look the way they feel.')}</p>
       <div class="hero__paths">
