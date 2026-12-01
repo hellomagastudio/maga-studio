@@ -7,11 +7,43 @@
 
   requestAnimationFrame(() => document.body.classList.add('is-loaded'));
 
+  /* ---------- Intro (una vez por sesión) ---------- */
+  const loader = $('[data-loader]');
+  if (loader) {
+    let seen = false;
+    try { seen = sessionStorage.getItem('maga-intro') === '1'; } catch (e) {}
+    if (seen || reduced) loader.remove();
+    else {
+      document.documentElement.classList.add('is-loading');
+      const count = $('[data-loader-count]', loader);
+      const t0 = performance.now();
+      const dur = 1800;
+      let done = false;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        loader.classList.add('is-done');
+        document.documentElement.classList.remove('is-loading');
+        try { sessionStorage.setItem('maga-intro', '1'); } catch (e) {}
+        setTimeout(() => loader.remove(), 1100);
+      };
+      const tick = (t) => {
+        const p = Math.min(1, (t - t0) / dur);
+        count.textContent = String(Math.round(p * 100)).padStart(3, '0');
+        if (p < 1 && !done) requestAnimationFrame(tick); else finish();
+      };
+      requestAnimationFrame(tick);
+      $('[data-loader-skip]', loader).addEventListener('click', finish);
+      setTimeout(finish, 4000);
+    }
+  }
+
   /* ---------- Cabecera: se oculta al bajar, aparece al subir ---------- */
   const header = $('[data-header]');
   let lastY = window.scrollY;
   let ticking = false;
-  const rotators = $$('.hero__sticker, .philosophy__star, .cta__star');
+  const rotators = $$('.hero__sticker, .philosophy__star, .cta__star, .talk__star, .manifest__star');
+  const manifest = $('[data-manifest]');
   const onScroll = () => {
     const y = window.scrollY;
     if (header && !document.body.classList.contains('menu-open')) {
@@ -20,6 +52,11 @@
       if (y < lastY - 2) header.classList.remove('is-hidden');
     }
     if (!reduced) rotators.forEach((el) => el.style.setProperty('--rot', (y * 0.08).toFixed(2)));
+    if (manifest && !reduced) {
+      const r = manifest.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - window.innerHeight)));
+      manifest.style.setProperty('--p', p.toFixed(3));
+    }
     lastY = y;
     ticking = false;
   };
@@ -192,6 +229,20 @@
     });
     video.addEventListener('ended', () => { figure.classList.remove('is-playing'); video.controls = false; });
   });
+
+  /* ---------- Carrusel de reels: botones anterior / siguiente ---------- */
+  $$('[data-reel-rail]').forEach((rail) => {
+    const track = $('[data-rail-track]', rail);
+    const step = () => { const it = $('.reel', track); return it ? (it.getBoundingClientRect().width + 24) * 2 : 400; };
+    $('[data-rail-prev]', rail)?.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: reduced ? 'auto' : 'smooth' }));
+    $('[data-rail-next]', rail)?.addEventListener('click', () => track.scrollBy({ left: step(), behavior: reduced ? 'auto' : 'smooth' }));
+  });
+
+  /* ---------- Carruseles de redes: pausa fuera de pantalla ---------- */
+  if ('IntersectionObserver' in window) {
+    const ro = new IntersectionObserver((entries) => entries.forEach((e) => e.target.classList.toggle('is-paused', !e.isIntersecting)));
+    $$('.rail').forEach((r) => ro.observe(r));
+  }
 
   /* ---------- Lightbox ---------- */
   const dialog = $('[data-lightbox-dialog]');

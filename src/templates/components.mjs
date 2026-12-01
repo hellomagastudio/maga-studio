@@ -44,21 +44,17 @@ export function logo() {
 }
 
 export function header(current) {
-  const links = site.nav
-    .map((l) => `<li><a href="${l.href}"${current === l.href ? ' aria-current="page"' : ''}>${l.label}</a></li>`)
-    .join('');
-  const menuLinks = site.nav
-    .map(
-      (l, i) =>
-        `<li style="--i:${i}"><a href="${l.href}"${current === l.href ? ' aria-current="page"' : ''}><span class="menu__n">0${i + 1}</span>${l.label}</a></li>`,
-    )
+  const active = (href) => (current === href || (href !== '/' && current?.startsWith(href) && href.length > 10) ? ' aria-current="page"' : '');
+  const links = site.nav.map((l) => `<li><a href="${l.href}"${active(l.href)}>${l.label}</a></li>`).join('');
+  const menuLinks = [...site.nav, { label: 'Contacto', href: '/contacto/' }]
+    .map((l, i) => `<li style="--i:${i}"><a href="${l.href}"${active(l.href)}><span class="menu__n">0${i + 1}</span>${l.label}</a></li>`)
     .join('');
   return `
 <header class="site-header" data-header>
-  <div class="site-header__inner">
+  <div class="nav-pill">
     ${logo()}
     <nav class="site-nav" aria-label="Principal"><ul>${links}</ul></nav>
-    <a class="btn btn--pill btn--small site-header__cta" href="/contacto/">Iniciar proyecto</a>
+    <a class="btn btn--pill btn--small site-header__cta" href="/contacto/">Hablemos</a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
       <span class="menu-toggle__label">Menú</span><span class="menu-toggle__icon" aria-hidden="true"><i></i><i></i></span>
     </button>
@@ -79,36 +75,35 @@ export function marquee(text = 'Maga Studio', { tone = 'terracota' } = {}) {
   return `<div class="marquee marquee--${tone}" aria-hidden="true"><div class="marquee__track">${run}${run}</div></div>`;
 }
 
-export function ctaBlock({ title = '¡Hagamos <em>magia</em> juntos!', text = 'Cuéntanos qué marca quieres construir y empecemos a darle forma.' } = {}) {
+export function ctaBlock({ q = '¿Tienes una idea o un proyecto en mente?', sub = 'Cuéntame qué quieres construir y le damos forma juntos.' } = {}) {
   return `
-<section class="cta" aria-labelledby="cta-title">
-  ${img('star-lilac', { cls: 'cta__star cta__star--a', sizes: '160px', alt: '' })}
-  ${img('star-lilac', { cls: 'cta__star cta__star--b', sizes: '90px', alt: '' })}
-  <div class="container cta__inner">
-    <p class="eyebrow reveal">Contacto</p>
-    <h2 class="cta__title reveal" id="cta-title">${title}</h2>
-    <p class="cta__text reveal">${text}</p>
-    <div class="cta__actions reveal">
-      <a class="btn btn--pill btn--light" href="/contacto/">Iniciar un proyecto ${arrow()}</a>
-      <a class="btn btn--pill btn--ghost-light" href="mailto:${site.email}">${site.email}</a>
-    </div>
+<section class="band band--lila talk" aria-labelledby="talk-title">
+  ${img('star-lilac', { cls: 'talk__star talk__star--a', sizes: '140px', alt: '' })}
+  ${img('star-lime', { cls: 'talk__star talk__star--b', sizes: '100px', alt: '' })}
+  <div class="container center">
+    <p class="talk__q reveal">${q}</p>
+    <h2 class="visually-hidden" id="talk-title">Hablemos</h2>
+    <a class="talk__pill reveal" href="/contacto/">Hablemos ${star({ size: 40, cls: 'talk__pill-star' })}</a>
+    <p class="talk__sub reveal">${sub}</p>
   </div>
 </section>`;
 }
 
 export function footer() {
   const year = new Date().getFullYear();
+  const word = (w, o) => [...w].map((ch, i) => `<span style="--i:${i + o}">${ch}</span>`).join('');
   return `
 <footer class="site-footer">
   <div class="container">
     <div class="site-footer__grid">
       <div class="site-footer__intro">
-        <p class="site-footer__lead">Estudio boutique de branding y dirección de arte.</p>
-        <p class="muted">${site.city}, ${site.country}</p>
+        <p class="site-footer__lead">Marcas con <em>magia</em>, diseñadas con criterio.</p>
+        <a class="btn btn--pill btn--small btn--lila" href="/contacto/">Hablemos</a>
+        <p class="muted site-footer__place">${site.city},<br>${site.country}</p>
       </div>
       <nav class="site-footer__col" aria-label="Pie de página">
-        <p class="label">Navegación</p>
-        <ul>${site.nav.map((l) => `<li><a href="${l.href}">${l.label}</a></li>`).join('')}</ul>
+        <p class="label">Menú</p>
+        <ul>${[...site.nav, { label: 'Contacto', href: '/contacto/' }].map((l) => `<li><a href="${l.href}">${l.label}</a></li>`).join('')}</ul>
       </nav>
       <div class="site-footer__col">
         <p class="label">Escríbenos</p>
@@ -118,13 +113,14 @@ export function footer() {
         </ul>
       </div>
       <div class="site-footer__col">
-        <p class="label">Síguenos</p>
-        <ul>${site.social.map((s) => `<li><a href="${s.url}" target="_blank" rel="noopener">${s.label} <span class="muted">${esc(s.handle)}</span></a></li>`).join('')}</ul>
+        <p class="label">Redes</p>
+        <ul>${site.social.map((s) => `<li><a href="${s.url}" target="_blank" rel="noopener">${s.label} ↗</a></li>`).join('')}</ul>
       </div>
     </div>
-    <p class="site-footer__mark" aria-hidden="true">Maga ${star({ size: 80, cls: 'site-footer__star' })} Studio</p>
+    <p class="site-footer__mark" aria-hidden="true"><span class="w">${word('Maga', 0)}</span>${star({ size: 80, cls: 'site-footer__star' })}<span class="w">${word('Studio', 4)}</span></p>
     <div class="site-footer__bottom">
-      <p>© ${year} Maga Studio. Todos los derechos reservados.</p>
+      <p>© ${year} Maga Studio — Branding &amp; dirección de arte</p>
+      <p class="site-footer__hint">Pasa el mouse por el logo ✶</p>
       <a href="#top" class="link-underline" data-to-top>Volver arriba ↑</a>
     </div>
   </div>

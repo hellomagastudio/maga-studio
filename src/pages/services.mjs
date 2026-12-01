@@ -51,7 +51,7 @@ ${blocks}
     </ol>
   </div>
 </section>
-${ctaBlock({ title: '¿Tienes un proyecto <em>en mente</em>?', text: 'Cuéntanos qué necesitas y te enviamos una propuesta a la medida de tu marca.' })}`;
+${ctaBlock({ q: '¿Tienes un proyecto en mente?', sub: 'Cuéntame qué necesitas y te envío una propuesta a la medida de tu marca.' })}`;
 
   const ld = {
     '@context': 'https://schema.org',

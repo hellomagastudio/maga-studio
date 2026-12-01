@@ -1,7 +1,22 @@
 import { layout } from '../templates/layout.mjs';
-import { img, arrow, ctaBlock, marquee } from '../templates/components.mjs';
+import { img, arrow, ctaBlock } from '../templates/components.mjs';
 import { process } from '../data/services.mjs';
 import { site } from '../data/site.mjs';
+
+// Perfil profesional (sirve como CV para postulaciones).
+// Completa fechas, estudios e idiomas en "experience" y "extra".
+const experience = [
+  { role: 'Fundadora y directora creativa', place: 'Maga Studio', text: 'Branding, packaging, dirección de arte y contenido digital para marcas de distintos países.' },
+  { role: 'Canva Creator', place: 'Canva LATAM', text: 'Creación de recursos visuales y plantillas para la comunidad de Canva en Latinoamérica.' },
+  { role: 'Diseñadora gráfica freelance', place: 'Clientes internacionales', text: 'Identidades visuales, empaques, materiales promocionales y contenido para redes.' },
+];
+
+const skills = [
+  { title: 'Identidad de marca', items: ['Concepto creativo', 'Logotipos y monogramas', 'Sistemas gráficos', 'Guías de marca'] },
+  { title: 'Packaging', items: ['Cajas y etiquetas', 'Troqueles', 'Mockups de producto'] },
+  { title: 'Dirección de arte', items: ['Moodboards', 'Líneas gráficas para redes', 'Edición de reels'] },
+  { title: 'Diseño digital', items: ['Landing pages', 'Productos digitales', 'Piezas para campañas'] },
+];
 
 const tools = {
   Diseño: ['Adobe Illustrator', 'Adobe Photoshop', 'Adobe InDesign', 'Figma', 'Canva'],
@@ -12,8 +27,14 @@ const tools = {
 export function aboutPage(ctx) {
   const body = `
 <section class="page-hero page-hero--band page-hero--soft container about-hero">
-  <p class="label reveal">El estudio</p>
-  <h1 class="page-hero__title reveal">Diseño con <em>alma</em>,<br>oficio y criterio</h1>
+  <p class="label reveal">Sobre mí</p>
+  <h1 class="page-hero__title reveal">Hola, soy <em>Leis</em></h1>
+  <p class="page-hero__lead reveal">Diseñadora gráfica y directora creativa. Fundé Maga Studio para crear marcas con concepto, cuidadas hasta el detalle.</p>
+  <div class="hero__actions reveal">
+    ${site.cvUrl ? `<a class="btn btn--pill btn--dark" href="${site.cvUrl}" download>Descargar CV ${arrow()}</a>` : ''}
+    <a class="btn btn--pill ${site.cvUrl ? 'btn--outline' : 'btn--dark'}" href="mailto:${site.personalEmail}">Escríbeme ${arrow()}</a>
+    <a class="btn btn--text" href="/proyectos/">Ver portafolio</a>
+  </div>
 </section>
 
 <section class="about-intro container" aria-labelledby="about-founder">
@@ -22,25 +43,34 @@ export function aboutPage(ctx) {
     <figcaption class="pill pill--lilac">${site.city}, COL</figcaption>
   </figure>
   <div class="about-intro__text">
-    <p class="label reveal">La fundadora</p>
-    <h2 class="about-intro__title reveal" id="about-founder">Soy <em>Leis</em>, diseñadora gráfica y directora creativa de Maga Studio.</h2>
-    <p class="reveal">Llevo ocho años trabajando en comunicación visual, branding y desarrollo de identidades visuales para clientes internacionales.</p>
+    <p class="label reveal">Perfil</p>
+    <h2 class="about-intro__title reveal" id="about-founder">Ocho años convirtiendo ideas en <em>marcas</em>.</h2>
+    <p class="reveal">Trabajo en comunicación visual, branding y desarrollo de identidades visuales para clientes internacionales.</p>
     <p class="reveal">Me especializo en crear conceptos creativos, sistemas gráficos y piezas de comunicación que combinan estrategia, estética y funcionalidad. Mi experiencia incluye diseño de packaging, materiales promocionales y contenido digital.</p>
     <p class="reveal">Como Canva Creator LATAM, sigo explorando nuevas formas de crear recursos visuales que inspiren, comuniquen y conecten a las marcas con sus audiencias.</p>
     <p class="founder__sign reveal" aria-label="Con cariño, Leis">xoxo, <span>Leis</span></p>
   </div>
 </section>
 
-${marquee('Estrategia · Estética · Funcionalidad', { tone: 'vino' })}
+<section class="band band--vino" aria-labelledby="exp-title">
+  <div class="container">
+    <header class="band-head">
+      <h2 class="band-head__title reveal" id="exp-title">Experiencia</h2>
+    </header>
+    <ol class="timeline">
+      ${experience.map((e) => `<li class="reveal"><p class="timeline__place label">${e.place}</p><h3 class="timeline__role">${e.role}</h3><p class="timeline__text">${e.text}</p></li>`).join('')}
+    </ol>
+  </div>
+</section>
 
-<section class="manifesto section" aria-labelledby="manifesto-title">
-  <div class="container manifesto__grid">
-    <p class="label reveal">Nuestro enfoque</p>
-    <h2 class="manifesto__title reveal" id="manifesto-title">Por qué <em>Maga</em></h2>
-    <div class="manifesto__text">
-      <p class="manifesto__big reveal">Una maga no improvisa: estudia, prepara y luego hace que parezca fácil. Así entendemos el diseño.</p>
-      <p class="reveal">Detrás de cada identidad hay investigación, conceptos que se prueban y se descartan, y muchas decisiones pequeñas. El resultado tiene que sentirse natural, como si la marca siempre hubiera sido así.</p>
-      <p class="reveal">Trabajamos cerca de cada cliente, con un proceso claro y una sola idea en mente: que tu marca se vea tan bien como lo que ofreces.</p>
+<section class="band band--cream" aria-labelledby="skills-title">
+  <div class="container">
+    <header class="band-head">
+      <h2 class="band-head__title reveal" id="skills-title">Habilidades</h2>
+      <p class="band-head__sub reveal">Lo que aporto a un equipo o a una marca.</p>
+    </header>
+    <div class="skills">
+      ${skills.map((s) => `<div class="reveal"><h3>${s.title}</h3><ul>${s.items.map((i) => `<li>${i}</li>`).join('')}</ul></div>`).join('')}
     </div>
   </div>
 </section>
@@ -60,35 +90,36 @@ ${marquee('Estrategia · Estética · Funcionalidad', { tone: 'vino' })}
 
 <section class="process section" aria-labelledby="process-title">
   <div class="container">
-    <p class="label reveal">Cómo trabajamos</p>
+    <p class="label reveal">Cómo trabajo</p>
     <h2 class="process__title reveal" id="process-title">Un proceso <em>claro</em>, de principio a fin</h2>
     <ol class="process__list">
       ${process.map((p) => `<li class="reveal"><span class="process__n">${p.n}</span><h3>${p.title}</h3><p>${p.text}</p></li>`).join('')}
     </ol>
-    <a class="btn btn--pill btn--dark reveal" href="/servicios/">Ver servicios ${arrow()}</a>
   </div>
 </section>
-${ctaBlock()}`;
+${ctaBlock({ q: '¿Buscas una diseñadora para tu equipo o tu marca?', sub: 'Escríbeme y conversemos sobre tu proyecto o tu vacante.' })}`;
 
   const person = {
     '@context': 'https://schema.org',
-    '@type': 'AboutPage',
-    url: `${site.url}/estudio/`,
+    '@type': 'ProfilePage',
+    url: `${site.url}/sobre-mi/`,
     mainEntity: {
       '@type': 'Person',
       name: site.founder,
       jobTitle: 'Diseñadora gráfica y directora creativa',
+      email: site.personalEmail,
       worksFor: { '@id': `${site.url}/#studio` },
       address: { '@type': 'PostalAddress', addressLocality: site.city, addressCountry: 'CO' },
       image: `${site.url}/assets/img/leis-541.webp`,
+      knowsAbout: ['Branding', 'Packaging', 'Dirección de arte', 'Diseño digital', 'Edición de video'],
     },
   };
 
   return layout({
-    title: 'Estudio',
-    description: 'Conoce a Leis y a Maga Studio: ocho años de branding, packaging y contenido para clientes internacionales desde Medellín.',
-    path: '/estudio/',
-    current: '/estudio/',
+    title: 'Sobre mí',
+    description: 'Leis, diseñadora gráfica y directora creativa de Maga Studio: ocho años en branding, packaging, dirección de arte y contenido digital para clientes internacionales.',
+    path: '/sobre-mi/',
+    current: '/sobre-mi/',
     bodyClass: 'page-about',
     version: ctx.version,
     jsonld: [person],

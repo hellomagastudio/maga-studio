@@ -20,10 +20,13 @@ export const site = {
     { label: 'Telegram', handle: 'Leis_fereira', url: 'https://t.me/Leis_fereira' },
     { label: 'Fiverr', handle: 'leis123', url: 'https://www.fiverr.com/sellers/leis123' },
   ],
+  // Ruta a tu CV en PDF (p. ej. '/assets/cv-leis.pdf'). Vacío = el botón no aparece.
+  cvUrl: '',
   nav: [
     { label: 'Proyectos', href: '/proyectos/' },
+    { label: 'Redes', href: '/proyectos/social-media/' },
+    { label: 'Video', href: '/proyectos/edicion-de-video/' },
     { label: 'Servicios', href: '/servicios/' },
-    { label: 'Estudio', href: '/estudio/' },
-    { label: 'Contacto', href: '/contacto/' },
+    { label: 'Sobre mí', href: '/sobre-mi/' },
   ],
 };

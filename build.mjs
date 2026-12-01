@@ -36,7 +36,7 @@ const pages = [
   ['/proyectos/edicion-de-video/', videoPage(ctx)],
   ...projects.map((p) => [`/proyectos/${p.slug}/`, caseStudy(p, ctx)]),
   ['/servicios/', servicesPage(ctx)],
-  ['/estudio/', aboutPage(ctx)],
+  ['/sobre-mi/', aboutPage(ctx)],
   ['/contacto/', contactPage(ctx)],
 ];
 
