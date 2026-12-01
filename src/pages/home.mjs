@@ -82,7 +82,7 @@ export function home(ctx) {
     </a>
   </li>`;
   const start = `
-<section class="band band--lila start" aria-labelledby="start-title">
+<section class="band band--cream start" aria-labelledby="start-title">
   <div class="container">
     <header class="band-head">
       <p class="label reveal">${t('Servicios', 'Services')}</p>

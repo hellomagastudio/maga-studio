@@ -11,7 +11,8 @@ export const social = {
     { key: 'wellness', title: { es: 'Fitness y wellness', en: 'Fitness & wellness' }, images: ['fitness-1', 'fitness-2', 'fitness-3', 'fitness-4', 'fitness-5', 'fitness-6'] },
     { key: 'personal', title: { es: 'Marca personal', en: 'Personal brand' }, images: ['personal-1', 'personal-2', 'personal-3', 'personal-4', 'personal-5', 'personal-6', 'personal-7', 'personal-8', 'personal-9'] },
     { key: 'lifestyle', title: { es: 'Lifestyle', en: 'Lifestyle' }, images: ['lifestyle-1', 'lifestyle-2', 'lifestyle-3', 'lifestyle-4', 'lifestyle-5', 'lifestyle-6'] },
-    { key: 'plantillas', title: { es: 'Plantillas', en: 'Templates' }, images: ['pf/redes-plantillas-instagram-01', 'pf/redes-plantillas-instagram-02', 'pf/redes-plantillas-instagram-03', 'pf/redes-plantillas-skincare-01'] },
+    { key: 'plantillas', title: { es: 'Content Creator', en: 'Content Creator' }, images: ['pf/redes-plantillas-instagram-01', 'pf/redes-plantillas-instagram-02', 'pf/redes-plantillas-instagram-03', 'pf/redes-plantillas-skincare-01'] },
+    { key: 'navidad', title: { es: 'Navidad', en: 'Christmas' }, images: ['pf/redes-navidad-01', 'pf/redes-navidad-02', 'pf/redes-navidad-03', 'pf/redes-navidad-04', 'pf/redes-navidad-05'] },
   ],
 };
 

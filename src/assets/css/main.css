@@ -742,14 +742,13 @@ html.is-loading { overflow: hidden; }
 .stack--wine { --tone: var(--wine-line); }
 
 /* ¿Por dónde empezamos? sobre lila */
-.band--lila.start .start-card a, .band--lila.start .video-strip { border-color: color-mix(in srgb, var(--dark) 35%, transparent); }
-.band--lila.start .num-circle, .band--lila.start .start-card__more, .band--lila.start .video-strip .h3,
-.band--lila.start .start-card__lead, .band--lila.start .video-strip__text > span:last-child { color: var(--dark); }
-.band--lila.start .start-card__list span { border-color: color-mix(in srgb, var(--dark) 40%, transparent); color: var(--dark); }
-.band--lila.start .h1 em { color: var(--dark); }
-.band--lila.start .start-card a:hover, .band--lila.start .video-strip:hover { background: var(--dark); color: var(--cream); }
-.band--lila.start .start-card a:hover .num-circle, .band--lila.start .start-card a:hover .start-card__more, .band--lila.start .start-card a:hover .start-card__list span, .band--lila.start .start-card a:hover .start-card__lead,
-.band--lila.start .video-strip:hover .num-circle, .band--lila.start .video-strip:hover .h3, .band--lila.start .video-strip:hover .video-strip__text > span:last-child { color: var(--lila); border-color: color-mix(in srgb, var(--lila) 50%, transparent); }
+.band--cream.start .start-card a, .band--cream.start .video-strip { border-color: color-mix(in srgb, var(--dark) 35%, transparent); }
+.band--cream.start .num-circle, .band--cream.start .start-card__more, .band--cream.start .video-strip .h3,
+.band--cream.start .start-card__lead, .band--cream.start .video-strip__text > span:last-child { color: var(--dark); }
+.band--cream.start .start-card__list span { border-color: color-mix(in srgb, var(--dark) 40%, transparent); color: var(--dark); }
+.band--cream.start .start-card a:hover, .band--cream.start .video-strip:hover { background: var(--dark); color: var(--cream); }
+.band--cream.start .start-card a:hover .num-circle, .band--cream.start .start-card a:hover .start-card__more, .band--cream.start .start-card a:hover .start-card__list span, .band--cream.start .start-card a:hover .start-card__lead,
+.band--cream.start .video-strip:hover .num-circle, .band--cream.start .video-strip:hover .h3, .band--cream.start .video-strip:hover .video-strip__text > span:last-child { color: var(--lila); border-color: color-mix(in srgb, var(--lila) 50%, transparent); }
 
 /* Proceso: solo número, título y texto */
 .process .steps { row-gap: 2.5rem; }
