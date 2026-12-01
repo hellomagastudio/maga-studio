@@ -152,7 +152,7 @@ export function brandCard(ctx, b, { index, size = 'md', eager = false } = {}) {
 
 /* ---------- Pilas de publicaciones por nicho ---------- */
 export function stacks(ctx) {
-  const tones = ['dark', 'terra', 'lila'];
+  const tones = ['wine', 'terra', 'lila'];
   return `<div class="stacks">${social.niches
     .map((n, k) => `
   <div class="stack stack--${tones[k % tones.length]}" data-stack>
@@ -199,7 +199,6 @@ export function processBlock(ctx, { tone = 'dark' } = {}) {
       ${process
         .map(
           (p, i) => `<li class="step reveal">
-        <figure class="step__media step__media--empty">${todo(ctx, ctx.t('ilustración 4:5', '4:5 illustration'))}</figure>
         <span class="num-circle">0${i + 1}</span>
         <h3 class="h3 step__title">${ctx.pick(p.title)}</h3>
         <p>${ctx.pick(p.text)}</p>

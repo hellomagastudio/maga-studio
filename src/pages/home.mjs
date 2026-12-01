@@ -82,7 +82,7 @@ export function home(ctx) {
     </a>
   </li>`;
   const start = `
-<section class="band band--dark band--ruled start" aria-labelledby="start-title">
+<section class="band band--lila start" aria-labelledby="start-title">
   <div class="container">
     <header class="band-head">
       <p class="label reveal">${t('Servicios', 'Services')}</p>
@@ -152,6 +152,6 @@ export function home(ctx) {
     title: t('Inicio', 'Home'),
     path: '/',
     bodyClass: 'page-home',
-    body: loader + hero + ribbonBand(ctx) + work + start + redes + video + leis + processBlock(ctx) + closing(ctx),
+    body: loader + hero + ribbonBand(ctx) + work + redes + video + start + processBlock(ctx) + leis + closing(ctx, { tone: 'dark' }),
   });
 }
