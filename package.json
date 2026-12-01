@@ -1,0 +1,13 @@
+{
+  "name": "maga-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sitio web de Maga Studio — estudio boutique de branding y dirección de arte.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "node scripts/serve.mjs",
+    "dev": "node build.mjs && node scripts/serve.mjs"
+  },
+  "engines": { "node": ">=18" }
+}

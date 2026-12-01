@@ -1,0 +1,11 @@
+[
+  {"slug":"tutoriales","label":"Tutoriales","video":"b070078b3a014912febc08f88aaa1f78.mp4","poster":"4d8537551671672ea5f025a739bb3405.jpg"},
+  {"slug":"contenido","label":"Contenido","video":"0174e24db731f5ad8c7cfb257a253e99.mp4","poster":"3c9fc7f7b3e848a1fe2e05783155a9d5.jpg"},
+  {"slug":"unboxing","label":"Unboxing","video":"50eb58ce88bb7dcbad3a18860720aafc.mp4","poster":"8d7f5eb179bdaa70995ebbead65c8ad1.jpg"},
+  {"slug":"voice-over","label":"Voice over","video":"08ca69aeaa08696236eadbbf72e64771.mp4","poster":"bcddda3a4879108d86a841617e7cb8fb.jpg"},
+  {"slug":"promocion","label":"Promoción","video":"c999b26b61a5e9694e304b875d94e995.mp4","poster":"ff6fcb509be153f2c954632a13e36a48.jpg"},
+  {"slug":"bienestar","label":"Bienestar","video":"5e773dba98a9795acd0eb3245ee929ae.mp4","poster":"883fe7cc32ca4b51b3fcf164655cd3a8.jpg"},
+  {"slug":"moda-lifestyle","label":"Moda & lifestyle","video":"64c34359b718884aa03b7145006e9bad.mp4","poster":"d57d18c4364d91697bf4b89ed37659d4.jpg"},
+  {"slug":"inspiracional","label":"Inspiracional","video":"655f83fc8cf8eaf236cf812c27ec9910.mp4","poster":"20aee8b7ad5cb2df4a7db4b341b1a515.jpg"},
+  {"slug":"ecommerce","label":"E-commerce","video":"3a7321c5194b4740e2d6b26e55e513a5.mp4","poster":"6f5e2ceb846c6ab29c1cdb775d7a7b83.jpg"}
+]

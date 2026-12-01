@@ -1,0 +1,9 @@
+{
+  "name": "Maga Studio",
+  "short_name": "Maga Studio",
+  "icons": [{ "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }],
+  "theme_color": "#47252f",
+  "background_color": "#f3f1ea",
+  "display": "standalone",
+  "start_url": "/"
+}
