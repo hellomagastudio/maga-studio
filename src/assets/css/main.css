@@ -761,3 +761,6 @@ html.is-loading { overflow: hidden; }
 .band--terra .closing__title em { color: var(--cream); }
 .band--terra .link { color: var(--dark); }
 .band--terra .btn--dark:hover { background: var(--cream); color: var(--dark); }
+/* Sobre naranja el texto va en tamaño grande para cumplir el contraste AA */
+.band--terra .closing__side .lead { font-size: clamp(1.5rem, 2vw, 1.625rem); line-height: 1.4; }
+.band--terra .closing__actions .link { font-size: 1.1875rem; font-weight: 700; }
