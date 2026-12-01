@@ -772,7 +772,7 @@ body:has(.band--terra:hover) .cursor { color: var(--lila); }
 .hero--center .hero__grid { display: flex; justify-content: center; min-height: 88svh; padding-block: calc(var(--header-h) + 3rem) 4rem; }
 .hero--center .hero__text { justify-items: center; text-align: center; max-width: 60rem; padding-block: 0; }
 .hero--center .hero__kicker { color: var(--dark); }
-.hero--center .hero__title em { color: var(--terra); }
+.hero--center .hero__title em { color: var(--lila); }
 .hero--center .hero__lead { color: var(--dark); max-width: 38rem; }
 .hero--center .hero__paths { justify-content: center; }
 .hero--center .path { border-color: color-mix(in srgb, var(--dark) 35%, transparent); }
@@ -782,4 +782,14 @@ body:has(.band--terra:hover) .cursor { color: var(--lila); }
 @media (max-width: 760px) {
   .hero.hero--center, .hero--center .hero__grid { min-height: 80svh; }
   .hero--center .path { flex: 0 1 auto; }
+}
+
+/* Hero: etiqueta arriba de un botón alargado */
+.hero--center .hero__paths { gap: 1.25rem; margin-top: 0.5rem; }
+.path-group { display: grid; justify-items: center; gap: 0.65rem; }
+.path-group__k { color: var(--dark); }
+.btn--wide { min-width: 270px; justify-content: center; padding: 1.1rem 2.25rem; }
+@media (max-width: 760px) {
+  .hero--center .hero__paths { width: 100%; flex-direction: column; align-items: stretch; }
+  .btn--wide { min-width: 0; width: 100%; }
 }

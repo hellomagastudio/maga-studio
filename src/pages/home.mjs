@@ -28,8 +28,8 @@ export function home(ctx) {
       <h1 class="h1 hero__title" id="hero-title">${words}</h1>
       <p class="lead hero__lead">${t('Convertimos ideas, historias y visiones en marcas con identidad propia. Branding, packaging y dirección de arte.', 'We turn ideas, stories and visions into brands with an identity of their own. Branding, packaging and art direction.')}</p>
       <div class="hero__paths">
-        <a class="path" href="${u('/contacto/')}"><span class="path__k">${t('Para marcas', 'For brands')}</span><span class="path__v">${t('Pide un deseo', 'Make a wish')} ${arrow()}</span></a>
-        <a class="path" href="${u('/sobre-mi/')}"><span class="path__k">${t('Para equipos', 'For teams')}</span><span class="path__v">${t('Ver mi perfil', 'See my profile')} ${arrow()}</span></a>
+        <div class="path-group"><span class="label path-group__k">${t('Para marcas', 'For brands')}</span><a class="btn btn--dark btn--wide" href="${u('/contacto/')}">${t('Pide un deseo', 'Make a wish')} ${arrow()}</a></div>
+        <div class="path-group"><span class="label path-group__k">${t('Para equipos', 'For teams')}</span><a class="btn btn--outline btn--wide" href="${u('/sobre-mi/')}">${t('Ver mi perfil', 'See my profile')} ${arrow()}</a></div>
       </div>
     </div>
   </div>
