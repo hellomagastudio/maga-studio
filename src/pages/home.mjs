@@ -1,6 +1,6 @@
 import { layout } from '../templates/layout.mjs';
 import { img, star, arrow, esc, todo, ribbonBand, stacks, reelsGrid, processBlock, closing, badgeBlock } from '../templates/components.mjs';
-import { featured, brands, disciplineLabel } from '../data/brands.mjs';
+import { featured, brands, bySlug, disciplineLabel } from '../data/brands.mjs';
 import { services } from '../data/services.mjs';
 import { site } from '../data/site.mjs';
 
@@ -20,29 +20,24 @@ export function home(ctx) {
     .split(' ')
     .map((w, i) => `<span class="w"><span style="--i:${i}">${w}</span></span>`)
     .join(' ');
-  /* Sello circular giratorio con texto */
-  const starPoly = star({ size: 60 }).match(/<polygon[^>]*>/)[0];
-  const seal = (text) => `<svg class="seal" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-    <defs><path id="seal-c" d="M100,100 m-70,0 a70,70 0 1,1 140,0 a70,70 0 1,1 -140,0"/></defs>
-    <circle cx="100" cy="100" r="99" class="seal__bg"/>
-    <g class="seal__ring"><text><textPath href="#seal-c" textLength="436" lengthAdjust="spacing">${text}</textPath></text></g>
-    <g transform="translate(72 72) scale(0.56)" class="seal__star">${starPoly}</g>
-  </svg>`;
-  const hello = t('Hola, soy Leis', 'Hi, I’m Leis');
-  const heroPhoto = (cls) => `<figure class="hero-photo ${cls}" aria-hidden="true">
-      <div class="hero-photo__blob">${img(ctx, 'leis', { sizes: '260px', alt: '', eager: true })}</div>
-      <span class="sticker sticker--lila">${hello} ${star({ size: 12 })}</span>
-    </figure>`;
+  /* Polaroids con fotos reales de las marcas */
+  const polaroid = (slug, cls) => {
+    const b = bySlug[slug];
+    return `<a class="polaroid ${cls}" href="${u(`/proyectos/${b.slug}/`)}" style="--focus:${b.focus}">
+      <span class="polaroid__photo">${img(ctx, 'pf/' + b.cover.id, { sizes: '(min-width: 1200px) 280px, 160px', alt: esc(b.name), eager: true })}</span>
+      <span class="polaroid__cap">${esc(b.name)}</span>
+    </a>`;
+  };
   const hero = `
 <section class="hero hero--center hero--b band--cream" aria-labelledby="hero-title">
-  <div class="hero__deco" aria-hidden="true">
-    ${heroPhoto('float float--a')}
-    <div class="hero-seal float float--b">${seal(t('MAGA STUDIO ✷ PIDE UN DESEO ✷ ', 'MAGA STUDIO ✷ MAKE A WISH ✷ '))}</div>
-    <img class="hero-badge float float--c" src="${site.canvaBadge}" alt="" width="140" height="140" loading="eager">
+  <div class="hero__glow" aria-hidden="true"><span class="glow glow--lila"></span><span class="glow glow--terra"></span><span class="glow glow--dark"></span></div>
+  <div class="hero__polaroids">
+    ${polaroid('champagne-pages', 'float polaroid--l')}
+    ${polaroid('inner-elixir', 'float polaroid--r')}
+    ${polaroid('ouro', 'float polaroid--back')}
   </div>
   <div class="container hero__grid">
     <div class="hero__text">
-      ${heroPhoto('hero-photo--m')}
       <p class="label hero__kicker">Maga Studio · Leis Fereira</p>
       <h1 class="h1 hero__title" id="hero-title">${words}</h1>
       <p class="lead hero__lead">${t('Convertimos ideas, historias y visiones en marcas con identidad propia. Branding, packaging y dirección de arte.', 'We turn ideas, stories and visions into brands with an identity of their own. Branding, packaging and art direction.')}</p>
