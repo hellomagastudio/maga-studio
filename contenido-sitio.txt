@@ -143,7 +143,8 @@ precio:
 categoria: Invitaciones digitales
 nombre: Invitación de Boda Borgoña website
 nombre_en: Burgundy Wedding Invitation Website
-enlace:
+# enlace provisional a la tienda de Gumroad: cámbialo por el enlace exacto del producto cuando lo tengas
+enlace: https://magastudio.gumroad.com/
 imagenes: boda-borgona
 enfoque: 50% 55%
 precio:
