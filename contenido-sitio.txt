@@ -140,12 +140,12 @@ enfoque: 50% 50%
 precio:
 
 [PRODUCTO]
-categoria: Plantillas de Canva
-nombre: Plantilla de moodboard para Canva
-nombre_en: Canva Mood Board Template
-enlace: https://magastudio.gumroad.com/l/hopmcz
-imagenes: moodboard-canva
-enfoque: 50% 50%
+categoria: Invitaciones digitales
+nombre: Invitación de Boda Borgoña website
+nombre_en: Burgundy Wedding Invitation Website
+enlace:
+imagenes: boda-borgona
+enfoque: 50% 55%
 precio:
 
 [PRODUCTO]
@@ -165,3 +165,11 @@ enlace: https://magastudio.gumroad.com/l/invitation-babydragonball
 imagenes: baby-dragonball
 enfoque: 75% 50%
 precio:
+
+# Producto retirado (para volver a mostrarlo, quita los # y copia su imagen de originales/tienda/ a src/assets/img/tienda/).
+# [PRODUCTO]
+# categoria: Plantillas de Canva
+# nombre: Plantilla de moodboard para Canva
+# nombre_en: Canva Mood Board Template
+# enlace: https://magastudio.gumroad.com/l/hopmcz
+# imagenes: moodboard-canva
