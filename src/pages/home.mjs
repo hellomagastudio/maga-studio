@@ -15,32 +15,28 @@ export function home(ctx) {
   <button type="button" class="loader__skip" data-loader-skip>${t('Saltar', 'Skip')}</button>
 </div>`;
 
-  /* Marcas destacadas: tarjetas que se apilan al hacer scroll (sticky + IntersectionObserver) */
-  const tones = ['cream', 'lila', 'terra', 'dark'];
-  const nameLines = (name) => name.split(' ').map((w, k) => `<span class="sf-line"><span style="--k:${k}">${esc(w)}</span></span>`).join(' ');
-  const card = (b, i) => `
-    <li class="sf-card sf-card--${tones[i % tones.length]}" style="--i:${i}" data-sf>
-      <article class="sf-inner">
-        <a class="sf-media" href="${u(`/proyectos/${b.slug}/`)}" tabindex="-1" aria-hidden="true">${img(ctx, 'pf/' + b.cover.id, { alt: '', eager: i === 0 })}</a>
-        <div class="sf-meta">
-          <span class="num-circle sf-num">0${i + 1}</span>
-          <h2 class="sf-name">${nameLines(b.name)}</h2>
-          ${pick(b.category) ? `<p class="sf-cat">${esc(pick(b.category))}</p>` : ''}
-          <a class="btn sf-link" href="${u(`/proyectos/${b.slug}/`)}">${t('Ver proyecto', 'View project')} ${arrow()}<span class="visually-hidden">: ${esc(b.name)}</span></a>
-        </div>
-      </article>
-    </li>`;
+  /* Proyectos destacados (como en la versión A): dos filas de tarjetas que se desplazan.
+     Su velocidad y dirección se encadenan al scroll (ver main.js). */
+  const card = (b, hidden) => {
+    const ar = Math.min(1.6, Math.max(0.75, b.cover.w / b.cover.h)).toFixed(3);
+    return `<a class="feat-card" href="${u(`/proyectos/${b.slug}/`)}" style="--ar:${ar}"${hidden ? ' tabindex="-1" aria-hidden="true"' : ''}>
+      ${img(ctx, 'pf/' + b.cover.id, { alt: '' })}
+      <span class="feat-card__cap"><b>${esc(b.name)}</b>${pick(b.category) ? ` — ${esc(pick(b.category))}` : ''}</span>
+    </a>`;
+  };
+  const row = (list, rev) => `<div class="feat-row${rev ? ' feat-row--rev' : ''}"><div class="feat-track" data-marquee>${list.map((b) => card(b)).join('')}${list.map((b) => card(b, true)).join('')}</div></div>`;
   const work = `
-<section class="band band--cream sf" id="marcas" aria-labelledby="work-title">
+<section class="band band--dark feat" id="marcas" aria-labelledby="work-title">
   <div class="container">
-    <header class="sf-head">
-      <div>
-        <p class="label">${t('Portafolio', 'Portfolio')}</p>
-        <h1 class="h1" id="work-title">${t('Marcas <em>destacadas</em>', 'Featured <em>brands</em>')}</h1>
-      </div>
-      <a class="btn btn--dark" href="${u('/proyectos/')}">${t('Ver todos los proyectos', 'See all projects')} ${arrow()}</a>
+    <header class="band-head">
+      <p class="label reveal">${t('Portafolio', 'Portfolio')}</p>
+      <h1 class="h1 reveal" id="work-title">${t('Proyectos <em>destacados</em>', 'Featured <em>work</em>')}</h1>
+      <a class="btn btn--lila reveal" href="${u('/proyectos/')}">${t('Ver todos los proyectos', 'See all projects')} ${arrow()}</a>
     </header>
-    <ol class="sf-list">${featured.map(card).join('')}</ol>
+  </div>
+  <div class="feat-rows">
+    ${row(featured.slice(0, 4))}
+    ${row(featured.slice(4, 8), true)}
   </div>
 </section>`;
 

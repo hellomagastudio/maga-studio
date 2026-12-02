@@ -95,14 +95,18 @@
   /* ---------- Apariciones ---------- */
   const reveals = $$('.reveal');
   if ('IntersectionObserver' in window && !reduced) {
-    const io = new IntersectionObserver((entries) => entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      const el = entry.target;
-      const sib = [...el.parentElement.children].filter((c) => c.classList.contains('reveal'));
-      el.style.setProperty('--d', `${Math.min(Math.max(0, sib.indexOf(el)) % 4, 3) * 0.08}s`);
-      el.classList.add('is-in');
-      io.unobserve(el);
-    }), { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+    // Encadenado: cada tanda de elementos que entra a la vez aparece en orden de lectura (arriba→abajo, izquierda→derecha)
+    const io = new IntersectionObserver((entries) => {
+      entries
+        .filter((e) => e.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left)
+        .forEach((entry, k) => {
+          const el = entry.target;
+          el.style.setProperty('--d', `${Math.min(k, 6) * 0.09}s`);
+          el.classList.add('is-in');
+          io.unobserve(el);
+        });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
     reveals.forEach((el) => io.observe(el));
   } else reveals.forEach((el) => el.classList.add('is-in'));
 
@@ -380,31 +384,39 @@
     });
   }
 
-  /* ---------- Marcas destacadas: tarjetas apiladas ---------- */
-  const sfCards = $$('[data-sf]');
-  if (sfCards.length) {
-    if (reduced || !('IntersectionObserver' in window)) sfCards.forEach((c) => c.classList.add('is-in'));
+  /* ---------- Movimientos encadenados ----------
+     1) Todas las cintas en movimiento (proyectos destacados y cinta naranja) comparten un mismo
+        impulso: aceleran con la velocidad del scroll y siguen su dirección, y luego vuelven suaves a su ritmo.
+     2) Las filas de proyectos entran una tras otra, después del título de la sección. */
+  const marquees = [...$$('[data-marquee]'), ...$$('.ribbon__track')];
+  if (marquees.length && !reduced && 'getAnimations' in Element.prototype) {
+    let lastY = window.scrollY, lastT = performance.now(), boost = 0, dir = 1, raf = 0;
+    const apply = () => {
+      const rate = dir * (1 + boost);
+      marquees.forEach((m) => m.getAnimations().forEach((an) => { an.playbackRate = rate; }));
+    };
+    const settle = () => {
+      boost *= 0.92;                       // el impulso se apaga poco a poco
+      if (boost < 0.02) { boost = 0; dir = 1; apply(); raf = 0; return; }
+      apply();
+      raf = requestAnimationFrame(settle);
+    };
+    window.addEventListener('scroll', () => {
+      const now = performance.now(), y = window.scrollY;
+      const v = (y - lastY) / Math.max(16, now - lastT);   // px/ms
+      lastY = y; lastT = now;
+      if (Math.abs(v) < 0.02) return;
+      dir = v < 0 ? -1 : 1;                 // al subir, las cintas retroceden
+      boost = Math.min(6, Math.max(boost, Math.abs(v) * 4));
+      if (!raf) raf = requestAnimationFrame(settle);
+    }, { passive: true });
+  }
+  const featRows = $$('.feat-row');
+  if (featRows.length) {
+    if (reduced || !('IntersectionObserver' in window)) featRows.forEach((r) => r.classList.add('is-in'));
     else {
-      const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: 0.3 });
-      sfCards.forEach((c) => io.observe(c));
-      // La tarjeta de abajo sube y tapa a la anterior, que se achica un poco y pierde opacidad.
-      const inners = sfCards.map((c) => $('.sf-inner', c));
-      let tops = [], heights = [], pending = false, visible = false;
-      const measure = () => { tops = sfCards.map((c) => parseFloat(getComputedStyle(c).top) || 0); heights = sfCards.map((c) => c.offsetHeight); };
-      const update = () => {
-        pending = false;
-        for (let k = 0; k < sfCards.length - 1; k++) {
-          const d = sfCards[k + 1].getBoundingClientRect().top - tops[k];
-          const p = Math.min(1, Math.max(0, 1 - d / heights[k]));
-          inners[k].style.setProperty('--s', (1 - 0.05 * p).toFixed(4));
-          inners[k].style.setProperty('--fade', (0.45 * p).toFixed(3));
-        }
-      };
-      const queue = () => { if (visible && !pending) { pending = true; requestAnimationFrame(update); } };
-      new IntersectionObserver(([e]) => { visible = e.isIntersecting; queue(); }).observe($('.sf-list'));
-      measure();
-      window.addEventListener('scroll', queue, { passive: true });
-      window.addEventListener('resize', () => { measure(); queue(); });
+      const fio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); fio.unobserve(e.target); } }), { threshold: 0.15 });
+      featRows.forEach((r) => fio.observe(r));
     }
   }
 
