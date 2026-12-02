@@ -1,5 +1,5 @@
 import { layout } from '../templates/layout.mjs';
-import { img, arrow, esc, brandCard, stacks, reelsGrid, closing, aboutText } from '../templates/components.mjs';
+import { img, arrow, esc, brandCard, stacks, reelsGrid, closing } from '../templates/components.mjs';
 import { featured, more } from '../data/brands.mjs';
 import { social, reels } from '../data/collections.mjs';
 import { site } from '../data/site.mjs';
@@ -62,19 +62,7 @@ export function workIndex(ctx) {
   </div>
 </section>
 
-<section class="band band--dark folio-about" aria-labelledby="folio-about-title">
-  <div class="container folio-about__grid">
-    <div class="folio-about__text">
-      <p class="label reveal">[ ${t('Sobre mí', 'About me')} ]</p>
-      <h2 class="h1 reveal" id="folio-about-title">${t('Soy <em>Leis</em>', 'I’m <em>Leis</em>')}</h2>
-      ${aboutText(ctx).map((p) => `<p class="leis__p reveal">${p}</p>`).join('')}
-      <a class="link link--light reveal" href="${u(t('/#sobre-mi', '/#about'))}">${t('Conoce mi perfil', 'See my profile')} ${arrow()}</a>
-    </div>
-    <figure class="folio-about__photo reveal">${img(ctx, 'leis')}</figure>
-  </div>
-</section>
-
-<section class="band band--cream" aria-labelledby="designed-title">
+<section class="band band--lila" aria-labelledby="designed-title">
   <div class="container">
     <p class="label reveal">[ ${t('Proyectos', 'Projects')} ]</p>
     <h2 class="h1 folio-title reveal" id="designed-title">${t('Marcas que <em>diseñé</em>', 'Brands I <em>designed</em>')}</h2>

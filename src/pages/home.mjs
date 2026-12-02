@@ -15,32 +15,38 @@ export function home(ctx) {
   <button type="button" class="loader__skip" data-loader-skip>${t('Saltar', 'Skip')}</button>
 </div>`;
 
-  /* Marcas destacadas: tarjetas que se apilan al hacer scroll (sticky + IntersectionObserver) */
-  const tones = ['cream', 'lila', 'terra', 'dark'];
-  const nameLines = (name) => name.split(' ').map((w, k) => `<span class="sf-line"><span style="--k:${k}">${esc(w)}</span></span>`).join(' ');
+  /* Marcas destacadas: galería horizontal que avanza con el scroll vertical */
+  const nameLines = (name) => name.split(' ').map((w, k) => `<span class="hz-line"><span style="--k:${k}">${esc(w)}</span></span>`).join(' ');
+  const total = String(featured.length).padStart(2, '0');
   const card = (b, i) => `
-    <li class="sf-card sf-card--${tones[i % tones.length]}" style="--i:${i}" data-sf>
-      <article class="sf-inner">
-        <a class="sf-media" href="${u(`/proyectos/${b.slug}/`)}" tabindex="-1" aria-hidden="true">${img(ctx, 'pf/' + b.cover.id, { alt: '', eager: i === 0 })}</a>
-        <div class="sf-meta">
-          <span class="num-circle sf-num">0${i + 1}</span>
-          <h2 class="sf-name">${nameLines(b.name)}</h2>
-          ${pick(b.category) ? `<p class="sf-cat">${esc(pick(b.category))}</p>` : ''}
-          <a class="btn sf-link" href="${u(`/proyectos/${b.slug}/`)}">${t('Ver proyecto', 'View project')} ${arrow()}<span class="visually-hidden">: ${esc(b.name)}</span></a>
+      <li class="hz-card" data-hz-card>
+        <a class="hz-media" href="${u(`/proyectos/${b.slug}/`)}" tabindex="-1" aria-hidden="true">${img(ctx, 'pf/' + b.cover.id, { alt: '', eager: i < 2 })}</a>
+        <div class="hz-meta">
+          <span class="num-circle">0${i + 1}</span>
+          <div>
+            <h2 class="hz-name">${nameLines(b.name)}</h2>
+            ${pick(b.category) ? `<p class="hz-cat">${esc(pick(b.category))}</p>` : ''}
+          </div>
+          <a class="hz-link" href="${u(`/proyectos/${b.slug}/`)}">${t('Ver proyecto', 'View project')} ${arrow()}<span class="visually-hidden">: ${esc(b.name)}</span></a>
         </div>
-      </article>
-    </li>`;
+      </li>`;
   const work = `
-<section class="band band--cream sf" id="marcas" aria-labelledby="work-title">
-  <div class="container">
-    <header class="sf-head">
+<section class="band band--cream hz" id="marcas" aria-labelledby="work-title" data-hz>
+  <div class="hz-sticky">
+    <div class="container hz-head">
       <div>
         <p class="label">${t('Portafolio', 'Portfolio')}</p>
         <h1 class="h1" id="work-title">${t('Marcas <em>destacadas</em>', 'Featured <em>brands</em>')}</h1>
       </div>
       <a class="btn btn--dark" href="${u('/proyectos/')}">${t('Ver todos los proyectos', 'See all projects')} ${arrow()}</a>
-    </header>
-    <ol class="sf-list">${featured.map(card).join('')}</ol>
+    </div>
+    <div class="hz-viewport" data-hz-viewport tabindex="0" aria-label="${t('Marcas destacadas (desliza horizontalmente)', 'Featured brands (scroll horizontally)')}">
+      <ol class="hz-track" data-hz-track>${featured.map(card).join('')}</ol>
+    </div>
+    <div class="container hz-foot" aria-hidden="true">
+      <span class="hz-count"><b data-hz-i>01</b> / ${total}</span>
+      <span class="hz-bar"><span data-hz-bar></span></span>
+    </div>
   </div>
 </section>`;
 

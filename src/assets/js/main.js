@@ -380,32 +380,63 @@
     });
   }
 
-  /* ---------- Marcas destacadas: tarjetas apiladas ---------- */
-  const sfCards = $$('[data-sf]');
-  if (sfCards.length) {
-    if (reduced || !('IntersectionObserver' in window)) sfCards.forEach((c) => c.classList.add('is-in'));
-    else {
-      const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: 0.3 });
-      sfCards.forEach((c) => io.observe(c));
-      // La tarjeta de abajo sube y tapa a la anterior, que se achica un poco y pierde opacidad.
-      const inners = sfCards.map((c) => $('.sf-inner', c));
-      let tops = [], heights = [], pending = false, visible = false;
-      const measure = () => { tops = sfCards.map((c) => parseFloat(getComputedStyle(c).top) || 0); heights = sfCards.map((c) => c.offsetHeight); };
-      const update = () => {
-        pending = false;
-        for (let k = 0; k < sfCards.length - 1; k++) {
-          const d = sfCards[k + 1].getBoundingClientRect().top - tops[k];
-          const p = Math.min(1, Math.max(0, 1 - d / heights[k]));
-          inners[k].style.setProperty('--s', (1 - 0.05 * p).toFixed(4));
-          inners[k].style.setProperty('--fade', (0.45 * p).toFixed(3));
-        }
-      };
-      const queue = () => { if (visible && !pending) { pending = true; requestAnimationFrame(update); } };
-      new IntersectionObserver(([e]) => { visible = e.isIntersecting; queue(); }).observe($('.sf-list'));
-      measure();
-      window.addEventListener('scroll', queue, { passive: true });
-      window.addEventListener('resize', () => { measure(); queue(); });
-    }
+  /* ---------- Marcas destacadas: galería horizontal fijada ---------- */
+  const hz = $('[data-hz]');
+  if (hz) {
+    const track = $('[data-hz-track]', hz);
+    const viewport = $('[data-hz-viewport]', hz);
+    const cards = $$('[data-hz-card]', hz);
+    const counter = $('[data-hz-i]', hz);
+    const bar = $('[data-hz-bar]', hz);
+    const small = window.matchMedia('(max-width: 760px)');
+    let dist = 0, pending = false;
+    const pad = (n) => String(n).padStart(2, '0');
+    const setActive = (k) => { counter.textContent = pad(k + 1); bar.style.setProperty('--p', ((k + 1) / cards.length).toFixed(3)); };
+    const reveal = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) e.target.classList.add('is-in'); }), { root: null, threshold: 0.4 });
+    cards.forEach((c) => reveal.observe(c));
+    const layout = () => {
+      const fixed = !reduced && !small.matches;
+      hz.classList.toggle('is-static', !fixed);
+      hz.style.height = '';
+      track.style.removeProperty('--x');
+      if (!fixed) { if (reduced) cards.forEach((c) => c.classList.add('is-in')); return; }
+      // Hasta que la última marca quede entera, con el mismo margen que la primera
+      const last = cards[cards.length - 1];
+      const padEnd = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+      dist = Math.max(0, last.offsetLeft + last.offsetWidth + padEnd - viewport.clientWidth);
+      hz.style.height = `${window.innerHeight + dist}px`;
+      update();
+    };
+    const update = () => {
+      pending = false;
+      if (hz.classList.contains('is-static')) return;
+      const r = hz.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, -r.top / Math.max(1, hz.offsetHeight - window.innerHeight)));
+      const x = -p * dist;
+      track.style.setProperty('--x', `${x.toFixed(1)}px`);
+      // Leve parallax de cada imagen dentro de su marco y marca activa
+      const vw = viewport.clientWidth;
+      cards.forEach((c) => {
+        const cr = c.getBoundingClientRect();
+        const center = cr.left + cr.width / 2 - vw / 2;
+        $('.hz-media img', c).style.setProperty('--px', `${(-center * 0.06).toFixed(1)}px`);
+      });
+      setActive(Math.round(p * (cards.length - 1)));
+    };
+    const queue = () => { if (!pending) { pending = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', layout);
+    small.addEventListener?.('change', layout);
+    viewport.addEventListener('scroll', () => {
+      // Carrusel táctil: contador según la tarjeta más centrada
+      if (!hz.classList.contains('is-static')) return;
+      const vr = viewport.getBoundingClientRect();
+      let active = 0, best = Infinity;
+      cards.forEach((c, k) => { const cr = c.getBoundingClientRect(); const d = Math.abs(cr.left + cr.width / 2 - (vr.left + vr.width / 2)); if (d < best) { best = d; active = k; } });
+      setActive(active);
+    }, { passive: true });
+    layout();
+    setActive(0);
   }
 
 })();
