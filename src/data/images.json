@@ -1,325 +1,187 @@
 {
  "podcast-1": {
+  "file": "podcast-1.webp",
   "w": 1080,
-  "h": 1350,
-  "widths": [
-   480,
-   800,
-   1080
-  ]
+  "h": 1350
  },
  "podcast-2": {
+  "file": "podcast-2.webp",
   "w": 1080,
-  "h": 1350,
-  "widths": [
-   480,
-   800,
-   1080
-  ]
+  "h": 1350
  },
  "podcast-3": {
+  "file": "podcast-3.webp",
   "w": 1080,
-  "h": 1350,
-  "widths": [
-   480,
-   800,
-   1080
-  ]
+  "h": 1350
  },
  "podcast-4": {
+  "file": "podcast-4.webp",
   "w": 1080,
-  "h": 1350,
-  "widths": [
-   480,
-   800,
-   1080
-  ]
+  "h": 1350
  },
  "podcast-5": {
+  "file": "podcast-5.webp",
   "w": 1080,
-  "h": 1350,
-  "widths": [
-   480,
-   800,
-   1080
-  ]
+  "h": 1350
  },
  "podcast-6": {
+  "file": "podcast-6.webp",
   "w": 1080,
-  "h": 1350,
-  "widths": [
-   480,
-   800,
-   1080
-  ]
+  "h": 1350
  },
  "fitness-1": {
+  "file": "fitness-1.webp",
   "w": 1080,
-  "h": 1350,
-  "widths": [
-   480,
-   800,
-   1080
-  ]
+  "h": 1350
  },
  "fitness-2": {
+  "file": "fitness-2.webp",
   "w": 1080,
-  "h": 1350,
-  "widths": [
-   480,
-   800,
-   1080
-  ]
+  "h": 1350
  },
  "fitness-3": {
+  "file": "fitness-3.webp",
   "w": 1080,
-  "h": 1350,
-  "widths": [
-   480,
-   800,
-   1080
-  ]
+  "h": 1350
  },
  "fitness-4": {
+  "file": "fitness-4.webp",
   "w": 1080,
-  "h": 1350,
-  "widths": [
-   480,
-   800,
-   1080
-  ]
+  "h": 1350
  },
  "fitness-5": {
+  "file": "fitness-5.webp",
   "w": 1080,
-  "h": 1350,
-  "widths": [
-   480,
-   800,
-   1080
-  ]
+  "h": 1350
  },
  "fitness-6": {
+  "file": "fitness-6.webp",
   "w": 1080,
-  "h": 1350,
-  "widths": [
-   480,
-   800,
-   1080
-  ]
+  "h": 1350
  },
  "personal-1": {
+  "file": "personal-1.webp",
   "w": 1080,
-  "h": 1350,
-  "widths": [
-   480,
-   800,
-   1080
-  ]
+  "h": 1350
  },
  "personal-2": {
+  "file": "personal-2.webp",
   "w": 1080,
-  "h": 1350,
-  "widths": [
-   480,
-   800,
-   1080
-  ]
+  "h": 1350
  },
  "personal-3": {
+  "file": "personal-3.webp",
   "w": 1080,
-  "h": 1350,
-  "widths": [
-   480,
-   800,
-   1080
-  ]
+  "h": 1350
  },
  "personal-4": {
+  "file": "personal-4.webp",
   "w": 1080,
-  "h": 1350,
-  "widths": [
-   480,
-   800,
-   1080
-  ]
+  "h": 1350
  },
  "personal-5": {
+  "file": "personal-5.webp",
   "w": 1080,
-  "h": 1350,
-  "widths": [
-   480,
-   800,
-   1080
-  ]
+  "h": 1350
  },
  "personal-6": {
+  "file": "personal-6.webp",
   "w": 1080,
-  "h": 1350,
-  "widths": [
-   480,
-   800,
-   1080
-  ]
+  "h": 1350
  },
  "personal-7": {
+  "file": "personal-7.webp",
   "w": 1080,
-  "h": 1350,
-  "widths": [
-   480,
-   800,
-   1080
-  ]
+  "h": 1350
  },
  "personal-8": {
+  "file": "personal-8.webp",
   "w": 1080,
-  "h": 1350,
-  "widths": [
-   480,
-   800,
-   1080
-  ]
+  "h": 1350
  },
  "personal-9": {
+  "file": "personal-9.webp",
   "w": 1080,
-  "h": 1350,
-  "widths": [
-   480,
-   800,
-   1080
-  ]
+  "h": 1350
  },
  "lifestyle-1": {
+  "file": "lifestyle-1.webp",
   "w": 1080,
-  "h": 1350,
-  "widths": [
-   480,
-   800,
-   1080
-  ]
+  "h": 1350
  },
  "lifestyle-2": {
+  "file": "lifestyle-2.webp",
   "w": 1080,
-  "h": 1350,
-  "widths": [
-   480,
-   800,
-   1080
-  ]
+  "h": 1350
  },
  "lifestyle-3": {
+  "file": "lifestyle-3.webp",
   "w": 1080,
-  "h": 1350,
-  "widths": [
-   480,
-   800,
-   1080
-  ]
+  "h": 1350
  },
  "lifestyle-4": {
+  "file": "lifestyle-4.webp",
   "w": 1080,
-  "h": 1350,
-  "widths": [
-   480,
-   800,
-   1080
-  ]
+  "h": 1350
  },
  "lifestyle-5": {
+  "file": "lifestyle-5.webp",
   "w": 1080,
-  "h": 1350,
-  "widths": [
-   480,
-   800,
-   1080
-  ]
+  "h": 1350
  },
  "lifestyle-6": {
+  "file": "lifestyle-6.webp",
   "w": 1080,
-  "h": 1350,
-  "widths": [
-   480,
-   800,
-   1080
-  ]
- },
- "leis": {
-  "w": 810,
-  "h": 810,
-  "widths": [
-   480,
-   810
-  ]
+  "h": 1350
  },
  "reel-tutoriales": {
+  "file": "reel-tutoriales.jpg",
   "w": 720,
-  "h": 1280,
-  "widths": [
-   480,
-   720
-  ]
+  "h": 1280
  },
  "reel-contenido": {
+  "file": "reel-contenido.jpg",
   "w": 720,
-  "h": 1280,
-  "widths": [
-   480,
-   720
-  ]
+  "h": 1280
  },
  "reel-unboxing": {
+  "file": "reel-unboxing.jpg",
   "w": 720,
-  "h": 1280,
-  "widths": [
-   480,
-   720
-  ]
+  "h": 1280
  },
  "reel-voice-over": {
+  "file": "reel-voice-over.jpg",
   "w": 720,
-  "h": 1280,
-  "widths": [
-   480,
-   720
-  ]
+  "h": 1280
  },
  "reel-promocion": {
+  "file": "reel-promocion.jpg",
   "w": 720,
-  "h": 1280,
-  "widths": [
-   480,
-   720
-  ]
+  "h": 1280
  },
  "reel-bienestar": {
+  "file": "reel-bienestar.jpg",
   "w": 720,
-  "h": 1280,
-  "widths": [
-   480,
-   720
-  ]
+  "h": 1280
  },
  "reel-moda-lifestyle": {
+  "file": "reel-moda-lifestyle.jpg",
   "w": 720,
-  "h": 1280,
-  "widths": [
-   480,
-   720
-  ]
+  "h": 1280
  },
  "reel-inspiracional": {
+  "file": "reel-inspiracional.jpg",
   "w": 720,
-  "h": 1280,
-  "widths": [
-   480,
-   720
-  ]
+  "h": 1280
  },
  "reel-ecommerce": {
+  "file": "reel-ecommerce.jpg",
   "w": 720,
-  "h": 1280,
-  "widths": [
-   480,
-   720
-  ]
+  "h": 1280
+ },
+ "leis": {
+  "file": "leis.jpg",
+  "w": 810,
+  "h": 810
  }
 }

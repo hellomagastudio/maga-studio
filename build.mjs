@@ -1,12 +1,12 @@
 // Generador estático de Maga Studio. Sin dependencias: `node build.mjs`.
 // Genera el sitio en español (raíz) y en inglés (/en/) dentro de dist/.
-import { rmSync, mkdirSync, writeFileSync, cpSync, readFileSync, readdirSync } from 'node:fs';
+import { rmSync, mkdirSync, writeFileSync, cpSync, readFileSync, copyFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { site } from './src/data/site.mjs';
-import { brands, hiddenSlugs } from './src/data/brands.mjs';
+import { featured, usedImageIds } from './src/data/brands.mjs';
 import { LANGS, makeCtx } from './src/i18n.mjs';
 import { home } from './src/pages/home.mjs';
 import { workIndex, caseStudy, socialPage, videoPage } from './src/pages/work.mjs';
@@ -29,9 +29,12 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 cpSync(join(src, 'assets'), join(out, 'assets'), { recursive: true });
 cpSync(join(src, 'static'), out, { recursive: true });
-// Las marcas ocultas no se publican: se retiran sus imágenes de dist/.
-for (const f of readdirSync(join(out, 'assets/img/pf'))) {
-  if (hiddenSlugs.some((s) => f.startsWith(s + '-'))) rmSync(join(out, 'assets/img/pf', f));
+// Portafolio: se copia cada imagen ORIGINAL usada, byte a byte (sin reducir ni recomprimir).
+const pf = JSON.parse(readFileSync(join(src, 'data/portfolio.json'), 'utf8'));
+mkdirSync(join(out, 'assets/img/pf'), { recursive: true });
+const originals = join(root, 'originales/maga-portafolio');
+for (const im of [...pf.brands.flatMap((b) => b.images).filter((im) => usedImageIds.has(im.id)), ...pf.social]) {
+  copyFileSync(join(originals, im.original), join(out, 'assets/img/pf', im.file));
 }
 
 const routes = (ctx) => [
@@ -39,7 +42,7 @@ const routes = (ctx) => [
   ['/proyectos/', () => workIndex(ctx)],
   ['/proyectos/social-media/', () => socialPage(ctx)],
   ['/proyectos/edicion-de-video/', () => videoPage(ctx)],
-  ...brands.map((b) => [`/proyectos/${b.slug}/`, () => caseStudy(ctx, b)]),
+  ...featured.map((b) => [`/proyectos/${b.slug}/`, () => caseStudy(ctx, b)]),
   ['/servicios/', () => servicesPage(ctx)],
   ['/tienda/', () => shopPage(ctx)],
   ['/sobre-mi/', () => aboutPage(ctx)],
@@ -57,6 +60,7 @@ for (const lang of LANGS) {
   }
 }
 writeFileSync(join(out, '404.html'), notFound(makeCtx('es', version)));
+writeFileSync(join(out, 'en/404.html'), notFound(makeCtx('en', version)));
 
 const today = new Date().toISOString().slice(0, 10);
 writeFileSync(

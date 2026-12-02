@@ -19,16 +19,11 @@ export const site = {
     { label: 'Instagram', handle: '@hellomagastudio', url: 'https://www.instagram.com/hellomagastudio/' },
     { label: 'Telegram', handle: 'Leis_fereira', url: 'https://t.me/Leis_fereira' },
     { label: 'Fiverr', handle: 'leis123', url: 'https://www.fiverr.com/sellers/leis123' },
+    { label: 'Pinterest', handle: 'holamagastudio', url: 'https://ru.pinterest.com/holamagastudio/' },
   ],
-  // Ruta a tu CV en PDF (p. ej. '/assets/cv-leis.pdf'). Vacío = se muestra el espacio por completar.
+  // Ruta a tu CV en PDF (p. ej. '/assets/cv-leis.pdf'). Vacío = el botón no se muestra.
   cvUrl: '',
-  // Imagen de la insignia Canva Creator LATAM (p. ej. '/assets/brand/canva-creator.png'). Vacío = espacio por completar.
-  // Agenda de proyectos (indicador del inicio). status: 'abierta' | 'pocos' | 'completa' | '' (vacío = por completar)
-  availability: [
-    { es: 'Enero', en: 'January', status: '' },
-    { es: 'Febrero', en: 'February', status: '' },
-    { es: 'Marzo', en: 'March', status: '' },
-  ],
+  // Imagen de la insignia Canva Creator LATAM.
   canvaBadge: '/assets/brand/canva-creator-latam.webp',
   nav: [
     { label: { es: 'Proyectos', en: 'Work' }, href: '/proyectos/' },

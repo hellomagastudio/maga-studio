@@ -1,4 +1,4 @@
-// Servicios ("¿Por dónde empezamos?") y proceso ("Así se cumple un deseo").
+// Servicios ("¿Por dónde empezamos?") y proceso ("Mi proceso creativo").
 // image: id de una imagen real del portafolio (src/assets/img/pf) o de la carpeta img.
 // No hay precios: el valor se define en cada propuesta.
 export const services = [
@@ -18,8 +18,9 @@ export const services = [
       es: ['Estrategia y concepto creativo', 'Moodboard', 'Logotipo y variaciones', 'Paleta de color y tipografía', 'Aplicaciones y papelería', 'Guía de marca'],
       en: ['Strategy and creative concept', 'Moodboard', 'Logo and variations', 'Colour palette and typography', 'Applications and stationery', 'Brand guide'],
     },
-    image: 'pf/intro-glow-02',
-    projects: ['champagne-pages', 'intro-glow', 'costal-colombia'],
+    // Imagen pendiente: deja '' para mostrar el espacio vacío con la proporción de la tarjeta.
+    image: '',
+    projects: ['champagne-pages', 'intro-glow'],
   },
   {
     slug: 'redes-sociales',
@@ -56,8 +57,9 @@ export const services = [
       es: ['Packaging y etiquetas', 'Papelería', 'Piezas digitales', 'Landing pages y web', 'Mockups de presentación'],
       en: ['Packaging and labels', 'Stationery', 'Digital pieces', 'Landing pages and web', 'Presentation mockups'],
     },
-    image: 'pf/ouro-01',
-    projects: ['ouro', 'atelaye', 'astro'],
+    // Imagen pendiente: deja '' para mostrar el espacio vacío con la proporción de la tarjeta.
+    image: '',
+    projects: ['ouro', 'atelaye'],
   },
   {
     slug: 'edicion-de-video',
@@ -82,26 +84,43 @@ export const services = [
 
 export const legacyService = Object.fromEntries(services.flatMap((s) => s.legacy.map((l) => [l, s.slug])));
 
+export const processIntro = {
+  es: 'Las grandes marcas empiezan con una idea. Nuestro proceso combina estrategia, exploración y diseño para transformarla en una identidad visual con propósito y personalidad.',
+  en: 'Great brands start with an idea. Our process blends strategy, exploration and design to turn it into a visual identity with purpose and personality.',
+};
+
 export const process = [
   {
-    title: { es: 'Pides el deseo', en: 'You make the wish' },
-    text: { es: 'Me cuentas qué sueñas para tu marca. Conversamos, completas un brief y empiezo a conocerte.', en: 'You tell me what you dream of for your brand. We talk, you fill in a brief and I get to know you.' },
-    image: 'pf/costal-colombia-03',
+    title: { es: 'Descubrimiento', en: 'Discovery' },
+    subtitle: { es: 'Comenzamos con una conversación.', en: 'It all starts with a conversation.' },
+    text: {
+      es: 'Conocemos tu marca, su historia, sus objetivos y lo que quieres transmitir. A través de un brief inicial definimos las bases y necesidades del proyecto.',
+      en: 'We get to know your brand, its story, its goals and what you want to say. With an initial brief we set the foundations and needs of the project.',
+    },
   },
   {
-    title: { es: 'Buscamos la idea', en: 'We find the idea' },
-    text: { es: 'Investigo tu mundo y tus referencias, armo el moodboard y defino el concepto.', en: 'I research your world and references, build the moodboard and define the concept.' },
-    image: 'pf/intro-glow-04',
+    title: { es: 'Dirección creativa', en: 'Creative direction' },
+    subtitle: { es: 'Encontramos el concepto perfecto.', en: 'We find the perfect concept.' },
+    text: {
+      es: 'Investigamos tu mercado, exploramos referencias y construimos una dirección visual que conecta la esencia de tu marca con una propuesta diferenciadora.',
+      en: 'We research your market, explore references and build a visual direction that connects the essence of your brand with a proposal that stands out.',
+    },
   },
   {
-    title: { es: 'Le damos forma', en: 'We give it shape' },
-    text: { es: 'Diseño la propuesta y la afinamos contigo en rondas claras.', en: 'I design the proposal and we refine it together in clear rounds.' },
-    image: 'pf/anmei-zhu-03',
+    title: { es: 'Desarrollo visual', en: 'Visual development' },
+    subtitle: { es: 'Convertimos las ideas en identidad.', en: 'We turn ideas into identity.' },
+    text: {
+      es: 'Diseñamos y desarrollamos la propuesta visual, trabajando cada elemento con intención. Presentamos el concepto y refinamos los detalles a través de rondas de revisión.',
+      en: 'We design and develop the visual proposal, crafting every element with intention. We present the concept and refine the details through rounds of feedback.',
+    },
   },
   {
-    title: { es: 'Queda lista para vivir', en: 'Ready to live' },
-    text: { es: 'Te entrego los archivos finales y una guía para usar tu marca con confianza.', en: 'I deliver the final files and a guide so you can use your brand with confidence.' },
-    image: 'pf/almazen-03',
+    title: { es: 'Entrega final', en: 'Final delivery' },
+    subtitle: { es: 'Tu proyecto está listo para ver el mundo.', en: 'Your project is ready to meet the world.' },
+    text: {
+      es: 'Organizamos y entregamos los archivos finales, las versiones de tu identidad y una guía de uso para que puedas implementar tu marca con coherencia y confianza.',
+      en: 'We organise and deliver the final files, every version of your identity and a usage guide so you can roll out your brand with consistency and confidence.',
+    },
   },
 ];
 

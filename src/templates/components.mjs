@@ -2,37 +2,35 @@ import { readFileSync } from 'node:fs';
 import { site } from '../data/site.mjs';
 import { brands, disciplineLabel } from '../data/brands.mjs';
 import { social, reels } from '../data/collections.mjs';
-import { process, ribbon } from '../data/services.mjs';
+import { process, processIntro, ribbon } from '../data/services.mjs';
 
 /* ---------- Registro de imágenes ----------
-   - 'nombre'     → src/assets/img/nombre-<w>.webp (redes, reels, retrato, estrellas)
-   - 'pf/<id>'    → src/assets/img/pf/<id>-<w>.webp (portafolio importado del Drive) */
+   Todas las imágenes se publican en su resolución ORIGINAL (sin reducir ni recomprimir).
+   - 'nombre'  → /assets/img/<archivo>      (redes, portadas de reels, retrato)
+   - 'pf/<id>' → /assets/img/pf/<archivo>   (portafolio: copiado tal cual desde originales/) */
 const base = JSON.parse(readFileSync(new URL('../data/images.json', import.meta.url), 'utf8'));
 const pf = JSON.parse(readFileSync(new URL('../data/portfolio.json', import.meta.url), 'utf8'));
-const registry = { ...base };
+const registry = {};
+for (const [k, v] of Object.entries(base)) registry[k] = { ...v, src: '/assets/img/' + v.file };
 const brandOf = {};
-for (const b of pf.brands) for (const im of b.images) { registry['pf/' + im.id] = im; brandOf['pf/' + im.id] = { name: b.name.replace(/\s*\(.*\)$/, ''), kind: im.kind }; }
-for (const im of pf.social) registry['pf/' + im.id] = im;
+for (const b of pf.brands) for (const im of b.images) { registry['pf/' + im.id] = { ...im, src: '/assets/img/pf/' + im.file }; brandOf['pf/' + im.id] = { name: b.name.replace(/\s*\(.*\)$/, ''), kind: im.kind }; }
+for (const im of pf.social) registry['pf/' + im.id] = { ...im, src: '/assets/img/pf/' + im.file };
 
 export const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const altText = (ctx, id) => {
   if (brandOf[id]) return `${brandOf[id].name} — ${ctx.pick(disciplineLabel[brandOf[id].kind])}`;
-  if (id === 'leis') return ctx.t('Leis, diseñadora de marcas y creadora de Maga Studio', 'Leis, brand designer and founder of Maga Studio');
+  if (id === 'leis') return ctx.t('Leis, diseñadora gráfica y creadora de Maga Studio', 'Leis, graphic designer and founder of Maga Studio');
   if (id.startsWith('reel-')) return ctx.t('Portada de reel', 'Reel cover');
   if (/^(podcast|fitness|personal|lifestyle)-|redes-/.test(id.replace('pf/', ''))) return ctx.t('Publicación para Instagram', 'Instagram post');
   return '';
 };
 
-/** Imagen responsive (WebP con srcset y dimensiones intrínsecas). */
-export function img(ctx, id, { sizes = '100vw', cls = '', eager = false, alt, priority = false } = {}) {
+/** Imagen original a resolución completa: solo lazy loading, decoding async y medidas definidas. */
+export function img(ctx, id, { cls = '', eager = false, alt, priority = false } = {}) {
   const meta = registry[id];
   if (!meta) throw new Error(`Imagen desconocida: ${id}`);
-  const dir = id.startsWith('pf/') ? '/assets/img/pf/' : '/assets/img/';
-  const name = id.replace(/^pf\//, '');
-  const srcset = meta.widths.map((w) => `${dir}${name}-${w}.webp ${w}w`).join(', ');
-  const fw = meta.widths.find((w) => w >= 1200) ?? meta.widths.at(-1);
-  return `<img class="${cls}" src="${dir}${name}-${fw}.webp" srcset="${srcset}" sizes="${sizes}" width="${meta.w}" height="${meta.h}" alt="${esc(alt ?? altText(ctx, id))}"${eager ? '' : ' loading="lazy"'} decoding="async"${priority ? ' fetchpriority="high"' : ''}>`;
+  return `<img${cls ? ` class="${cls}"` : ''} src="${meta.src}" width="${meta.w}" height="${meta.h}" alt="${esc(alt ?? altText(ctx, id))}"${eager ? '' : ' loading="lazy"'} decoding="async"${priority ? ' fetchpriority="high"' : ''}>`;
 }
 export const imgMeta = (id) => registry[id];
 
@@ -49,10 +47,21 @@ export function star({ size = 18, cls = 'star', label } = {}) {
 export const arrow = (cls = 'arrow') =>
   `<svg class="${cls}" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M1 7h11M7.5 2.5 12 7l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>`;
 
-/** Espacio marcado para completar. */
-export const todo = (ctx, what) => `<span class="todo">${star({ size: 10 })} ${ctx.t('Por completar', 'To be completed')}${what ? ': ' + esc(what) : ''}</span>`;
-/** Muestra el valor si existe; si no, el marcador. */
-export const fill = (ctx, v, what) => { const s = ctx.pick(v); return s ? esc(s) : todo(ctx, what); };
+/* ---------- Texto "Sobre mí" (inicio, portafolio y página Sobre mí) ---------- */
+export const aboutText = (ctx) => [
+  ctx.t(
+    'Soy Leis, diseñadora gráfica especializada en branding y creadora de Maga Studio. Durante mi trayectoria he trabajado con clientes de diferentes partes del mundo a través de Fiverr, desarrollando proyectos de identidad visual y diseño para marcas de distintas industrias.',
+    'I’m Leis, a graphic designer specialised in branding and the creator of Maga Studio. Over the years I’ve worked with clients from all over the world through Fiverr, creating visual identity and design projects for brands across many industries.',
+  ),
+  ctx.t(
+    'En 2026 fui reconocida como Canva Creator LATAM, una experiencia que amplía mi universo creativo y mi pasión por desarrollar recursos visuales que inspiran y conectan.',
+    'In 2026 I was recognised as a Canva Creator LATAM, an experience that widens my creative world and my passion for making visual resources that inspire and connect.',
+  ),
+  ctx.t(
+    'Mi trabajo combina estrategia, dirección de arte y atención al detalle para transformar ideas en marcas con personalidad, propósito y una identidad visual que se siente propia.',
+    'My work brings together strategy, art direction and attention to detail to turn ideas into brands with personality, purpose and a visual identity that truly feels like their own.',
+  ),
+];
 
 /* ---------- Cabecera ---------- */
 export function header(ctx, path) {
@@ -95,7 +104,6 @@ export function footer(ctx) {
   <div class="container">
     <div class="site-footer__grid">
       <div class="site-footer__intro">
-        <p class="site-footer__lead">${ctx.t('Marcas con <em>magia</em>', 'Brands with <em>magic</em>')}</p>
         <p>${site.city}, ${ctx.pick(site.country)}</p>
       </div>
       <nav class="site-footer__col" aria-label="${ctx.t('Pie de página', 'Footer')}">
@@ -131,22 +139,24 @@ export function ribbonBand(ctx) {
 }
 
 /* ---------- Tarjeta de marca ---------- */
+// Si la marca no tiene página interna (b.page = false), la tarjeta no es un enlace.
 export function brandCard(ctx, b, { index, size = 'md', eager = false } = {}) {
-  const sizes = { lg: '(min-width: 900px) 58vw, 94vw', md: '(min-width: 900px) 46vw, 94vw', sm: '(min-width: 900px) 23vw, 46vw' }[size];
   const tags = b.disciplines.filter((d) => d !== 'redes').map((d) => ctx.pick(disciplineLabel[d])).join(' · ');
+  const open = b.page ? `<a href="${ctx.u(`/proyectos/${b.slug}/`)}" class="brand-card__link">` : '<div class="brand-card__link">';
+  const close = b.page ? '</a>' : '</div>';
   return `
-<article class="brand-card brand-card--${size}" data-groups="${b.groups.join(' ')}">
-  <a href="${ctx.u(`/proyectos/${b.slug}/`)}" class="brand-card__link">
-    <div class="brand-card__media${b.hover ? ' has-hover' : ''}" style="--focus:${b.focus}">
-      ${img(ctx, 'pf/' + b.cover.id, { sizes, eager, cls: 'brand-card__a' })}
-      ${b.hover ? img(ctx, 'pf/' + b.hover.id, { sizes, cls: 'brand-card__b', alt: '' }) : ''}
+<article class="brand-card brand-card--${size}" data-groups="${(b.groups || []).join(' ')}">
+  ${open}
+    <div class="brand-card__media${b.hover ? ' has-hover' : ''}" style="--focus:${b.focus};--hover-focus:${b.hoverFocus || '50% 50%'}">
+      ${img(ctx, 'pf/' + b.cover.id, { eager, cls: 'brand-card__a' })}
+      ${b.hover ? img(ctx, 'pf/' + b.hover.id, { cls: 'brand-card__b', alt: '' }) : ''}
     </div>
     <div class="brand-card__meta">
       ${index ? `<span class="brand-card__n">${index}</span>` : ''}
-      <h3 class="brand-card__title" style="view-transition-name: t-${b.slug}">${esc(b.name)}</h3>
+      <h3 class="brand-card__title">${esc(b.name)}</h3>
       <p class="brand-card__tags">${tags}</p>
     </div>
-  </a>
+  ${close}
 </article>`;
 }
 
@@ -174,7 +184,7 @@ export function stacks(ctx) {
 export function reelCard(ctx, r, i) {
   return `<figure class="reel">
       <div class="reel__frame" data-reel>
-        <video playsinline muted loop preload="none" poster="/assets/img/reel-${r.slug}-720.webp" data-src="/assets/video/${r.slug}.mp4" aria-label="Reel: ${esc(ctx.pick(r.label))}"></video>
+        <video playsinline muted loop preload="none" poster="${registry['reel-' + r.slug].src}" width="${registry['reel-' + r.slug].w}" height="${registry['reel-' + r.slug].h}" data-src="/assets/video/${r.slug}.mp4" aria-label="Reel: ${esc(ctx.pick(r.label))}"></video>
         <button type="button" class="reel__play" data-reel-play aria-label="${ctx.t('Reproducir con sonido', 'Play with sound')}: ${esc(ctx.pick(r.label))}"><span aria-hidden="true">▶</span></button>
         <figcaption class="reel__cap"><span class="reel__name">${esc(ctx.pick(r.label))}</span><span class="reel__sub">${ctx.t('Edición de video', 'Video editing')} · ${String(i + 1).padStart(2, '0')}</span></figcaption>
       </div>
@@ -193,7 +203,8 @@ export function processBlock(ctx, { tone = 'dark' } = {}) {
   <div class="container">
     <header class="band-head">
       <p class="label reveal">${ctx.t('Proceso', 'Process')}</p>
-      <h2 class="h2 reveal" id="process-title">${ctx.t('Así se cumple un <em>deseo</em>', 'How a <em>wish</em> comes true')}</h2>
+      <h2 class="h2 reveal" id="process-title">${ctx.t('Mi proceso <em>creativo</em>', 'My creative <em>process</em>')}</h2>
+      <p class="lead reveal">${ctx.pick(processIntro)}</p>
     </header>
     <ol class="steps">
       ${process
@@ -201,6 +212,7 @@ export function processBlock(ctx, { tone = 'dark' } = {}) {
           (p, i) => `<li class="step reveal">
         <span class="num-circle">0${i + 1}</span>
         <h3 class="h3 step__title">${ctx.pick(p.title)}</h3>
+        <p class="step__sub">${ctx.pick(p.subtitle)}</p>
         <p>${ctx.pick(p.text)}</p>
       </li>`,
         )
@@ -215,9 +227,9 @@ export function closing(ctx, { title, text, tone = 'lila' } = {}) {
   return `
 <section class="band band--${tone} closing" aria-labelledby="closing-title">
   <div class="container closing__grid">
-    <h2 class="h1 closing__title reveal" id="closing-title">${title || ctx.t('¿Tienes un <em>deseo</em> para tu marca?', 'Got a <em>wish</em> for your brand?')}</h2>
+    <h2 class="h1 closing__title reveal" id="closing-title">${title || ctx.t('¿Tienes un <em>deseo</em>?', 'Got a <em>wish</em>?')}</h2>
     <div class="closing__side reveal">
-      <p class="lead">${text || ctx.t('Cuéntame qué quieres construir y te respondo personalmente con una propuesta a tu medida.', 'Tell me what you want to build and I’ll reply personally with a proposal made for you.')}</p>
+      <p class="lead">${text || ctx.t('Cuéntame qué quieres lograr y te enviaré una oferta a tu medida.', 'Tell me what you want to achieve and I’ll send you an offer made just for you.')}</p>
       <div class="closing__actions">
         <a class="btn ${tone === 'dark' || tone === 'terra' ? 'btn--lila' : 'btn--dark'}" href="${ctx.u('/contacto/')}">${ctx.t('Pide un deseo', 'Make a wish')} ${arrow()}</a>
         <a class="link" href="mailto:${site.email}">${site.email}</a>
@@ -232,7 +244,7 @@ export function badgeBlock(ctx) {
   return `
 <div class="badge-block">
   <figure class="badge-block__badge">
-    ${site.canvaBadge ? `<img src="${site.canvaBadge}" alt="${ctx.t('Insignia Canva Creators', 'Canva Creators badge')}" width="320" height="320" loading="lazy">` : `<div class="placeholder-frame">${star({ size: 28 })}<span>${ctx.t('Insignia Canva Creator LATAM', 'Canva Creator LATAM badge')}</span>${todo(ctx, ctx.t('imagen', 'image'))}</div>`}
+    <img src="${site.canvaBadge}" alt="${ctx.t('Insignia Canva Creators', 'Canva Creators badge')}" width="1080" height="1080" loading="lazy" decoding="async">
   </figure>
   <ul class="facts facts--simple">
     <li>${ctx.t('8 años de experiencia', '8 years of experience')}</li>

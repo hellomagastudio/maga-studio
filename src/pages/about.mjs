@@ -1,12 +1,12 @@
 import { layout } from '../templates/layout.mjs';
-import { img, arrow, star, todo, badgeBlock, processBlock, closing } from '../templates/components.mjs';
+import { img, arrow, badgeBlock, processBlock, closing, aboutText } from '../templates/components.mjs';
 import { site } from '../data/site.mjs';
 
-// Experiencia: completa fechas, estudios e idiomas donde dice "Por completar".
+// Experiencia
 const experience = [
-  { place: 'Maga Studio', role: { es: 'Fundadora y diseñadora de marcas', en: 'Founder and brand designer' }, text: { es: 'Branding, packaging, redes sociales y piezas personalizadas para marcas de distintos países.', en: 'Branding, packaging, social media and custom pieces for brands in different countries.' } },
-  { place: 'Canva LATAM', role: { es: 'Canva Creator', en: 'Canva Creator' }, text: { es: 'Creo recursos visuales y plantillas para la comunidad de Canva en Latinoamérica.', en: 'I create visual resources and templates for the Canva community in Latin America.' } },
-  { place: { es: 'Clientes internacionales', en: 'International clients' }, role: { es: 'Diseñadora gráfica freelance', en: 'Freelance graphic designer' }, text: { es: 'Identidades visuales, empaques, materiales promocionales y contenido para redes.', en: 'Visual identities, packaging, promotional materials and social content.' } },
+  { place: 'Maga Studio', date: { es: 'Desde 2022', en: 'Since 2022' }, role: { es: 'Fundadora y diseñadora de marcas', en: 'Founder and brand designer' }, text: { es: 'Branding, packaging, redes sociales y piezas personalizadas para marcas de distintos países.', en: 'Branding, packaging, social media and custom pieces for brands in different countries.' } },
+  { place: 'Fiverr', date: { es: 'Desde 2018', en: 'Since 2018' }, role: { es: 'Diseñadora gráfica freelance', en: 'Freelance graphic designer' }, text: { es: 'Identidades visuales, empaques, materiales promocionales y contenido para redes para clientes de diferentes países a través de la plataforma.', en: 'Visual identities, packaging, promotional materials and social content for clients from different countries through the platform.' } },
+  { place: 'Canva Creator LATAM', date: { es: '2026', en: '2026' }, role: { es: 'Canva Creator', en: 'Canva Creator' }, text: { es: 'Creo recursos visuales y plantillas para la comunidad de Canva en Latinoamérica.', en: 'I create visual resources and templates for the Canva community in Latin America.' } },
 ];
 
 const tools = {
@@ -23,7 +23,7 @@ export function aboutPage(ctx) {
     <p class="label reveal">${t('Sobre mí', 'About me')}</p>
     <h1 class="display reveal">${t('Soy <em>Leis</em>', 'I’m <em>Leis</em>')}</h1>
     <div class="page-hero__actions reveal">
-      ${site.cvUrl ? `<a class="btn btn--lila" href="${site.cvUrl}" download>${t('Descargar CV', 'Download CV')} ${arrow()}</a>` : todo(ctx, t('CV en PDF', 'PDF résumé'))}
+      ${site.cvUrl ? `<a class="btn btn--lila" href="${site.cvUrl}" download>${t('Descargar CV', 'Download CV')} ${arrow()}</a>` : ''}
       <a class="btn btn--lila" href="mailto:${site.personalEmail}">${t('Escríbeme', 'Email me')} ${arrow()}</a>
       <a class="link link--light" href="${u('/proyectos/')}">${t('Ver portafolio', 'See portfolio')}</a>
     </div>
@@ -33,19 +33,12 @@ export function aboutPage(ctx) {
 <section class="band band--cream" aria-labelledby="leis-title">
   <div class="container leis">
     <figure class="leis__portrait reveal">
-      <div class="blob">${img(ctx, 'leis', { sizes: '(min-width: 900px) 34vw, 80vw', eager: true })}</div>
+      <div class="blob">${img(ctx, 'leis', { eager: true })}</div>
       <figcaption class="pill">${site.city}, COL</figcaption>
     </figure>
     <div class="leis__text">
       <h2 class="h2 reveal" id="leis-title">${t('Marcas claras, estéticas y <em>funcionales</em>', 'Clear, beautiful and <em>functional</em> brands')}</h2>
-      <p class="lead reveal">${t(
-        'Soy Leis, diseñadora de marcas especializada en branding y creadora de Maga Studio. Mi enfoque une estrategia, dirección de arte y atención al detalle para crear marcas claras, estéticas y funcionales.',
-        'I’m Leis, a brand designer specialised in branding and the creator of Maga Studio. My approach brings together strategy, art direction and attention to detail to create clear, beautiful and functional brands.',
-      )}</p>
-      <p class="reveal">${t(
-        'Una marca no empieza con un logo, sino con una estrategia clara: quién eres, cómo hablas y qué quieres transmitir. Por eso parto de tus valores y tus referencias para construir algo único, que se sienta tuyo.',
-        'A brand doesn’t start with a logo but with a clear strategy: who you are, how you speak and what you want to convey. That’s why I start from your values and references to build something unique that feels like yours.',
-      )}</p>
+      ${aboutText(ctx).map((p, i) => `<p class="${i ? '' : 'lead '}reveal">${p}</p>`).join('')}
       <div class="reveal">${badgeBlock(ctx)}</div>
     </div>
   </div>
@@ -55,13 +48,8 @@ export function aboutPage(ctx) {
   <div class="container">
     <header class="band-head"><h2 class="h1 reveal" id="exp-title">${t('Experiencia', 'Experience')}</h2></header>
     <ol class="timeline">
-      ${experience.map((e) => `<li class="reveal"><p class="label">${pick(e.place)} · ${todo(ctx, t('fechas', 'dates'))}</p><h3 class="h3">${pick(e.role)}</h3><p>${pick(e.text)}</p></li>`).join('')}
+      ${experience.map((e) => `<li class="reveal"><p class="label">${pick(e.place)} · ${pick(e.date)}</p><h3 class="h3">${pick(e.role)}</h3><p>${pick(e.text)}</p></li>`).join('')}
     </ol>
-    <dl class="cv-extra reveal">
-      <div><dt class="label">${t('Estudios', 'Education')}</dt><dd>${todo(ctx)}</dd></div>
-      <div><dt class="label">${t('Idiomas', 'Languages')}</dt><dd>${todo(ctx)}</dd></div>
-      <div><dt class="label">LinkedIn / Behance</dt><dd>${todo(ctx)}</dd></div>
-    </dl>
   </div>
 </section>
 
@@ -79,7 +67,7 @@ ${closing(ctx, { title: t('¿Buscas una diseñadora para tu <em>equipo</em>?', '
 
   return layout(ctx, {
     title: t('Sobre mí', 'About me'),
-    description: t('Leis, diseñadora de marcas especializada en branding y creadora de Maga Studio.', 'Leis, brand designer specialised in branding and creator of Maga Studio.'),
+    description: t('Leis, diseñadora gráfica especializada en branding y creadora de Maga Studio.', 'Leis, graphic designer specialised in branding and creator of Maga Studio.'),
     path: '/sobre-mi/',
     bodyClass: 'page-about',
     jsonld: [{ '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: { '@type': 'Person', name: site.founder, jobTitle: t('Diseñadora de marcas', 'Brand designer'), email: site.personalEmail, worksFor: { '@id': `${site.url}/#studio` } } }],

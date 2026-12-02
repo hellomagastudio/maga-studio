@@ -1,12 +1,11 @@
 import { layout } from '../templates/layout.mjs';
-import { img, star, arrow, esc, todo, ribbonBand, stacks, reelsGrid, processBlock, closing, badgeBlock } from '../templates/components.mjs';
-import { featured, brands, bySlug, disciplineLabel } from '../data/brands.mjs';
+import { img, star, arrow, esc, ribbonBand, stacks, reelsGrid, processBlock, closing, badgeBlock, aboutText } from '../templates/components.mjs';
+import { featured, bySlug } from '../data/brands.mjs';
 import { services } from '../data/services.mjs';
 import { site } from '../data/site.mjs';
 
 export function home(ctx) {
   const { t, u, pick } = ctx;
-  const tagsOf = (b) => (b.industria ? pick(b.industria) : b.disciplines.filter((d) => d !== 'redes').map((d) => pick(disciplineLabel[d])).join(' · '));
 
   const loader = `
 <div class="loader" data-loader>
@@ -24,7 +23,7 @@ export function home(ctx) {
   const polaroid = (slug, cls) => {
     const b = bySlug[slug];
     return `<a class="polaroid ${cls}" href="${u(`/proyectos/${b.slug}/`)}" style="--focus:${b.focus}">
-      <span class="polaroid__photo">${img(ctx, 'pf/' + b.cover.id, { sizes: '(min-width: 1200px) 280px, 160px', alt: '', eager: true })}</span>
+      <span class="polaroid__photo">${img(ctx, 'pf/' + b.cover.id, { alt: '', eager: true })}</span>
       <span class="polaroid__cap">${esc(b.name)}</span>
     </a>`;
   };
@@ -72,8 +71,8 @@ export function home(ctx) {
   const card = (b, hidden) => {
     const ar = Math.min(1.6, Math.max(0.75, b.cover.w / b.cover.h)).toFixed(3);
     return `<a class="feat-card" href="${u(`/proyectos/${b.slug}/`)}" style="--ar:${ar};--focus:${b.focus}"${hidden ? ' tabindex="-1" aria-hidden="true"' : ''}>
-      ${img(ctx, 'pf/' + b.cover.id, { sizes: '(min-width: 900px) 40vw, 80vw', alt: '' })}
-      <span class="feat-card__cap"><b>${esc(b.name)}</b> — ${esc(tagsOf(b))}</span>
+      ${img(ctx, 'pf/' + b.cover.id, { alt: '' })}
+      <span class="feat-card__cap"><b>${esc(b.name)}</b>${pick(b.category) ? ` — ${esc(pick(b.category))}` : ''}</span>
     </a>`;
   };
   const row = (list, rev) => `<div class="feat-row${rev ? ' feat-row--rev' : ''}"><div class="feat-track">${list.map((b) => card(b)).join('')}${list.map((b) => card(b, true)).join('')}</div></div>`;
@@ -83,12 +82,12 @@ export function home(ctx) {
     <header class="band-head">
       <p class="label reveal">${t('Portafolio', 'Portfolio')}</p>
       <h2 class="h1 reveal" id="work-title">${t('Proyectos <em>destacados</em>', 'Featured <em>work</em>')}</h2>
-      <a class="btn btn--lila reveal" href="${u('/proyectos/')}">${t(`Ver las ${brands.length} marcas`, `See all ${brands.length} brands`)} ${arrow()}</a>
+      <a class="btn btn--lila reveal" href="${u('/proyectos/')}">${t('Ver todos los proyectos', 'See all projects')} ${arrow()}</a>
     </header>
   </div>
   <div class="feat-rows">
-    ${row(featured.slice(0, 6))}
-    ${row(featured.slice(6, 12), true)}
+    ${row(featured.slice(0, 4))}
+    ${row(featured.slice(4, 8), true)}
   </div>
 </section>`;
 
@@ -104,12 +103,6 @@ export function home(ctx) {
       <span class="start-card__more">${t('Ver más', 'Learn more')} ${arrow()}</span>
     </a>
   </li>`;
-  const stLabel = { abierta: { es: 'Agenda abierta', en: 'Open' }, pocos: { es: 'Pocos cupos', en: 'Few spots' }, completa: { es: 'Completa', en: 'Fully booked' } };
-  const tracker = `<div class="tracker reveal">
-      <span class="tracker__title">${star({ size: 14 })} ${t('Agenda de proyectos', 'Project availability')}</span>
-      <ul class="tracker__months">${site.availability.map((m) => `<li class="tracker__m tracker__m--${m.status || 'todo'}"><span class="tracker__dot" aria-hidden="true"></span><b>${pick(m)}</b> ${m.status ? `<span>${pick(stLabel[m.status])}</span>` : todo(ctx)}</li>`).join('')}</ul>
-      <a class="link" href="${u('/contacto/')}">${t('Reserva tu cupo', 'Book your spot')} ${arrow()}</a>
-    </div>`;
   const start = `
 <section class="band band--cream start" aria-labelledby="start-title">
   <div class="container">
@@ -123,7 +116,6 @@ export function home(ctx) {
       <span class="video-strip__text"><span class="h3">${pick(s4.name)}</span><span>${pick(s4.lead)}</span></span>
       ${arrow('video-strip__arrow')}
     </a>
-    ${tracker}
   </div>
 </section>`;
 
@@ -131,14 +123,13 @@ export function home(ctx) {
 <section class="band band--cream" aria-labelledby="redes-title">
   <div class="container">
     <header class="band-head">
-      <p class="label reveal">${t('Por nichos', 'By niche')}</p>
+      <p class="label reveal">${t('Plantillas', 'Templates')}</p>
       <h2 class="h1 reveal" id="redes-title">${t('Redes <em>sociales</em>', 'Social <em>media</em>')}</h2>
       <p class="lead reveal">${t('Toca o desliza cada pila para ver las publicaciones.', 'Tap or swipe each stack to browse the posts.')}</p>
     </header>
     ${stacks(ctx)}
-    <div class="center-row center-row--pair">
-      <a class="btn btn--dark" href="${u('/proyectos/social-media/')}">${t('Ver redes sociales', 'See social media')} ${arrow()}</a>
-      <a class="btn btn--outline" href="https://www.canva.com/p/magastudio/" target="_blank" rel="noopener">${t('Descarga plantillas gratis', 'Download free templates')} ${arrow()}</a>
+    <div class="center-row">
+      <a class="btn btn--dark" href="https://www.canva.com/p/magastudio/" target="_blank" rel="noopener">${t('Descarga plantillas gratis', 'Download free templates')} ${arrow()}</a>
     </div>
   </div>
 </section>`;
@@ -153,27 +144,24 @@ export function home(ctx) {
     ${reelsGrid(ctx, { limit: 4 })}
     <div class="center-row center-row--pair">
       <a class="btn btn--lila" href="https://www.canva.com/p/magastudio/" target="_blank" rel="noopener">${t('Explora mis plantillas de video', 'Explore my video templates')} ${arrow()}</a>
-      <a class="link link--light" href="${u('/proyectos/edicion-de-video/')}">${t('Ver los 9 reels', 'See all 9 reels')} ${arrow()}</a>
+      <a class="link link--light" href="${u('/proyectos/edicion-de-video/')}">${t('Ver más', 'See more')} ${arrow()}</a>
     </div>
   </div>
 </section>`;
 
   const leis = `
-<section class="band band--cream" aria-labelledby="leis-title">
+<section class="band band--dark leis-band" aria-labelledby="leis-title">
   <div class="container leis">
     <figure class="leis__portrait reveal">
-      <div class="blob">${img(ctx, 'leis', { sizes: '(min-width: 900px) 34vw, 80vw' })}</div>
+      <div class="blob">${img(ctx, 'leis')}</div>
       <figcaption class="pill">${site.city}, COL</figcaption>
     </figure>
     <div class="leis__text">
       <p class="label reveal">${t('Sobre mí', 'About me')}</p>
       <h2 class="h1 reveal" id="leis-title">${t('Soy <em>Leis</em>', 'I’m <em>Leis</em>')}</h2>
-      <p class="lead reveal">${t(
-        'Soy Leis, diseñadora de marcas especializada en branding y creadora de Maga Studio. Mi enfoque une estrategia, dirección de arte y atención al detalle para crear marcas claras, estéticas y funcionales.',
-        'I’m Leis, a brand designer specialised in branding and the creator of Maga Studio. My approach brings together strategy, art direction and attention to detail to create clear, beautiful and functional brands.',
-      )}</p>
+      ${aboutText(ctx).map((p, i) => `<p class="${i ? '' : 'lead '}reveal">${p}</p>`).join('')}
       <div class="reveal">${badgeBlock(ctx)}</div>
-      <a class="btn btn--dark reveal" href="${u('/sobre-mi/')}">${t('Conoce mi perfil', 'See my profile')} ${arrow()}</a>
+      <a class="btn btn--lila reveal" href="${u('/sobre-mi/')}">${t('Conoce mi perfil', 'See my profile')} ${arrow()}</a>
     </div>
   </div>
 </section>`;
@@ -182,6 +170,6 @@ export function home(ctx) {
     title: t('Inicio', 'Home'),
     path: '/',
     bodyClass: 'page-home',
-    body: loader + hero + names + ribbonBand(ctx) + work + wave + redes + video + start + processBlock(ctx) + leis + closing(ctx, { tone: 'terra' }),
+    body: loader + hero + leis + names + work + ribbonBand(ctx) + wave + redes + video + start + processBlock(ctx) + closing(ctx, { tone: 'terra' }),
   });
 }

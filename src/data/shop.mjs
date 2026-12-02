@@ -1,6 +1,7 @@
 // Tienda: productos digitales y colecciones de Canva.
-// Para publicar un producto completa sus campos. Mientras un campo esté vacío,
-// el sitio lo muestra como "Por completar" y el botón queda desactivado.
+// Para publicar un producto completa sus campos. Un campo vacío no se muestra
+// y, mientras falten el nombre o el enlace, el botón queda desactivado.
+// Los filtros solo muestran categorías que tienen al menos un producto.
 //   name:  { es, en }       nombre del producto
 //   image: '/assets/shop/mi-producto.webp'
 //   price: { es, en }       ej. { es: 'USD 15', en: 'USD 15' }
@@ -17,9 +18,8 @@ export const categories = [
 const empty = (category, type) => ({ category, type, name: '', image: '', price: '', url: '' });
 
 export const products = [
-  empty('canva', 'compra'), empty('canva', 'compra'),
-  empty('digital', 'compra'), empty('digital', 'compra'),
-  empty('kits', 'compra'), empty('kits', 'compra'),
-  empty('video', 'compra'), empty('video', 'compra'),
-  empty('gratis', 'descarga'), empty('gratis', 'descarga'),
+  empty('canva', 'compra'),
+  empty('digital', 'compra'),
+  empty('video', 'compra'),
+  empty('gratis', 'descarga'),
 ];

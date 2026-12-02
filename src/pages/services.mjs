@@ -7,6 +7,8 @@ import { site } from '../data/site.mjs';
 
 export function servicesPage(ctx) {
   const { t, u, pick } = ctx;
+  // Solo se enlazan proyectos que tienen página propia.
+  const related = (s) => s.projects.filter((p) => bySlug[p]?.page || p === 'social-media' || p === 'edicion-de-video');
   const nameOf = (slug) => (bySlug[slug] ? bySlug[slug].name : slug === 'social-media' ? pick(social.name) : pick(reels.name));
   const blocks = services
     .map(
@@ -14,7 +16,7 @@ export function servicesPage(ctx) {
 <section class="service${i % 2 ? ' service--flip' : ''}" id="${s.slug}" aria-labelledby="s-${s.slug}">
   ${s.legacy.map((l) => `<span id="${l}" class="anchor-alias"></span>`).join('')}
   <div class="container service__grid">
-    <figure class="service__media reveal">${img(ctx, s.image, { sizes: '(min-width: 900px) 44vw, 94vw' })}</figure>
+    <figure class="service__media${s.image ? '' : ' service__media--empty'} reveal"${s.image ? '' : ' aria-hidden="true"'}>${s.image ? img(ctx, s.image) : ''}</figure>
     <div class="service__body">
       <p class="label reveal">${star({ size: 12 })} 0${i + 1}</p>
       <h2 class="h1 reveal" id="s-${s.slug}">${pick(s.name)}</h2>
@@ -22,7 +24,7 @@ export function servicesPage(ctx) {
       <p class="reveal">${pick(s.description)}</p>
       <h3 class="label reveal">${t('Incluye', 'Includes')}</h3>
       <ul class="ticks reveal">${pick(s.includes).map((d) => `<li>${esc(d)}</li>`).join('')}</ul>
-      <p class="service__related reveal"><span class="label">${t('Proyectos relacionados', 'Related work')}</span> ${s.projects.map((p) => `<a class="link" href="${u(`/proyectos/${p}/`)}">${esc(nameOf(p))}</a>`).join(' ')}</p>
+      ${related(s).length ? `<p class="service__related reveal"><span class="label">${t('Proyectos relacionados', 'Related work')}</span> ${related(s).map((p) => `<a class="link" href="${u(`/proyectos/${p}/`)}">${esc(nameOf(p))}</a>`).join(' ')}</p>` : ''}
       <a class="btn btn--dark reveal" href="${u('/contacto/')}?servicio=${s.slug}">${t('Pide un deseo', 'Make a wish')} ${arrow()}</a>
     </div>
   </div>
