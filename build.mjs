@@ -11,7 +11,6 @@ import { LANGS, makeCtx } from './src/i18n.mjs';
 import { home } from './src/pages/home.mjs';
 import { workIndex, caseStudy, socialPage, videoPage } from './src/pages/work.mjs';
 import { servicesPage } from './src/pages/services.mjs';
-import { aboutPage } from './src/pages/about.mjs';
 import { contactPage, notFound } from './src/pages/contact.mjs';
 import { shopPage } from './src/pages/shop.mjs';
 
@@ -45,7 +44,6 @@ const routes = (ctx) => [
   ...featured.map((b) => [`/proyectos/${b.slug}/`, () => caseStudy(ctx, b)]),
   ['/servicios/', () => servicesPage(ctx)],
   ['/tienda/', () => shopPage(ctx)],
-  ['/sobre-mi/', () => aboutPage(ctx)],
   ['/contacto/', () => contactPage(ctx)],
 ];
 
@@ -61,6 +59,15 @@ for (const lang of LANGS) {
 }
 writeFileSync(join(out, '404.html'), notFound(makeCtx('es', version)));
 writeFileSync(join(out, 'en/404.html'), notFound(makeCtx('en', version)));
+
+// /sobre-mi/ ya no existe: su contenido vive en el inicio. Redirección para enlaces antiguos
+// (regla del servidor en _redirects + página de respaldo que no entra al sitemap).
+const redirects = [['/sobre-mi/', '/#sobre-mi'], ['/en/sobre-mi/', '/en/#about']];
+writeFileSync(join(out, '_redirects'), redirects.flatMap(([from, to]) => [`${from} ${to} 301`, `${from.replace(/\/$/, '')} ${to} 301`]).join('\n') + '\n');
+for (const [from, to] of redirects) {
+  mkdirSync(join(out, from), { recursive: true });
+  writeFileSync(join(out, from, 'index.html'), `<!doctype html><html lang="${from.startsWith('/en/') ? 'en' : 'es'}"><head><meta charset="utf-8"><title>Maga Studio</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${to}"><link rel="canonical" href="${site.url}${to}"><script>location.replace(${JSON.stringify(to)})</script></head><body><a href="${to}">Maga Studio</a></body></html>\n`);
+}
 
 const today = new Date().toISOString().slice(0, 10);
 writeFileSync(

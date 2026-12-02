@@ -65,10 +65,11 @@ export const aboutText = (ctx) => [
 
 /* ---------- Cabecera ---------- */
 export function header(ctx, path) {
-  const cur = (href) => path === href || (href !== '/' && path.startsWith(href));
-  const links = site.nav.map((l) => `<li><a href="${ctx.u(l.href)}"${cur(l.href) ? ' aria-current="page"' : ''}>${ctx.pick(l.label)}</a></li>`).join('');
+  const cur = (href) => !href.includes('#') && (path === href || (href !== '/' && path.startsWith(href)));
+  const hrefOf = (l) => ctx.pick(l.href);
+  const links = site.nav.map((l) => `<li><a href="${ctx.u(hrefOf(l))}"${cur(hrefOf(l)) ? ' aria-current="page"' : ''}>${ctx.pick(l.label)}</a></li>`).join('');
   const all = [...site.nav, { label: site.cta.label, href: site.cta.href }];
-  const menuLinks = all.map((l, i) => `<li style="--i:${i}"><a href="${ctx.u(l.href)}"${cur(l.href) ? ' aria-current="page"' : ''}>${ctx.pick(l.label)}</a></li>`).join('');
+  const menuLinks = all.map((l, i) => `<li style="--i:${i}"><a href="${ctx.u(hrefOf(l))}"${cur(hrefOf(l)) ? ' aria-current="page"' : ''}>${ctx.pick(l.label)}</a></li>`).join('');
   const other = ctx.lang === 'en' ? path : '/en' + path;
   const lang = `<div class="lang" role="group" aria-label="${ctx.t('Idioma', 'Language')}">
       <a href="${ctx.lang === 'es' ? path : other}" hreflang="es" lang="es"${ctx.lang === 'es' ? ' aria-current="true"' : ''}>ES</a>
@@ -108,7 +109,7 @@ export function footer(ctx) {
       </div>
       <nav class="site-footer__col" aria-label="${ctx.t('Pie de página', 'Footer')}">
         <p class="label">${ctx.t('Menú', 'Menu')}</p>
-        <ul>${menu.map((l) => `<li><a href="${ctx.u(l.href)}">${ctx.pick(l.label)}</a></li>`).join('')}</ul>
+        <ul>${menu.map((l) => `<li><a href="${ctx.u(ctx.pick(l.href))}">${ctx.pick(l.label)}</a></li>`).join('')}</ul>
       </nav>
       <div class="site-footer__col">
         <p class="label">${ctx.t('Escríbeme', 'Write to me')}</p>
@@ -222,15 +223,15 @@ export function processBlock(ctx, { tone = 'dark' } = {}) {
 }
 
 /* ---------- Cierre "Pide un deseo" ---------- */
-export function closing(ctx, { title, text, tone = 'lila' } = {}) {
+export function closing(ctx, { title, text, tone = 'lila', id = 'closing-title', invert = false } = {}) {
   return `
-<section class="band band--${tone} closing" aria-labelledby="closing-title">
+<section class="band band--${tone} closing" aria-labelledby="${id}">
   <div class="container closing__grid">
-    <h2 class="h1 closing__title reveal" id="closing-title">${title || ctx.t('¿Tienes un <em>deseo</em>?', 'Got a <em>wish</em>?')}</h2>
+    <h2 class="h1 closing__title reveal" id="${id}">${title || ctx.t('¿Tienes un <em>deseo</em>?', 'Got a <em>wish</em>?')}</h2>
     <div class="closing__side reveal">
       <p class="lead">${text || ctx.t('Cuéntame qué quieres lograr y te enviaré una oferta a tu medida.', 'Tell me what you want to achieve and I’ll send you an offer made just for you.')}</p>
       <div class="closing__actions">
-        <a class="btn ${tone === 'dark' || tone === 'terra' ? 'btn--lila' : 'btn--dark'}" href="${ctx.u('/contacto/')}">${ctx.t('Pide un deseo', 'Make a wish')} ${arrow()}</a>
+        <a class="btn ${invert ? 'btn--invert' : tone === 'dark' || tone === 'terra' ? 'btn--lila' : 'btn--dark'}" href="${ctx.u('/contacto/')}">${ctx.t('Pide un deseo', 'Make a wish')} ${arrow()}</a>
         <a class="link" href="mailto:${site.email}">${site.email}</a>
       </div>
     </div>

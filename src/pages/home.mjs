@@ -3,6 +3,7 @@ import { img, star, arrow, esc, ribbonBand, stacks, reelsGrid, processBlock, clo
 import { featured, bySlug } from '../data/brands.mjs';
 import { services } from '../data/services.mjs';
 import { site } from '../data/site.mjs';
+import { aboutSections } from './about.mjs';
 
 export function home(ctx) {
   const { t, u, pick } = ctx;
@@ -21,26 +22,17 @@ export function home(ctx) {
     .join(' ');
   const hero = `
 <section class="hero hero--center hero--b hero--photo band--cream" aria-labelledby="hero-title">
-  <div class="hero__bg" aria-hidden="true">${img(ctx, 'hero-flores', { alt: '', eager: true, priority: true })}</div>
+  <div class="hero__bg" aria-hidden="true">${img(ctx, 'hero-flores', { alt: '', eager: true, priority: true })}<span class="hero__tint"></span><span class="grain"></span></div>
   <div class="container hero__grid">
     <div class="hero__text">
-      <p class="label hero__kicker">Maga Studio · Leis Fereira</p>
       <h1 class="h1 hero__title" id="hero-title">${words}</h1>
       <p class="lead hero__lead">${t('Convertimos ideas, historias y visiones en marcas con identidad propia. Branding, packaging y dirección de arte.', 'We turn ideas, stories and visions into brands with an identity of their own. Branding, packaging and art direction.')}</p>
       <div class="hero__paths">
         <div class="path-group"><span class="label path-group__k">${t('Para marcas', 'For brands')}</span><a class="btn btn--dark btn--wide" href="${u('/contacto/')}">${t('Pide un deseo', 'Make a wish')} ${arrow()}</a></div>
-        <div class="path-group"><span class="label path-group__k">${t('Para equipos', 'For teams')}</span><a class="btn btn--outline btn--wide" href="${u('/sobre-mi/')}">${t('Ver mi perfil', 'See my profile')} ${arrow()}</a></div>
+        <div class="path-group"><span class="label path-group__k">${t('Para equipos', 'For teams')}</span><a class="btn btn--outline btn--wide" href="${u(t('/#sobre-mi', '/#about'))}">${t('Ver mi perfil', 'See my profile')} ${arrow()}</a></div>
       </div>
     </div>
   </div>
-</section>`;
-
-  /* Franja de marcas (nombres reales del portafolio) */
-  const nameItems = (hidden) => featured.map((b) => `<li${hidden ? ' aria-hidden="true"' : ''}>${esc(b.name)}${star({ size: 12, cls: 'names__star' })}</li>`).join('');
-  const names = `
-<section class="names-band" aria-labelledby="names-title">
-  <p class="label names__label" id="names-title">${t('Marcas que he diseñado', 'Brands I’ve designed')}</p>
-  <div class="names"><ul class="names__track">${nameItems()}${nameItems(true)}</ul></div>
 </section>`;
 
   /* Proyectos destacados: dos filas de tarjetas que se desplazan */
@@ -111,7 +103,7 @@ export function home(ctx) {
 </section>`;
 
   const video = `
-<section class="band band--lila video-band" aria-labelledby="video-title">
+<section class="band video-band" aria-labelledby="video-title">
   <div class="container">
     <header class="band-head">
       <h2 class="h1 reveal" id="video-title">${t('Edición de <em>video</em>', 'Video <em>editing</em>')}</h2>
@@ -126,7 +118,7 @@ export function home(ctx) {
 </section>`;
 
   const leis = `
-<section class="band band--lila leis-band" aria-labelledby="leis-title">
+<section class="band band--cream leis-band" id="${t('sobre-mi', 'about')}" aria-labelledby="leis-title">
   <div class="container leis">
     <figure class="leis__portrait reveal">
       <div class="blob">${img(ctx, 'leis')}</div>
@@ -137,7 +129,6 @@ export function home(ctx) {
       <h2 class="h1 reveal" id="leis-title">${t('Soy <em>Leis</em>', 'I’m <em>Leis</em>')}</h2>
       ${aboutText(ctx).map((p) => `<p class="leis__p reveal">${p}</p>`).join('')}
       <div class="reveal">${badgeBlock(ctx)}</div>
-      <a class="btn btn--dark reveal" href="${u('/sobre-mi/')}">${t('Conoce mi perfil', 'See my profile')} ${arrow()}</a>
     </div>
   </div>
 </section>`;
@@ -146,6 +137,6 @@ export function home(ctx) {
     title: t('Inicio', 'Home'),
     path: '/',
     bodyClass: 'page-home',
-    body: loader + hero + leis + names + work + ribbonBand(ctx) + redes + video + start + processBlock(ctx, { tone: 'lila' }) + closing(ctx, { tone: 'terra' }),
+    body: loader + hero + work + ribbonBand(ctx) + leis + aboutSections(ctx) + redes + video + start + processBlock(ctx, { tone: 'lila' }) + closing(ctx, { tone: 'terra' }),
   });
 }

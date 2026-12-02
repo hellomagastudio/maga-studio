@@ -1,6 +1,4 @@
-import { layout } from '../templates/layout.mjs';
-import { img, arrow, badgeBlock, processBlock, closing, aboutText } from '../templates/components.mjs';
-import { site } from '../data/site.mjs';
+import { closing } from '../templates/components.mjs';
 
 // Experiencia
 const experience = [
@@ -15,35 +13,10 @@ const tools = {
   'IA generativa': { en: 'Generative AI', list: ['Midjourney', 'Nano Banana', 'ChatGPT'] },
 };
 
-export function aboutPage(ctx) {
-  const { t, u, pick } = ctx;
-  const body = `
-<section class="band band--dark page-hero">
-  <div class="container">
-    <p class="label reveal">${t('Sobre mí', 'About me')}</p>
-    <h1 class="display reveal">${t('Soy <em>Leis</em>', 'I’m <em>Leis</em>')}</h1>
-    <div class="page-hero__actions reveal">
-      ${site.cvUrl ? `<a class="btn btn--lila" href="${site.cvUrl}" download>${t('Descargar CV', 'Download CV')} ${arrow()}</a>` : ''}
-      <a class="btn btn--lila" href="mailto:${site.personalEmail}">${t('Escríbeme', 'Email me')} ${arrow()}</a>
-      <a class="link link--light" href="${u('/proyectos/')}">${t('Ver portafolio', 'See portfolio')}</a>
-    </div>
-  </div>
-</section>
-
-<section class="band band--cream" aria-labelledby="leis-title">
-  <div class="container leis">
-    <figure class="leis__portrait reveal">
-      <div class="blob">${img(ctx, 'leis', { eager: true })}</div>
-      <figcaption class="pill">${site.city}, COL</figcaption>
-    </figure>
-    <div class="leis__text">
-      <h2 class="h2 reveal" id="leis-title">${t('Marcas claras, estéticas y <em>funcionales</em>', 'Clear, beautiful and <em>functional</em> brands')}</h2>
-      ${aboutText(ctx).map((p) => `<p class="leis__p reveal">${p}</p>`).join('')}
-      <div class="reveal">${badgeBlock(ctx)}</div>
-    </div>
-  </div>
-</section>
-
+// Secciones que antes vivían en /sobre-mi/ y ahora se muestran en el inicio, debajo de "Sobre mí".
+export function aboutSections(ctx) {
+  const { t, pick } = ctx;
+  return `
 <section class="band band--dark" aria-labelledby="exp-title">
   <div class="container">
     <header class="band-head"><h2 class="h1 reveal" id="exp-title">${t('Experiencia', 'Experience')}</h2></header>
@@ -62,15 +35,5 @@ export function aboutPage(ctx) {
     </div>
   </div>
 </section>
-${processBlock(ctx)}
-${closing(ctx, { title: t('¿Buscas una diseñadora para tu <em>equipo</em>?', 'Looking for a designer for your <em>team</em>?'), text: t('Escríbeme y conversemos sobre tu proyecto o tu vacante.', 'Write to me and let’s talk about your project or your opening.') })}`;
-
-  return layout(ctx, {
-    title: t('Sobre mí', 'About me'),
-    description: t('Leis, diseñadora gráfica especializada en branding y creadora de Maga Studio.', 'Leis, graphic designer specialised in branding and creator of Maga Studio.'),
-    path: '/sobre-mi/',
-    bodyClass: 'page-about',
-    jsonld: [{ '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: { '@type': 'Person', name: site.founder, jobTitle: t('Diseñadora de marcas', 'Brand designer'), email: site.personalEmail, worksFor: { '@id': `${site.url}/#studio` } } }],
-    body,
-  });
+${closing(ctx, { id: 'team-title', tone: 'terra', invert: true, title: t('¿Buscas una diseñadora para tu <em>equipo</em>?', 'Looking for a designer for your <em>team</em>?'), text: t('Escríbeme y conversemos sobre tu proyecto o tu vacante.', 'Write to me and let’s talk about your project or your opening.') })}`;
 }

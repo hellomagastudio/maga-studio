@@ -77,7 +77,8 @@ export const services = [
       es: ['Edición de reels', 'Subtítulos y tipografía animada', 'Portadas', 'Adaptación de formatos'],
       en: ['Reel editing', 'Subtitles and animated type', 'Covers', 'Format adaptation'],
     },
-    image: 'reel-ecommerce',
+    // Imagen pendiente: deja '' para mostrar el espacio vacío con la proporción de la tarjeta.
+    image: '',
     projects: ['edicion-de-video'],
   },
 ];

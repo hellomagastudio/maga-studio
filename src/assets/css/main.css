@@ -888,3 +888,46 @@ main .btn { padding: 1.05rem 1.8rem; font-size: 1rem; letter-spacing: 0.02em; }
 .leis-band .facts li { border-color: color-mix(in srgb, var(--dark) 25%, transparent); }
 .band--lila .process .step, .process.band--lila .step { border-top-color: color-mix(in srgb, var(--dark) 30%, transparent); }
 .band--lila em { color: var(--dark); }
+
+/* ===== Ronda 12 ===== */
+/* Hero: "magia." en naranja */
+.hero--center .hero__title em { color: var(--terra); }
+/* Overlay sobre la foto del hero: degradados suaves de la paleta + grano fino (SVG feTurbulence).
+   Es solo CSS: el archivo de imagen no se modifica. */
+.hero__tint { position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    radial-gradient(ellipse 55% 60% at 0% 100%, color-mix(in srgb, var(--dark) 22%, transparent), transparent 70%),
+    radial-gradient(ellipse 50% 55% at 100% 0%, color-mix(in srgb, var(--lila) 38%, transparent), transparent 70%),
+    radial-gradient(ellipse 45% 50% at 100% 100%, color-mix(in srgb, var(--terra) 20%, transparent), transparent 70%); }
+.grain { position: absolute; inset: -50%; z-index: 2; pointer-events: none; opacity: 0.32; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .18 0 0 0 0 .09 0 0 0 0 .12 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1.2s steps(6) infinite; }
+@keyframes grain { 0%, 100% { transform: translate(0, 0); } 20% { transform: translate(-2%, 1%); } 40% { transform: translate(1%, -2%); } 60% { transform: translate(-1%, 2%); } 80% { transform: translate(2%, -1%); } }
+.hero__bg::after { z-index: 3; }
+@media (prefers-reduced-motion: reduce) { .grain { animation: none; } }
+
+/* Enlaces a Sobre mí dentro del inicio: desplazamiento suave y sin quedar bajo el menú */
+html { scroll-behavior: smooth; }
+#sobre-mi, #about { scroll-margin-top: calc(var(--header-h) + 1rem); }
+
+/* Botón invertido (bloque "¿Buscas una diseñadora para tu equipo?") */
+.btn--invert { background: var(--cream); color: var(--dark); }
+.btn--invert:hover { background: var(--dark); color: var(--cream); }
+
+/* Edición de video: beige un poco más oscuro que el crema, derivado de la paleta */
+.video-band { background: color-mix(in srgb, var(--cream) 92%, var(--dark)); color: var(--dark); }
+.video-band .h1 em { color: var(--dark); }
+
+/* Proyectos: foto del hero del inicio como fondo muy tenue */
+.folio-hero__bg { position: absolute; inset: 0; z-index: 0; opacity: 0.1; pointer-events: none; }
+.folio-hero__bg img { width: 100%; height: 100%; object-fit: cover; }
+.folio-hero .collage { z-index: 1; }
+/* Collage de proyectos en móvil: posiciones propias (arriba y abajo del título, sin solaparse) */
+@media (max-width: 760px) {
+  .collage__item { width: 26vw; }
+  .collage__item:nth-child(1) { left: 2%; top: 4%; }
+  .collage__item:nth-child(2) { left: 68%; top: 1%; }
+  .collage__item:nth-child(3) { left: 70%; top: 68%; }
+  .collage__item:nth-child(4) { left: 37%; top: 74%; }
+  .collage__item:nth-child(5) { left: 3%; top: 66%; }
+}

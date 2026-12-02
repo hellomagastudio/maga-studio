@@ -22,9 +22,10 @@ const crumbs = (ctx, name, slug) => ({
 
 /* ---------- Índice de proyectos (portafolio) ---------- */
 // Posiciones del collage del hero (imágenes cuadradas): [izquierda %, arriba %, ancho vw, velocidad parallax]
+// Tamaños un 15 % mayores que la versión anterior.
 const COLLAGE = [
-  [3, 6, 9.5, 0.12], [62, 2, 8.5, -0.08], [84, 26, 9.5, 0.16], [25, 54, 9, -0.1],
-  [6, 64, 9.5, 0.06], [44, 74, 8.5, 0.14], [68, 60, 9.5, -0.12], [33, 4, 7, 0.1],
+  [3, 6, 10.9, 0.12], [62, 2, 9.8, -0.08], [84, 26, 10.9, 0.16], [21, 63, 10.4, -0.1],
+  [5, 64, 10.9, 0.06], [45, 76, 9.8, 0.14], [69, 60, 10.9, -0.12], [33, 3, 8, 0.1],
 ];
 const FIVERR = 'https://www.fiverr.com/users/leis123/portfolio';
 
@@ -51,6 +52,7 @@ export function workIndex(ctx) {
 
   const body = `
 <section class="band band--cream folio-hero" aria-labelledby="folio-title">
+  <div class="folio-hero__bg" aria-hidden="true">${img(ctx, 'hero-flores', { alt: '', eager: true })}</div>
   <div class="collage" aria-hidden="true">${collage}</div>
   <div class="container folio-hero__inner">
     <p class="label reveal">[ ${t('Portafolio', 'Portfolio')} ]</p>
@@ -64,7 +66,7 @@ export function workIndex(ctx) {
       <p class="label reveal">[ ${t('Sobre mí', 'About me')} ]</p>
       <h2 class="h1 reveal" id="folio-about-title">${t('Soy <em>Leis</em>', 'I’m <em>Leis</em>')}</h2>
       ${aboutText(ctx).map((p) => `<p class="leis__p reveal">${p}</p>`).join('')}
-      <a class="link link--light reveal" href="${u('/sobre-mi/')}">${t('Conoce mi perfil', 'See my profile')} ${arrow()}</a>
+      <a class="link link--light reveal" href="${u(t('/#sobre-mi', '/#about'))}">${t('Conoce mi perfil', 'See my profile')} ${arrow()}</a>
     </div>
     <figure class="folio-about__photo reveal">${img(ctx, 'leis')}</figure>
   </div>

@@ -29,7 +29,8 @@ export const site = {
     { label: { es: 'Proyectos', en: 'Work' }, href: '/proyectos/' },
     { label: { es: 'Servicios', en: 'Services' }, href: '/servicios/' },
     { label: { es: 'Tienda', en: 'Shop' }, href: '/tienda/' },
-    { label: { es: 'Sobre mí', en: 'About' }, href: '/sobre-mi/' },
+    // Sobre mí vive en el inicio: el enlace lleva a su sección (con desplazamiento suave).
+    { label: { es: 'Sobre mí', en: 'About' }, href: { es: '/#sobre-mi', en: '/#about' } },
   ],
   cta: { label: { es: 'Pide un deseo', en: 'Make a wish' }, href: '/contacto/' },
 };
