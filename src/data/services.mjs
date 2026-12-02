@@ -18,8 +18,7 @@ export const services = [
       es: ['Estrategia y concepto creativo', 'Moodboard', 'Logotipo y variaciones', 'Paleta de color y tipografía', 'Aplicaciones y papelería', 'Guía de marca'],
       en: ['Strategy and creative concept', 'Moodboard', 'Logo and variations', 'Colour palette and typography', 'Applications and stationery', 'Brand guide'],
     },
-    // Imagen pendiente: deja '' para mostrar el espacio vacío con la proporción de la tarjeta.
-    image: '',
+    image: 'pf/onar-01', // onar-empaque-01.webp (original)
     projects: ['champagne-pages', 'intro-glow'],
   },
   {
@@ -57,8 +56,7 @@ export const services = [
       es: ['Packaging y etiquetas', 'Papelería', 'Piezas digitales', 'Landing pages y web', 'Mockups de presentación'],
       en: ['Packaging and labels', 'Stationery', 'Digital pieces', 'Landing pages and web', 'Presentation mockups'],
     },
-    // Imagen pendiente: deja '' para mostrar el espacio vacío con la proporción de la tarjeta.
-    image: '',
+    image: 'pf/ne-y-sens-01', // ne-y-sens-empaque-01.webp (original)
     projects: ['ouro', 'atelaye'],
   },
   {
@@ -77,8 +75,9 @@ export const services = [
       es: ['Edición de reels', 'Subtítulos y tipografía animada', 'Portadas', 'Adaptación de formatos'],
       en: ['Reel editing', 'Subtitles and animated type', 'Covers', 'Format adaptation'],
     },
-    // Imagen pendiente: deja '' para mostrar el espacio vacío con la proporción de la tarjeta.
     image: '',
+    // Mockup de iPhone con el video de Canva (src/assets/video/<video>.mp4 y su portada en img)
+    video: 'servicio-video-canva',
     projects: ['edicion-de-video'],
   },
 ];

@@ -420,4 +420,19 @@
     }
   }
 
+  /* ---------- Servicios: video en el mockup de iPhone ---------- */
+  $$('[data-phone]').forEach((ph) => {
+    const v = $('video', ph);
+    const btn = $('[data-phone-sound]', ph);
+    if (!reduced && 'IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }, { threshold: 0.35 }).observe(ph);
+    }
+    btn.addEventListener('click', () => {
+      v.muted = !v.muted;
+      if (v.paused) v.play().catch(() => {});
+      btn.setAttribute('aria-pressed', String(!v.muted));
+      btn.textContent = v.muted ? T('Activar sonido', 'Sound on') : T('Silenciar', 'Mute');
+    });
+  });
+
 })();

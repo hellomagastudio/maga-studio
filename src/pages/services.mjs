@@ -1,5 +1,5 @@
 import { layout } from '../templates/layout.mjs';
-import { img, arrow, esc, star, processBlock, closing } from '../templates/components.mjs';
+import { img, imgMeta, arrow, esc, star, processBlock, closing } from '../templates/components.mjs';
 import { services } from '../data/services.mjs';
 import { bySlug } from '../data/brands.mjs';
 import { social, reels } from '../data/collections.mjs';
@@ -10,13 +10,21 @@ export function servicesPage(ctx) {
   // Solo se enlazan proyectos que tienen página propia.
   const related = (s) => s.projects.filter((p) => bySlug[p]?.page || p === 'social-media' || p === 'edicion-de-video');
   const nameOf = (slug) => (bySlug[slug] ? bySlug[slug].name : slug === 'social-media' ? pick(social.name) : pick(reels.name));
+  // Mockup de iPhone hecho con CSS; el video corre en silencio y se puede activar el sonido
+  const phone = (s) => `<figure class="service__media service__media--phone reveal">
+      <div class="iphone" data-phone>
+        <video src="/assets/video/${s.video}.mp4" poster="${imgMeta(s.video).src}" width="720" height="1280" muted loop playsinline preload="metadata" aria-label="${t('Video editado en Canva', 'Video edited in Canva')}"></video>
+        <span class="iphone__island" aria-hidden="true"></span>
+        <button type="button" class="iphone__sound" data-phone-sound aria-pressed="false">${t('Activar sonido', 'Sound on')}</button>
+      </div>
+    </figure>`;
   const blocks = services
     .map(
       (s, i) => `
 <section class="service${i % 2 ? ' service--flip' : ''}" id="${s.slug}" aria-labelledby="s-${s.slug}">
   ${s.legacy.map((l) => `<span id="${l}" class="anchor-alias"></span>`).join('')}
   <div class="container service__grid">
-    <figure class="service__media${s.image ? '' : ' service__media--empty'} reveal"${s.image ? '' : ' aria-hidden="true"'}>${s.image ? img(ctx, s.image) : ''}</figure>
+    ${s.video ? phone(s) : `<figure class="service__media${s.image ? '' : ' service__media--empty'} reveal"${s.image ? '' : ' aria-hidden="true"'}>${s.image ? img(ctx, s.image) : ''}</figure>`}
     <div class="service__body">
       <p class="label reveal">${star({ size: 12 })} 0${i + 1}</p>
       <h2 class="h1 reveal" id="s-${s.slug}">${pick(s.name)}</h2>

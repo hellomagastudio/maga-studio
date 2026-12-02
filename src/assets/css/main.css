@@ -861,3 +861,19 @@ html { scroll-behavior: smooth; }
   .js .feat-row { opacity: 1; transform: none; }
 }
 .feat-row:hover .feat-track { animation-play-state: paused; }
+
+/* Sin líneas superiores: experiencia, pasos del proceso e índice de servicios */
+.timeline li, .process .step, .toc a { border-top: 0; }
+.timeline li { padding-top: 0; }
+.process .step { padding-top: 0; }
+.toc a { padding-top: 0; }
+
+/* Servicios: mockup de iPhone con el video de Canva */
+.service__media--phone { display: grid; place-items: center; background: var(--lila); padding: clamp(2rem, 5vw, 4rem) 1rem; }
+.iphone { position: relative; width: min(300px, 70%); aspect-ratio: 9 / 19.5; padding: 12px; border-radius: 52px; background: var(--dark); box-shadow: 0 0 0 2px color-mix(in srgb, var(--dark) 70%, var(--cream)), 0 30px 60px -20px color-mix(in srgb, var(--dark) 55%, transparent); }
+.iphone video { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 40px; background: var(--dark); }
+.iphone__island { position: absolute; top: 22px; left: 50%; width: 32%; height: 26px; transform: translateX(-50%); border-radius: 999px; background: var(--dark); }
+.iphone__sound { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); padding: 0.55rem 1rem; border-radius: 999px; background: color-mix(in srgb, var(--cream) 88%, transparent); color: var(--dark); font: 500 var(--fs-small)/1 var(--sans); white-space: nowrap; }
+.iphone__sound[aria-pressed="true"] { background: var(--dark); color: var(--cream); }
+@media (max-width: 760px) { .iphone { width: min(260px, 72%); } }
+@media (max-width: 900px) { .service__media.service__media--phone { aspect-ratio: auto; } }

@@ -183,5 +183,10 @@
   "file": "leis.jpg",
   "w": 810,
   "h": 810
+ },
+ "servicio-video-canva": {
+  "file": "servicio-video-canva.jpg",
+  "w": 1080,
+  "h": 1920
  }
 }

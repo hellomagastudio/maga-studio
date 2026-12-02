@@ -7,6 +7,8 @@ import { fileURLToPath } from 'node:url';
 
 import { site } from './src/data/site.mjs';
 import { featured, usedImageIds } from './src/data/brands.mjs';
+import { services } from './src/data/services.mjs';
+for (const sv of services) if (sv.image?.startsWith('pf/')) usedImageIds.add(sv.image.slice(3));
 import { LANGS, makeCtx } from './src/i18n.mjs';
 import { home } from './src/pages/home.mjs';
 import { workIndex, caseStudy, socialPage, videoPage } from './src/pages/work.mjs';
