@@ -63,7 +63,7 @@ export function workIndex(ctx) {
     <div class="folio-about__text">
       <p class="label reveal">[ ${t('Sobre mí', 'About me')} ]</p>
       <h2 class="h1 reveal" id="folio-about-title">${t('Soy <em>Leis</em>', 'I’m <em>Leis</em>')}</h2>
-      ${aboutText(ctx).map((p) => `<p class="reveal">${p}</p>`).join('')}
+      ${aboutText(ctx).map((p) => `<p class="leis__p reveal">${p}</p>`).join('')}
       <a class="link link--light reveal" href="${u('/sobre-mi/')}">${t('Conoce mi perfil', 'See my profile')} ${arrow()}</a>
     </div>
     <figure class="folio-about__photo reveal">${img(ctx, 'leis')}</figure>

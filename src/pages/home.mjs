@@ -19,22 +19,9 @@ export function home(ctx) {
     .split(' ')
     .map((w, i) => `<span class="w"><span style="--i:${i}">${w}</span></span>`)
     .join(' ');
-  /* Polaroids con fotos reales de las marcas */
-  const polaroid = (slug, cls) => {
-    const b = bySlug[slug];
-    return `<a class="polaroid ${cls}" href="${u(`/proyectos/${b.slug}/`)}" style="--focus:${b.focus}">
-      <span class="polaroid__photo">${img(ctx, 'pf/' + b.cover.id, { alt: '', eager: true })}</span>
-      <span class="polaroid__cap">${esc(b.name)}</span>
-    </a>`;
-  };
   const hero = `
-<section class="hero hero--center hero--b band--cream" aria-labelledby="hero-title">
-  <div class="hero__glow" aria-hidden="true"><span class="glow glow--lila"></span><span class="glow glow--terra"></span><span class="glow glow--dark"></span></div>
-  <div class="hero__polaroids">
-    ${polaroid('champagne-pages', 'float polaroid--l')}
-    ${polaroid('inner-elixir', 'float polaroid--r')}
-    ${polaroid('ouro', 'float polaroid--back')}
-  </div>
+<section class="hero hero--center hero--b hero--photo band--cream" aria-labelledby="hero-title">
+  <div class="hero__bg" aria-hidden="true">${img(ctx, 'hero-flores', { alt: '', eager: true, priority: true })}</div>
   <div class="container hero__grid">
     <div class="hero__text">
       <p class="label hero__kicker">Maga Studio · Leis Fereira</p>
@@ -54,17 +41,6 @@ export function home(ctx) {
 <section class="names-band" aria-labelledby="names-title">
   <p class="label names__label" id="names-title">${t('Marcas que he diseñado', 'Brands I’ve designed')}</p>
   <div class="names"><ul class="names__track">${nameItems()}${nameItems(true)}</ul></div>
-</section>`;
-
-  /* Cinta ondulada */
-  const wavePath = (() => { let d = 'M0 70'; for (let x = 0; x < 9000; x += 720) d += ` Q${x + 180} 20 ${x + 360} 70 T${x + 720} 70`; return d; })();
-  const waveUnit = t('UN LUGAR DONDE LOS DESEOS SE CUMPLEN ✷ MAGA STUDIO ✷ ', 'A PLACE WHERE WISHES COME TRUE ✷ MAGA STUDIO ✷ ');
-  const wave = `
-<section class="wave-band band--cream" aria-label="${t('Un lugar donde los deseos se cumplen', 'A place where wishes come true')}">
-  <svg class="wave" viewBox="0 0 1440 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-    <path id="wave-p" d="${wavePath}" fill="none"/>
-    <text><textPath href="#wave-p" data-wave data-reps="8">${waveUnit.repeat(8)}</textPath></text>
-  </svg>
 </section>`;
 
   /* Proyectos destacados: dos filas de tarjetas que se desplazan */
@@ -135,7 +111,7 @@ export function home(ctx) {
 </section>`;
 
   const video = `
-<section class="band band--dark" aria-labelledby="video-title">
+<section class="band band--lila video-band" aria-labelledby="video-title">
   <div class="container">
     <header class="band-head">
       <h2 class="h1 reveal" id="video-title">${t('Edición de <em>video</em>', 'Video <em>editing</em>')}</h2>
@@ -143,14 +119,14 @@ export function home(ctx) {
     </header>
     ${reelsGrid(ctx, { limit: 4 })}
     <div class="center-row center-row--pair">
-      <a class="btn btn--lila" href="https://www.canva.com/p/magastudio/" target="_blank" rel="noopener">${t('Explora mis plantillas de video', 'Explore my video templates')} ${arrow()}</a>
-      <a class="link link--light" href="${u('/proyectos/edicion-de-video/')}">${t('Ver más', 'See more')} ${arrow()}</a>
+      <a class="btn btn--dark" href="https://www.canva.com/p/magastudio/" target="_blank" rel="noopener">${t('Explora mis plantillas de video', 'Explore my video templates')} ${arrow()}</a>
+      <a class="link" href="${u('/proyectos/edicion-de-video/')}">${t('Ver más', 'See more')} ${arrow()}</a>
     </div>
   </div>
 </section>`;
 
   const leis = `
-<section class="band band--dark leis-band" aria-labelledby="leis-title">
+<section class="band band--lila leis-band" aria-labelledby="leis-title">
   <div class="container leis">
     <figure class="leis__portrait reveal">
       <div class="blob">${img(ctx, 'leis')}</div>
@@ -159,9 +135,9 @@ export function home(ctx) {
     <div class="leis__text">
       <p class="label reveal">${t('Sobre mí', 'About me')}</p>
       <h2 class="h1 reveal" id="leis-title">${t('Soy <em>Leis</em>', 'I’m <em>Leis</em>')}</h2>
-      ${aboutText(ctx).map((p, i) => `<p class="${i ? '' : 'lead '}reveal">${p}</p>`).join('')}
+      ${aboutText(ctx).map((p) => `<p class="leis__p reveal">${p}</p>`).join('')}
       <div class="reveal">${badgeBlock(ctx)}</div>
-      <a class="btn btn--lila reveal" href="${u('/sobre-mi/')}">${t('Conoce mi perfil', 'See my profile')} ${arrow()}</a>
+      <a class="btn btn--dark reveal" href="${u('/sobre-mi/')}">${t('Conoce mi perfil', 'See my profile')} ${arrow()}</a>
     </div>
   </div>
 </section>`;
@@ -170,6 +146,6 @@ export function home(ctx) {
     title: t('Inicio', 'Home'),
     path: '/',
     bodyClass: 'page-home',
-    body: loader + hero + leis + names + work + ribbonBand(ctx) + wave + redes + video + start + processBlock(ctx) + closing(ctx, { tone: 'terra' }),
+    body: loader + hero + leis + names + work + ribbonBand(ctx) + redes + video + start + processBlock(ctx, { tone: 'lila' }) + closing(ctx, { tone: 'terra' }),
   });
 }

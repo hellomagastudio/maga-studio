@@ -212,7 +212,6 @@ export function processBlock(ctx, { tone = 'dark' } = {}) {
           (p, i) => `<li class="step reveal">
         <span class="num-circle">0${i + 1}</span>
         <h3 class="h3 step__title">${ctx.pick(p.title)}</h3>
-        <p class="step__sub">${ctx.pick(p.subtitle)}</p>
         <p>${ctx.pick(p.text)}</p>
       </li>`,
         )

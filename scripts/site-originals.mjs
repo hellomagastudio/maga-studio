@@ -37,6 +37,7 @@ const map = JSON.parse(readFileSync(join(root, 'scripts/asset-map.json'), 'utf8'
 for (const [name, file] of Object.entries(map)) if (name !== 'leis') add(name, join(raw, 'media', file));
 for (const r of JSON.parse(readFileSync(join(root, 'scripts/reels.json'), 'utf8'))) add(`reel-${r.slug}`, join(raw, 'video', r.poster));
 add('leis', join(root, 'originales/maga-portafolio/05-sobre-mi/leis-foto.jpg'));
+add('hero-flores', join(root, 'originales/sitio/hero-flores.webp'));
 
 // Insignia Canva Creator LATAM: PNG con transparencia → WebP sin pérdida
 const badge = join(root, 'originales/maga-portafolio/05-sobre-mi/canva-creator-latam.png');

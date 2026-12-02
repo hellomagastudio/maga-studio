@@ -183,5 +183,10 @@
   "file": "leis.jpg",
   "w": 810,
   "h": 810
+ },
+ "hero-flores": {
+  "file": "hero-flores.webp",
+  "w": 1672,
+  "h": 941
  }
 }

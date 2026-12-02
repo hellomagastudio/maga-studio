@@ -38,7 +38,7 @@ export function aboutPage(ctx) {
     </figure>
     <div class="leis__text">
       <h2 class="h2 reveal" id="leis-title">${t('Marcas claras, estéticas y <em>funcionales</em>', 'Clear, beautiful and <em>functional</em> brands')}</h2>
-      ${aboutText(ctx).map((p, i) => `<p class="${i ? '' : 'lead '}reveal">${p}</p>`).join('')}
+      ${aboutText(ctx).map((p) => `<p class="leis__p reveal">${p}</p>`).join('')}
       <div class="reveal">${badgeBlock(ctx)}</div>
     </div>
   </div>
