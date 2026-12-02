@@ -917,3 +917,5 @@ html { scroll-behavior: smooth; }
 /* Tienda: tarjetas alineadas a la cuadrícula (la última fila empieza a la izquierda) y esquinas redondeadas */
 .shop-grid { justify-content: flex-start; }
 .product__media { border-radius: 18px; overflow: hidden; }
+/* Filtros de la tienda: las tarjetas filtradas se ocultan (prevalece sobre display:flex de la cuadrícula) */
+.shop-grid > .product[hidden] { display: none; }
