@@ -917,3 +917,8 @@ html { scroll-behavior: smooth; }
 /* Tienda: tarjetas alineadas a la cuadrícula (la última fila empieza a la izquierda) y esquinas redondeadas */
 .shop-grid { justify-content: flex-start; }
 .product__media { border-radius: 18px; overflow: hidden; }
+/* Tienda: nombres en mayúsculas y botones naranja (lila al pasar el cursor).
+   El texto vino sobre naranja va en 19 px negrita para cumplir el contraste AA de texto grande. */
+.product__name { text-transform: uppercase; letter-spacing: 0.02em; }
+main .shop-grid .btn { background: var(--terra); color: var(--dark); font-size: 1.1875rem; font-weight: 700; }
+main .shop-grid .btn:hover, main .shop-grid .btn:focus-visible { background: var(--lila); color: var(--dark); }
