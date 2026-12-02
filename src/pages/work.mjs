@@ -48,7 +48,7 @@ export function workIndex(ctx) {
       <a class="slide__media" href="${u(`/proyectos/${b.slug}/`)}" tabindex="-1" aria-hidden="true" style="--focus:${b.focus}">${img(ctx, 'pf/' + b.cover.id, { alt: '' })}</a>
       <h3 class="slide__name" style="view-transition-name: t-${b.slug}">${esc(b.name)}</h3>
       ${pick(b.category) ? `<p class="slide__ind">${esc(pick(b.category))}</p>` : ''}
-      ${pick(b.text) ? `<p class="slide__desc">${esc(pick(b.text))}</p>` : ''}
+      ${pick(b.line) ? `<p class="slide__desc">${esc(pick(b.line))}</p>` : ''}
       <a class="slide__link link" href="${u(`/proyectos/${b.slug}/`)}">${t('Ver proyecto', 'View project')} ${arrow()}<span class="visually-hidden">: ${esc(b.name)}</span></a>
     </article>`;
 
@@ -125,7 +125,7 @@ export function caseStudy(ctx, b) {
   const prev = featured[(idx - 1 + featured.length) % featured.length];
   const next = featured[(idx + 1) % featured.length];
   const category = pick(b.category);
-  const text = pick(b.text);
+  const text = (pick(b.text) || []).filter(Boolean);
   // Galería: todas en 4:3 en cuadrícula pareja; las muy verticales van completas, aparte.
   const isTall = (im) => im.h / im.w > 1.6;
   const ordered = [b.cover, ...b.images.filter((im) => im.id !== b.cover.id)];
@@ -144,7 +144,7 @@ export function caseStudy(ctx, b) {
         <h1 class="display case-head__title" style="view-transition-name: t-${b.slug}">${esc(b.name)}</h1>
         ${category ? `<p class="case-head__cat">${esc(category)}</p>` : ''}
       </div>
-      ${text ? `<p class="lead case-head__text">${esc(text)}</p>` : ''}
+      ${text.length ? `<div class="case-head__text">${text.map((p) => `<p>${esc(p)}</p>`).join('')}</div>` : ''}
     </div>
   </header>
   <section class="band band--cream case-body" aria-label="${t('Galería', 'Gallery')}">

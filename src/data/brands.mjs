@@ -51,7 +51,7 @@ export const disciplineLabel = {
 const group = (d) => (d === 'branding' || d === 'packaging' ? d : 'otros');
 
 const base = (im) => im.original.split('/').pop().replace(/\.[a-z]+$/i, '');
-const empty = { category: { es: '', en: '' }, text: { es: '', en: '' } };
+const empty = { category: { es: '', en: '' }, line: { es: '', en: '' }, text: { es: [], en: [] } };
 
 export const featured = featuredOrder.map((slug) => {
   const b = raw.brands.find((x) => x.slug === slug);

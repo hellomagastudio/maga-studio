@@ -877,3 +877,6 @@ html { scroll-behavior: smooth; }
 .iphone__sound[aria-pressed="true"] { background: var(--dark); color: var(--cream); }
 @media (max-width: 760px) { .iphone { width: min(260px, 72%); } }
 @media (max-width: 900px) { .service__media.service__media--phone { aspect-ratio: auto; } }
+/* Ficha de proyecto: descripción en varios párrafos, un solo tamaño de texto */
+.case-head__grid { align-items: start; }
+.case-head__text { display: grid; gap: 1rem; max-width: 38rem; padding-top: clamp(0rem, 4vw, 3.25rem); font-size: var(--fs-body); line-height: 1.65; }
