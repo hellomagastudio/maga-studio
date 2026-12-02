@@ -81,6 +81,9 @@ ${all.map((p) => `  <url><loc>${site.url}${p}</loc><lastmod>${today}</lastmod></
 </urlset>
 `,
 );
+// GitHub Pages: dominio propio y sin procesado de Jekyll (respeta carpetas y archivos tal cual)
+writeFileSync(join(out, 'CNAME'), new URL(site.url).host + '\n');
+writeFileSync(join(out, '.nojekyll'), '');
 writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
 for (const p of products) if (p.missing.length) console.log(`  · Tienda: falta la imagen ${p.missing.join(', ')} (${p.name.es})`);
 console.log(`✓ ${all.length + 1} páginas generadas en dist/ (ES + EN, v${version})`);
