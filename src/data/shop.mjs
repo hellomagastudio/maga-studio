@@ -3,7 +3,7 @@
 // y, mientras falten el nombre o el enlace, el botón queda desactivado.
 // Los filtros solo muestran categorías que tienen al menos un producto.
 //   name:  { es, en }       nombre del producto
-//   image: '/assets/shop/mi-producto.webp'
+//   images: ['tienda-...']  ids de src/data/images.json (la primera es la portada; el resto se ven con los puntos)
 //   price: { es, en }       ej. { es: 'USD 15', en: 'USD 15' }
 //   url:   enlace de compra o descarga (Canva, Gumroad, Hotmart, etc.)
 //   type:  'compra' | 'descarga'
@@ -15,10 +15,17 @@ export const categories = [
   { key: 'gratis', label: { es: 'Recursos gratuitos', en: 'Free resources' } },
 ];
 
-const empty = (category, type) => ({ category, type, name: '', image: '', price: '', url: '' });
+const empty = (category, type) => ({ category, type, name: '', images: [], price: '', url: '' });
 
 export const products = [
-  empty('canva', 'compra'),
+  {
+    category: 'canva',
+    type: 'descarga',
+    name: { es: 'Christmas Collection', en: 'Christmas Collection' },
+    images: ['tienda-christmas-collection-portada', 'tienda-christmas-collection-mockup', 'tienda-christmas-collection-grid', 'tienda-christmas-collection-canva'],
+    price: '',
+    url: 'https://www.canva.com/p/magastudio/',
+  },
   empty('digital', 'compra'),
   empty('video', 'compra'),
   empty('gratis', 'descarga'),

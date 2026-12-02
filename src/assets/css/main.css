@@ -890,3 +890,11 @@ html { scroll-behavior: smooth; }
 /* Teléfonos: alineado a la izquierda. Con ~43 caracteres por línea la justificación deja huecos visibles */
 @media (max-width: 480px) { .case-head__text p { text-align: left; -webkit-hyphens: manual; hyphens: manual; } }
 @media (max-width: 1100px) { .case-head__grid { grid-template-columns: 1fr; } .case-head__text { padding-top: 0.5rem; } }
+
+/* Tienda: varias imágenes por producto (portada + vistas con puntos) */
+.product__media .product__img { position: absolute; inset: 0; opacity: 0; transition: opacity 0.5s var(--ease); }
+.product__media .product__img.is-on { opacity: 1; }
+.product__media .product__img:first-child { position: relative; }
+.product__dots { position: absolute; left: 0; right: 0; bottom: 0.75rem; display: flex; justify-content: center; gap: 0.45rem; }
+.product__dot { width: 10px; height: 10px; border-radius: 50%; background: color-mix(in srgb, var(--cream) 55%, transparent); border: 1px solid var(--cream); }
+.product__dot.is-on { background: var(--cream); }

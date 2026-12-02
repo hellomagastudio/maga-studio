@@ -435,4 +435,14 @@
     });
   });
 
+  /* ---------- Tienda: galería de cada producto ---------- */
+  $$('[data-product-gallery]').forEach((g) => {
+    const imgs = $$('.product__img', g), dots = $$('.product__dot', g);
+    dots.forEach((d) => d.addEventListener('click', () => {
+      const k = Number(d.dataset.dot);
+      imgs.forEach((im, j) => im.classList.toggle('is-on', j === k));
+      dots.forEach((x, j) => { x.classList.toggle('is-on', j === k); if (j === k) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); });
+    }));
+  });
+
 })();
