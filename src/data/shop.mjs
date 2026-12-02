@@ -17,7 +17,6 @@ export const categories = [
   { key: 'kits', label: { es: 'Kits de marca', en: 'Brand kits' } },
   { key: 'gratis', label: { es: 'Recursos gratuitos', en: 'Free resources' } },
 ];
-export const MAX_PRODUCTS = 5;
 
 const catKey = (label) => {
   const c = categories.find((x) => x.label.es.toLowerCase() === label.trim().toLowerCase() || x.label.en.toLowerCase() === label.trim().toLowerCase());
@@ -52,13 +51,14 @@ function parse() {
     const wanted = names.map((n, k) => ({ name: n, focus: focus[k] || '50% 50%', file: findImage(n) }));
     return {
       category: catKey(f.categoria || ''),
-      name: f.nombre,
+      name: { es: f.nombre, en: f.nombre_en || f.nombre },
       url: f.enlace || '',
       price: f.precio || '',
+      action: /^descarg|^download/i.test(f.boton || '') ? 'descargar' : 'comprar',
       images: wanted.filter((x) => x.file),       // las que ya existen
       missing: wanted.filter((x) => !x.file).map((x) => x.name),
     };
-  }).filter(Boolean).slice(0, MAX_PRODUCTS);
+  }).filter(Boolean);
 }
 
 export const products = parse();

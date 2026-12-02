@@ -10,11 +10,11 @@ export function shopPage(ctx) {
   const card = (p) => `
   <article class="product reveal" data-cat="${p.category}">
     <div class="product__media${p.images.length ? '' : ' product__media--empty'}${p.images.length > 1 ? ' has-hover' : ''}">
-      ${p.images.slice(0, 2).map((im, k) => picture(im, k, p.name)).join('')}
+      ${p.images.slice(0, 2).map((im, k) => picture(im, k, pick(p.name))).join('')}
       <span class="product__cat">${pick(categories.find((c) => c.key === p.category).label)}</span>
     </div>
-    <h3 class="product__name">${esc(p.name)}</h3>
-    ${p.url ? `<a class="btn btn--dark" href="${esc(p.url)}" target="_blank" rel="noopener">${t('Comprar', 'Buy')} ${arrow()}<span class="visually-hidden">: ${esc(p.name)}</span></a>` : ''}
+    <h3 class="product__name">${esc(pick(p.name))}</h3>
+    ${p.url ? `<a class="btn btn--dark" href="${esc(p.url)}" target="_blank" rel="noopener">${p.action === 'descargar' ? t('Descargar', 'Download') : t('Comprar', 'Buy')} ${arrow()}<span class="visually-hidden">: ${esc(pick(p.name))}</span></a>` : ''}
   </article>`;
   // Solo las categorías que tienen productos
   const cats = categories.filter((c) => products.some((p) => p.category === c.key));

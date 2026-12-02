@@ -912,3 +912,5 @@ html { scroll-behavior: smooth; }
 }
 @media not ((hover: hover) and (pointer: fine)) { .product__img--hover { display: none; } }
 .product__name { font: 400 var(--fs-lead)/1.25 var(--serif); letter-spacing: -0.005em; text-wrap: pretty; }
+.shop-grid > .product { display: flex; flex-direction: column; align-items: flex-start; } .shop-grid > .product > .btn { margin-top: auto; } .shop-grid > .product > .product__name { margin-bottom: 0.4rem; }
+.shop-grid { row-gap: clamp(2.5rem, 5vw, 4rem); }

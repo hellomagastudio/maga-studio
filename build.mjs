@@ -82,5 +82,5 @@ ${all.map((p) => `  <url><loc>${site.url}${p}</loc><lastmod>${today}</lastmod></
 `,
 );
 writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
-for (const p of products) if (p.missing.length) console.log(`  · Tienda: falta la imagen ${p.missing.join(', ')} (${p.name})`);
+for (const p of products) if (p.missing.length) console.log(`  · Tienda: falta la imagen ${p.missing.join(', ')} (${p.name.es})`);
 console.log(`✓ ${all.length + 1} páginas generadas en dist/ (ES + EN, v${version})`);

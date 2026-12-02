@@ -90,20 +90,50 @@ behance:
 
 === TIENDA ===
 # Esta sección SÍ la lee el sitio al hacer el build (node build.mjs): edítala a mano.
-# Un bloque [PRODUCTO] por producto, en el orden en que se muestran. Máximo 5.
+# Un bloque [PRODUCTO] por producto, en el orden en que se muestran. No hay límite de productos.
 #   categoria: Plantillas de Canva | Invitaciones digitales | Plantillas de video | Productos digitales | Kits de marca | Recursos gratuitos
-#   nombre:    se muestra igual en español e inglés
-#   enlace:    página de compra (se abre en una pestaña nueva)
+#   nombre:    nombre en español (página en español)
+#   nombre_en: nombre en inglés (página /en/); si queda vacío se usa el nombre en español
+#   enlace:    página de compra o descarga (se abre en una pestaña nueva)
 #   imagenes:  nombres de archivo en src/assets/img/tienda/, separados por coma (la primera es la portada;
 #              la segunda aparece al pasar el mouse). Si el archivo todavía no existe, se muestra un espacio de color
 #              y la imagen aparece sola en cuanto agregas el archivo. Da igual la extensión (.png, .webp o .jpg).
 #   enfoque:   punto de recorte de cada imagen dentro del 4:5 (x% y%), separados por coma, en el mismo orden.
 #   precio:    opcional; hoy no se muestra en el sitio.
+#   boton:     Comprar (por defecto) o Descargar.
 # Las líneas que empiezan con # se ignoran.
 
 [PRODUCTO]
 categoria: Plantillas de Canva
-nombre: Instagram templates | Marketing, Social Media and Content Creators
+nombre: Colección navideña
+nombre_en: Christmas Collection
+enlace: https://www.canva.com/p/magastudio/
+imagenes: christmas-collection-portada, christmas-collection-mockup
+enfoque: 50% 50%, 50% 50%
+boton: Descargar
+
+[PRODUCTO]
+categoria: Plantillas de Canva
+nombre: Plantillas para podcast
+nombre_en: Podcast templates
+enlace: https://canva.link/d4bv89waj4tfsuu
+imagenes: plantillas-podcast-portada
+enfoque: 50% 50%
+boton: Descargar
+
+[PRODUCTO]
+categoria: Plantillas de Canva
+nombre: Plantillas Yoga & Wellness
+nombre_en: Yoga & Wellness templates
+enlace: https://www.canva.com/p/magastudio/collections/AaD4mntcEQ617kIwTWw9ww
+imagenes: yoga-wellness
+enfoque: 50% 50%
+boton: Descargar
+
+[PRODUCTO]
+categoria: Plantillas de Canva
+nombre: Plantillas para marketing, redes sociales y creadores de contenido
+nombre_en: Templates for marketing, social media and content creators
 enlace: https://magastudio.gumroad.com/l/yfbel
 imagenes: instagram-templates
 enfoque: 50% 50%
@@ -111,7 +141,8 @@ precio:
 
 [PRODUCTO]
 categoria: Plantillas de Canva
-nombre: Canva Mood Board Template
+nombre: Plantilla de moodboard para Canva
+nombre_en: Canva Mood Board Template
 enlace: https://magastudio.gumroad.com/l/hopmcz
 imagenes: moodboard-canva
 enfoque: 50% 50%
@@ -119,7 +150,8 @@ precio:
 
 [PRODUCTO]
 categoria: Invitaciones digitales
-nombre: "La Dolce Vita" Digital Invitation Template + Bonus Menu 🍋✨
+nombre: Invitación digital «La Dolce Vita» + menú de regalo 🍋✨
+nombre_en: "La Dolce Vita" Digital Invitation Template + Bonus Menu 🍋✨
 enlace: https://magastudio.gumroad.com/l/ladolcevitatemplate
 imagenes: dolce-vita-01, dolce-vita-02, dolce-vita-03
 enfoque: 49% 50%, 51% 50%, 50% 50%
@@ -127,21 +159,9 @@ precio:
 
 [PRODUCTO]
 categoria: Invitaciones digitales
-nombre: Dragon Ball Inspired Baby Shower Invitation Template 💙✨
+nombre: Invitación de baby shower inspirada en Dragon Ball 💙✨
+nombre_en: Dragon Ball Inspired Baby Shower Invitation Template 💙✨
 enlace: https://magastudio.gumroad.com/l/invitation-babydragonball
 imagenes: baby-dragonball
 enfoque: 75% 50%
 precio:
-
-# Productos anteriores (retirados de la tienda). Para volver a mostrarlos, quita los # de cada línea
-# y copia sus imágenes de originales/tienda/ a src/assets/img/tienda/.
-# [PRODUCTO]
-# categoria: Plantillas de Canva
-# nombre: Christmas Collection
-# enlace: https://www.canva.com/p/magastudio/
-# imagenes: christmas-collection-portada, christmas-collection-mockup
-# [PRODUCTO]
-# categoria: Plantillas de Canva
-# nombre: Plantillas Podcast
-# enlace: https://canva.link/d4bv89waj4tfsuu
-# imagenes: plantillas-podcast-portada
