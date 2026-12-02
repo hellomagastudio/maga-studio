@@ -188,30 +188,5 @@
   "file": "servicio-video-canva.jpg",
   "w": 1080,
   "h": 1920
- },
- "tienda-christmas-collection-portada": {
-  "file": "tienda-christmas-collection-portada.webp",
-  "w": 1080,
-  "h": 1350
- },
- "tienda-christmas-collection-mockup": {
-  "file": "tienda-christmas-collection-mockup.webp",
-  "w": 1080,
-  "h": 1350
- },
- "tienda-christmas-collection-grid": {
-  "file": "tienda-christmas-collection-grid.webp",
-  "w": 1080,
-  "h": 1350
- },
- "tienda-christmas-collection-canva": {
-  "file": "tienda-christmas-collection-canva.webp",
-  "w": 1080,
-  "h": 1350
- },
- "tienda-plantillas-podcast-portada": {
-  "file": "tienda-plantillas-podcast-portada.webp",
-  "w": 1200,
-  "h": 1500
  }
 }

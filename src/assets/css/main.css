@@ -891,10 +891,24 @@ html { scroll-behavior: smooth; }
 @media (max-width: 480px) { .case-head__text p { text-align: left; -webkit-hyphens: manual; hyphens: manual; } }
 @media (max-width: 1100px) { .case-head__grid { grid-template-columns: 1fr; } .case-head__text { padding-top: 0.5rem; } }
 
-/* Tienda: varias imágenes por producto (portada + vistas con puntos) */
-.product__media .product__img { position: absolute; inset: 0; opacity: 0; transition: opacity 0.5s var(--ease); }
-.product__media .product__img.is-on { opacity: 1; }
-.product__media .product__img:first-child { position: relative; }
-.product__dots { position: absolute; left: 0; right: 0; bottom: 0.75rem; display: flex; justify-content: center; gap: 0.45rem; }
-.product__dot { width: 10px; height: 10px; border-radius: 50%; background: color-mix(in srgb, var(--cream) 55%, transparent); border: 1px solid var(--cream); }
-.product__dot.is-on { background: var(--cream); }
+
+/* ===== Tienda: productos reales ===== */
+/* Cuadrícula pareja: 4 por fila; con un 5.º producto pasan a 5 por fila (sin huecos). Filas incompletas, centradas. */
+.shop-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); }
+.shop-grid > .product { flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)); min-width: 0; }
+.shop-grid { --cols: 4; }
+.shop-grid[style*="--n:5"] { --cols: 5; }
+@media (max-width: 1100px) { .shop-grid, .shop-grid[style*="--n:5"] { --cols: 3; } }
+@media (max-width: 760px) { .shop-grid, .shop-grid[style*="--n:5"] { --cols: 2; } }
+@media (max-width: 420px) { .shop-grid, .shop-grid[style*="--n:5"] { --cols: 1; } }
+.product__media { aspect-ratio: 4 / 5; background: var(--beige); }
+.product__media--empty { background: var(--lila); }
+.product__media .product__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.6s var(--ease), transform 1.2s var(--ease); }
+.product__img--hover { opacity: 0; }
+@media (hover: hover) and (pointer: fine) {
+  .product:hover .has-hover .product__img:not(.product__img--hover) { opacity: 0; }
+  .product:hover .has-hover .product__img--hover { opacity: 1; }
+  .product:hover .product__img { transform: scale(1.03); }
+}
+@media not ((hover: hover) and (pointer: fine)) { .product__img--hover { display: none; } }
+.product__name { font: 400 var(--fs-lead)/1.25 var(--serif); letter-spacing: -0.005em; text-wrap: pretty; }

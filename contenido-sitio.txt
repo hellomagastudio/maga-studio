@@ -1,0 +1,147 @@
+# CONTENIDO DEL SITIO · MAGA STUDIO
+# Una marca por bloque. Si un campo queda vacío, no se muestra en el sitio.
+# Los textos largos van entre las líneas --- ... ---
+# Descripciones cortas: las imágenes son las protagonistas.
+
+=== MARCAS DESTACADAS ===
+# Referencia: estos textos se publican desde src/data/projects-content.mjs (con su traducción al inglés).
+# Si cambias algo aquí, avísame para actualizarlo en el sitio.
+
+[MARCA]
+nombre: Champagne Pages
+nicho: Papelería y planners
+linea_tarjeta:
+descripcion:
+---
+Agendas y diarios digitales para el bienestar y la productividad intencional. Una identidad editorial, serena y sofisticada: tipografía serif con detalles caligráficos, paleta de cinco colores y un monograma «CP» como sello.
+---
+
+[MARCA]
+nombre: Ouro
+nicho: Bebidas funcionales
+linea_tarjeta:
+descripcion:
+---
+Bebidas funcionales de alta gama para profesionales y residentes de Singapur que cuidan su salud y su estilo de vida. Un sistema visual sólido que une agua hidrogenada, colágeno y electrolitos en vidrio, PET y lata, sin perder una identidad reconocible.
+---
+
+[MARCA]
+nombre: Intro Glow
+nicho: Bienestar
+linea_tarjeta:
+descripcion:
+---
+Marca de bienestar y autodescubrimiento para bajar el ritmo y reconectar con la voz interior. Una tipografía a medida que mezcla claridad moderna y calidez vintage, con una paleta suave que transmite quietud y confianza.
+---
+
+[MARCA]
+nombre: Bare Skin
+nicho: Skincare
+linea_tarjeta:
+descripcion:
+---
+Cuidado de la piel minimalista que le da a la piel justo lo que necesita: ni más, ni menos. Un logotipo en minúsculas con una sutil «r» propia y un sistema de cuatro productos por tipo de piel, coherente del empaque a las redes.
+---
+
+[MARCA]
+nombre: Atelaye
+nicho: Joyería
+linea_tarjeta:
+descripcion:
+---
+Taller de joyería en arcilla de plata donde crear es tan valioso como la pieza. Una identidad cálida y escultórica, con una «A» dibujada a mano cuya curva evoca un anillo: fluida como arcilla, refinada como plata.
+---
+
+[MARCA]
+nombre: The Habit Base
+nicho: Bienestar
+linea_tarjeta:
+descripcion:
+---
+Bienestar para mujeres que quieren cambios duraderos con hábitos pequeños en cinco áreas: nutrición, movimiento, mentalidad, emociones y descanso. Un círculo une los cinco pilares, con tipografía fluida y serif estable.
+---
+
+[MARCA]
+nombre: Aire
+nicho: Marketing
+linea_tarjeta:
+descripcion:
+---
+Un ecosistema de marketing creado para la era de la inteligencia artificial. Ayuda a emprendedores, profesionales del marketing y dueños de negocios a crecer con estrategias inteligentes, herramientas eficaces y apoyo humano.
+---
+
+[MARCA]
+nombre: Inner Elixir
+nicho: Bienestar
+linea_tarjeta:
+descripcion:
+---
+Bienestar conceptual que convierte la suplementación diaria en un ritual íntimo y sensorial. Rojos intensos con acentos dorados y un universo de velos, terciopelo y seda, con dos productos conceptuales: Lunar Dust™ para la noche y Solar Bloom™ para la mañana.
+---
+
+=== OTROS PROYECTOS (solo imagen, sin texto) ===
+# Anka, Astro, Botanical Repair, Hayan, Koala Drinks, Kooch & Co, Luxe Styling,
+# Melu Bonilla, Mylk Mate, Ne&sens, Nuo Gallery, Peppy Ram, Roam Society, Almazen
+
+=== SOBRE MÍ ===
+cv_pdf:
+linkedin:
+behance:
+
+=== TIENDA ===
+# Esta sección SÍ la lee el sitio al hacer el build (node build.mjs): edítala a mano.
+# Un bloque [PRODUCTO] por producto, en el orden en que se muestran. Máximo 5.
+#   categoria: Plantillas de Canva | Invitaciones digitales | Plantillas de video | Productos digitales | Kits de marca | Recursos gratuitos
+#   nombre:    se muestra igual en español e inglés
+#   enlace:    página de compra (se abre en una pestaña nueva)
+#   imagenes:  nombres de archivo en src/assets/img/tienda/, separados por coma (la primera es la portada;
+#              la segunda aparece al pasar el mouse). Si el archivo todavía no existe, se muestra un espacio de color
+#              y la imagen aparece sola en cuanto agregas el archivo. Da igual la extensión (.png, .webp o .jpg).
+#   enfoque:   punto de recorte de cada imagen dentro del 4:5 (x% y%), separados por coma, en el mismo orden.
+#   precio:    opcional; hoy no se muestra en el sitio.
+# Las líneas que empiezan con # se ignoran.
+
+[PRODUCTO]
+categoria: Plantillas de Canva
+nombre: Instagram templates | Marketing, Social Media and Content Creators
+enlace: https://magastudio.gumroad.com/l/yfbel
+imagenes: instagram-templates
+enfoque: 50% 50%
+precio:
+
+[PRODUCTO]
+categoria: Plantillas de Canva
+nombre: Canva Mood Board Template
+enlace: https://magastudio.gumroad.com/l/hopmcz
+imagenes: moodboard-canva
+enfoque: 50% 50%
+precio:
+
+[PRODUCTO]
+categoria: Invitaciones digitales
+nombre: "La Dolce Vita" Digital Invitation Template + Bonus Menu 🍋✨
+enlace: https://magastudio.gumroad.com/l/ladolcevitatemplate
+imagenes: dolce-vita-01, dolce-vita-02, dolce-vita-03
+enfoque: 49% 50%, 51% 50%, 50% 50%
+precio:
+
+[PRODUCTO]
+categoria: Invitaciones digitales
+nombre: Dragon Ball Inspired Baby Shower Invitation Template 💙✨
+enlace: https://magastudio.gumroad.com/l/invitation-babydragonball
+imagenes: baby-dragonball
+enfoque: 75% 50%
+precio:
+
+# Productos anteriores (retirados de la tienda). Para volver a mostrarlos, quita los # de cada línea
+# y copia sus imágenes de originales/tienda/ a src/assets/img/tienda/.
+# [PRODUCTO]
+# categoria: Plantillas de Canva
+# nombre: Christmas Collection
+# enlace: https://www.canva.com/p/magastudio/
+# imagenes: christmas-collection-portada, christmas-collection-mockup
+# [PRODUCTO]
+# categoria: Plantillas de Canva
+# nombre: Plantillas Podcast
+# enlace: https://canva.link/d4bv89waj4tfsuu
+# imagenes: plantillas-podcast-portada

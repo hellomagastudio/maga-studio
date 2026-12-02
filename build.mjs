@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { site } from './src/data/site.mjs';
 import { featured, usedImageIds } from './src/data/brands.mjs';
 import { services } from './src/data/services.mjs';
+import { products } from './src/data/shop.mjs';
 for (const sv of services) if (sv.image?.startsWith('pf/')) usedImageIds.add(sv.image.slice(3));
 import { LANGS, makeCtx } from './src/i18n.mjs';
 import { home } from './src/pages/home.mjs';
@@ -81,4 +82,5 @@ ${all.map((p) => `  <url><loc>${site.url}${p}</loc><lastmod>${today}</lastmod></
 `,
 );
 writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
+for (const p of products) if (p.missing.length) console.log(`  · Tienda: falta la imagen ${p.missing.join(', ')} (${p.name})`);
 console.log(`✓ ${all.length + 1} páginas generadas en dist/ (ES + EN, v${version})`);

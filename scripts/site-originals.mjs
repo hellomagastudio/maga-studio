@@ -5,7 +5,7 @@
 // Genera src/data/images.json con el archivo y las medidas de cada imagen.
 // Uso: node scripts/site-originals.mjs <carpeta-raw>   (la exportación original de Canva: media/ y video/)
 import { execFileSync } from 'node:child_process';
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync, rmSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, rmSync } from 'node:fs';
 import { join, dirname, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -37,7 +37,6 @@ const map = JSON.parse(readFileSync(join(root, 'scripts/asset-map.json'), 'utf8'
 for (const [name, file] of Object.entries(map)) if (name !== 'leis') add(name, join(raw, 'media', file));
 for (const r of JSON.parse(readFileSync(join(root, 'scripts/reels.json'), 'utf8'))) add(`reel-${r.slug}`, join(raw, 'video', r.poster));
 add('leis', join(root, 'originales/maga-portafolio/05-sobre-mi/leis-foto.jpg'));
-for (const f of readdirSync(join(root, 'originales/tienda'))) add('tienda-' + f.replace(/\.[a-z]+$/i, ''), join(root, 'originales/tienda', f));
 
 // Insignia Canva Creator LATAM: PNG con transparencia → WebP sin pérdida
 const badge = join(root, 'originales/maga-portafolio/05-sobre-mi/canva-creator-latam.png');

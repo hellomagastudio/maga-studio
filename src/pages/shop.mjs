@@ -1,24 +1,21 @@
 import { layout } from '../templates/layout.mjs';
-import { img, arrow, star, esc, closing } from '../templates/components.mjs';
+import { arrow, star, esc, closing } from '../templates/components.mjs';
 import { categories, products } from '../data/shop.mjs';
 
 export function shopPage(ctx) {
   const { t, pick } = ctx;
-  const card = (p) => {
-    const ready = p.name && p.url;
-    const action = p.type === 'descarga' ? t('Descargar', 'Download') : t('Comprar', 'Buy');
-    return `
+  // Tarjeta: imagen 4:5 (la segunda aparece al pasar el mouse), categoría, nombre y botón "Comprar".
+  // Sin precio ni campos vacíos. Si la imagen aún no existe, se ve un espacio de color de la paleta.
+  const picture = (im, k, name) => `<img class="product__img${k ? ' product__img--hover' : ''}" src="${im.file.src}" width="${im.file.w}" height="${im.file.h}" alt="${k ? '' : esc(name)}" loading="lazy" decoding="async" style="object-position:${im.focus}">`;
+  const card = (p) => `
   <article class="product reveal" data-cat="${p.category}">
-    <div class="product__media"${p.images.length > 1 ? ' data-product-gallery' : ''}>
-      ${p.images.length ? p.images.map((id, k) => img(ctx, id, { cls: `product__img${k ? '' : ' is-on'}`, alt: k ? '' : esc(pick(p.name)) })).join('') : `<div class="placeholder-frame" aria-hidden="true">${star({ size: 30 })}</div>`}
-      ${p.images.length > 1 ? `<div class="product__dots">${p.images.map((_, k) => `<button type="button" class="product__dot${k ? '' : ' is-on'}" data-dot="${k}" aria-label="${t('Ver imagen', 'Show image')} ${k + 1}"${k ? '' : ' aria-current="true"'}></button>`).join('')}</div>` : ''}
+    <div class="product__media${p.images.length ? '' : ' product__media--empty'}${p.images.length > 1 ? ' has-hover' : ''}">
+      ${p.images.slice(0, 2).map((im, k) => picture(im, k, p.name)).join('')}
       <span class="product__cat">${pick(categories.find((c) => c.key === p.category).label)}</span>
     </div>
-    ${p.name ? `<h3 class="h3 product__name">${esc(pick(p.name))}</h3>` : ''}
-    ${p.price ? `<p class="product__price">${esc(pick(p.price))}</p>` : p.category === 'gratis' ? `<p class="product__price">${t('Descarga gratuita', 'Free download')}</p>` : ''}
-    ${ready ? `<a class="btn btn--dark" href="${p.url}" target="_blank" rel="noopener">${action} ${arrow()}</a>` : `<span class="btn btn--dark is-disabled" aria-disabled="true">${action}</span>`}
+    <h3 class="product__name">${esc(p.name)}</h3>
+    ${p.url ? `<a class="btn btn--dark" href="${esc(p.url)}" target="_blank" rel="noopener">${t('Comprar', 'Buy')} ${arrow()}<span class="visually-hidden">: ${esc(p.name)}</span></a>` : ''}
   </article>`;
-  };
   // Solo las categorías que tienen productos
   const cats = categories.filter((c) => products.some((p) => p.category === c.key));
   const body = `
@@ -37,7 +34,7 @@ export function shopPage(ctx) {
       ${cats.map((c) => `<button type="button" class="filter" data-filter="${c.key}" aria-pressed="false">${pick(c.label)}</button>`).join('')}
     </div>
     <p class="note reveal">${star({ size: 12 })} ${t('La tienda está en preparación: los productos aparecerán aquí muy pronto.', 'The shop is being prepared: products will appear here very soon.')}</p>
-    <div class="shop-grid" data-shop-grid>${products.map(card).join('')}</div>
+    <div class="shop-grid" data-shop-grid style="--n:${products.length}">${products.map(card).join('')}</div>
   </div>
 </section>
 ${closing(ctx, { title: t('¿Buscas algo <em>a medida</em>?', 'Looking for something <em>custom</em>?'), tone: 'dark' })}`;
