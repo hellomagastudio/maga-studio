@@ -208,5 +208,10 @@
   "file": "tienda-christmas-collection-canva.webp",
   "w": 1080,
   "h": 1350
+ },
+ "tienda-plantillas-podcast-portada": {
+  "file": "tienda-plantillas-podcast-portada.webp",
+  "w": 1200,
+  "h": 1500
  }
 }

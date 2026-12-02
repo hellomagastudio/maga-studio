@@ -26,7 +26,14 @@ export const products = [
     price: '',
     url: 'https://www.canva.com/p/magastudio/',
   },
-  empty('digital', 'compra'),
+  {
+    category: 'canva',
+    type: 'descarga',
+    name: { es: 'Plantillas Podcast', en: 'Podcast templates' },
+    images: ['tienda-plantillas-podcast-portada', 'podcast-1', 'podcast-2', 'podcast-3', 'podcast-4', 'podcast-5', 'podcast-6'],
+    price: '',
+    url: 'https://canva.link/d4bv89waj4tfsuu',
+  },
   empty('video', 'compra'),
   empty('gratis', 'descarga'),
 ];
