@@ -203,6 +203,22 @@
   }
 
   /* ---------- Pilas de publicaciones ---------- */
+  const carousel = window.matchMedia('(max-width: 760px)');
+  // Indicador de posición del carrusel móvil ("1 / 6")
+  const stacksEl = $('.stacks');
+  const stacksPos = $('[data-stacks-pos] b');
+  if (stacksEl && stacksPos) {
+    let frame = 0;
+    stacksEl.addEventListener('scroll', () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const items = $$('.stack', stacksEl);
+        const step = items[1] ? items[1].offsetLeft - items[0].offsetLeft : 1;
+        stacksPos.textContent = String(Math.min(items.length, Math.round(stacksEl.scrollLeft / step) + 1));
+      });
+    }, { passive: true });
+  }
   $$('[data-stack]').forEach((stack) => {
     const cards = $$('.stack__card', stack);
     const deck = $('.stack__deck', stack);
@@ -217,16 +233,22 @@
     $('[data-stack-prev]', stack).addEventListener('click', () => go(-1));
     $('[data-stack-next]', stack).addEventListener('click', () => go(1));
     deck.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
-    let sx = null, dx = 0;
-    deck.addEventListener('pointerdown', (e) => { sx = e.clientX; dx = 0; stack.classList.add('is-dragging'); deck.setPointerCapture?.(e.pointerId); });
+    let sx = null, dx = 0, tap = false;
+    deck.addEventListener('pointerdown', (e) => {
+      // En el carrusel móvil el gesto horizontal es del carrusel: aquí solo se detecta el toque.
+      if (carousel.matches && e.pointerType !== 'mouse') { tap = true; sx = e.clientX; dx = 0; return; }
+      sx = e.clientX; dx = 0; stack.classList.add('is-dragging'); deck.setPointerCapture?.(e.pointerId);
+    });
     deck.addEventListener('pointermove', (e) => {
       if (sx === null) return;
+      if (tap) { dx = e.clientX - sx; return; }
       dx = e.clientX - sx;
       const top = cards[i];
       top.style.transform = `translateX(${dx}px) rotate(${dx / 18}deg)`;
     });
-    const end = () => {
+    const end = (e) => {
       if (sx === null) return;
+      if (tap) { tap = false; sx = null; if (e && e.type === 'pointerup' && Math.abs(dx) < 6) go(1); return; }
       stack.classList.remove('is-dragging');
       sx = null;
       if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
@@ -356,6 +378,34 @@
         submit.disabled = false;
       }
     });
+  }
+
+  /* ---------- Marcas destacadas: tarjetas apiladas ---------- */
+  const sfCards = $$('[data-sf]');
+  if (sfCards.length) {
+    if (reduced || !('IntersectionObserver' in window)) sfCards.forEach((c) => c.classList.add('is-in'));
+    else {
+      const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: 0.3 });
+      sfCards.forEach((c) => io.observe(c));
+      // La tarjeta de abajo sube y tapa a la anterior, que se achica un poco y pierde opacidad.
+      const inners = sfCards.map((c) => $('.sf-inner', c));
+      let tops = [], heights = [], pending = false, visible = false;
+      const measure = () => { tops = sfCards.map((c) => parseFloat(getComputedStyle(c).top) || 0); heights = sfCards.map((c) => c.offsetHeight); };
+      const update = () => {
+        pending = false;
+        for (let k = 0; k < sfCards.length - 1; k++) {
+          const d = sfCards[k + 1].getBoundingClientRect().top - tops[k];
+          const p = Math.min(1, Math.max(0, 1 - d / heights[k]));
+          inners[k].style.setProperty('--s', (1 - 0.05 * p).toFixed(4));
+          inners[k].style.setProperty('--fade', (0.45 * p).toFixed(3));
+        }
+      };
+      const queue = () => { if (visible && !pending) { pending = true; requestAnimationFrame(update); } };
+      new IntersectionObserver(([e]) => { visible = e.isIntersecting; queue(); }).observe($('.sf-list'));
+      measure();
+      window.addEventListener('scroll', queue, { passive: true });
+      window.addEventListener('resize', () => { measure(); queue(); });
+    }
   }
 
 })();

@@ -27,6 +27,8 @@ const COLLAGE = [
   [3, 6, 10.9, 0.12], [62, 2, 9.8, -0.08], [84, 26, 10.9, 0.16], [21, 63, 10.4, -0.1],
   [5, 64, 10.9, 0.06], [45, 76, 9.8, 0.14], [69, 60, 10.9, -0.12], [33, 3, 8, 0.1],
 ];
+// Fondo del hero: portada destacada clara y de alta resolución, sin texto grande al centro (Ouro, 4800 px).
+const HERO_BG = featured.find((b) => b.slug === 'ouro');
 const FIVERR = 'https://www.fiverr.com/users/leis123/portfolio';
 
 export function workIndex(ctx) {
@@ -52,7 +54,7 @@ export function workIndex(ctx) {
 
   const body = `
 <section class="band band--cream folio-hero" aria-labelledby="folio-title">
-  <div class="folio-hero__bg" aria-hidden="true">${img(ctx, 'hero-flores', { alt: '', eager: true })}</div>
+  <div class="folio-hero__bg" aria-hidden="true">${img(ctx, 'pf/' + HERO_BG.cover.id, { alt: '', eager: true })}</div>
   <div class="collage" aria-hidden="true">${collage}</div>
   <div class="container folio-hero__inner">
     <p class="label reveal">[ ${t('Portafolio', 'Portfolio')} ]</p>

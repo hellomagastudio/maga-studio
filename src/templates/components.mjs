@@ -178,7 +178,8 @@ export function stacks(ctx) {
       <button type="button" class="stack__arrow" data-stack-next aria-label="${ctx.t('Siguiente', 'Next')}">→</button>
     </div>
   </div>`)
-    .join('')}</div>`;
+    .join('')}</div>
+<p class="stacks__pos" aria-hidden="true" data-stacks-pos><b>1</b> / ${social.niches.length}</p>`;
 }
 
 /* ---------- Reels: tarjetas redondeadas con texto sobre la imagen ---------- */

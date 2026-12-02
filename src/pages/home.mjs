@@ -15,47 +15,32 @@ export function home(ctx) {
   <button type="button" class="loader__skip" data-loader-skip>${t('Saltar', 'Skip')}</button>
 </div>`;
 
-  /* Hero: título palabra por palabra + columnas de portadas en movimiento */
-  const words = t('Crear es un acto de <em>magia</em>.', 'Creating is an act of <em>magic</em>.')
-    .split(' ')
-    .map((w, i) => `<span class="w"><span style="--i:${i}">${w}</span></span>`)
-    .join(' ');
-  const hero = `
-<section class="hero hero--center hero--b hero--photo band--cream" aria-labelledby="hero-title">
-  <div class="hero__bg" aria-hidden="true">${img(ctx, 'hero-flores', { alt: '', eager: true, priority: true })}<span class="hero__tint"></span><span class="grain"></span></div>
-  <div class="container hero__grid">
-    <div class="hero__text">
-      <h1 class="h1 hero__title" id="hero-title">${words}</h1>
-      <p class="lead hero__lead">${t('Convertimos ideas, historias y visiones en marcas con identidad propia. Branding, packaging y dirección de arte.', 'We turn ideas, stories and visions into brands with an identity of their own. Branding, packaging and art direction.')}</p>
-      <div class="hero__paths">
-        <div class="path-group"><span class="label path-group__k">${t('Para marcas', 'For brands')}</span><a class="btn btn--dark btn--wide" href="${u('/contacto/')}">${t('Pide un deseo', 'Make a wish')} ${arrow()}</a></div>
-        <div class="path-group"><span class="label path-group__k">${t('Para equipos', 'For teams')}</span><a class="btn btn--outline btn--wide" href="${u(t('/#sobre-mi', '/#about'))}">${t('Ver mi perfil', 'See my profile')} ${arrow()}</a></div>
-      </div>
-    </div>
-  </div>
-</section>`;
-
-  /* Proyectos destacados: dos filas de tarjetas que se desplazan */
-  const card = (b, hidden) => {
-    const ar = Math.min(1.6, Math.max(0.75, b.cover.w / b.cover.h)).toFixed(3);
-    return `<a class="feat-card" href="${u(`/proyectos/${b.slug}/`)}" style="--ar:${ar};--focus:${b.focus}"${hidden ? ' tabindex="-1" aria-hidden="true"' : ''}>
-      ${img(ctx, 'pf/' + b.cover.id, { alt: '' })}
-      <span class="feat-card__cap"><b>${esc(b.name)}</b>${pick(b.category) ? ` — ${esc(pick(b.category))}` : ''}</span>
-    </a>`;
-  };
-  const row = (list, rev) => `<div class="feat-row${rev ? ' feat-row--rev' : ''}"><div class="feat-track">${list.map((b) => card(b)).join('')}${list.map((b) => card(b, true)).join('')}</div></div>`;
+  /* Marcas destacadas: tarjetas que se apilan al hacer scroll (sticky + IntersectionObserver) */
+  const tones = ['cream', 'lila', 'terra', 'dark'];
+  const nameLines = (name) => name.split(' ').map((w, k) => `<span class="sf-line"><span style="--k:${k}">${esc(w)}</span></span>`).join(' ');
+  const card = (b, i) => `
+    <li class="sf-card sf-card--${tones[i % tones.length]}" style="--i:${i}" data-sf>
+      <article class="sf-inner">
+        <a class="sf-media" href="${u(`/proyectos/${b.slug}/`)}" tabindex="-1" aria-hidden="true">${img(ctx, 'pf/' + b.cover.id, { alt: '', eager: i === 0 })}</a>
+        <div class="sf-meta">
+          <span class="num-circle sf-num">0${i + 1}</span>
+          <h2 class="sf-name">${nameLines(b.name)}</h2>
+          ${pick(b.category) ? `<p class="sf-cat">${esc(pick(b.category))}</p>` : ''}
+          <a class="btn sf-link" href="${u(`/proyectos/${b.slug}/`)}">${t('Ver proyecto', 'View project')} ${arrow()}<span class="visually-hidden">: ${esc(b.name)}</span></a>
+        </div>
+      </article>
+    </li>`;
   const work = `
-<section class="band band--dark feat" id="marcas" aria-labelledby="work-title">
+<section class="band band--cream sf" id="marcas" aria-labelledby="work-title">
   <div class="container">
-    <header class="band-head">
-      <p class="label reveal">${t('Portafolio', 'Portfolio')}</p>
-      <h2 class="h1 reveal" id="work-title">${t('Proyectos <em>destacados</em>', 'Featured <em>work</em>')}</h2>
-      <a class="btn btn--lila reveal" href="${u('/proyectos/')}">${t('Ver todos los proyectos', 'See all projects')} ${arrow()}</a>
+    <header class="sf-head">
+      <div>
+        <p class="label">${t('Portafolio', 'Portfolio')}</p>
+        <h1 class="h1" id="work-title">${t('Marcas <em>destacadas</em>', 'Featured <em>brands</em>')}</h1>
+      </div>
+      <a class="btn btn--dark" href="${u('/proyectos/')}">${t('Ver todos los proyectos', 'See all projects')} ${arrow()}</a>
     </header>
-  </div>
-  <div class="feat-rows">
-    ${row(featured.slice(0, 4))}
-    ${row(featured.slice(4, 8), true)}
+    <ol class="sf-list">${featured.map(card).join('')}</ol>
   </div>
 </section>`;
 
@@ -137,6 +122,6 @@ export function home(ctx) {
     title: t('Inicio', 'Home'),
     path: '/',
     bodyClass: 'page-home',
-    body: loader + hero + work + ribbonBand(ctx) + leis + aboutSections(ctx) + redes + video + start + processBlock(ctx, { tone: 'lila' }) + closing(ctx, { tone: 'terra' }),
+    body: loader + work + ribbonBand(ctx) + leis + aboutSections(ctx) + redes + video + start + processBlock(ctx, { tone: 'lila' }) + closing(ctx, { tone: 'terra' }),
   });
 }
