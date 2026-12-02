@@ -144,7 +144,7 @@ export function caseStudy(ctx, b) {
         <h1 class="display case-head__title" style="view-transition-name: t-${b.slug}">${esc(b.name)}</h1>
         ${category ? `<p class="case-head__cat">${esc(category)}</p>` : ''}
       </div>
-      ${text.length ? `<div class="case-head__text">${text.map((p) => `<p>${esc(p)}</p>`).join('')}</div>` : ''}
+      ${text.length ? `<div class="case-head__text" lang="${ctx.lang}">${text.map((p) => `<p>${esc(p)}</p>`).join('')}</div>` : ''}
     </div>
   </header>
   <section class="band band--cream case-body" aria-label="${t('Galería', 'Gallery')}">

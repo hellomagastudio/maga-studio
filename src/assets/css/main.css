@@ -880,3 +880,13 @@ html { scroll-behavior: smooth; }
 /* Ficha de proyecto: descripción en varios párrafos, un solo tamaño de texto */
 .case-head__grid { align-items: start; }
 .case-head__text { display: grid; gap: 1rem; max-width: 38rem; padding-top: clamp(0rem, 4vw, 3.25rem); font-size: var(--fs-body); line-height: 1.65; }
+/* Ficha de proyecto: descripción justificada (columna de ~60 caracteres, sin ríos ni viudas) */
+.case-head__text { max-width: 48ch; line-height: 1.6; } /* 48ch ≈ 60 caracteres reales por línea */
+.case-head__text p {
+  text-align: justify; text-justify: inter-word; text-align-last: left;
+  -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 6 3 3;
+  text-wrap: pretty; orphans: 2; widows: 2;
+}
+/* Teléfonos: alineado a la izquierda. Con ~43 caracteres por línea la justificación deja huecos visibles */
+@media (max-width: 480px) { .case-head__text p { text-align: left; -webkit-hyphens: manual; hyphens: manual; } }
+@media (max-width: 1100px) { .case-head__grid { grid-template-columns: 1fr; } .case-head__text { padding-top: 0.5rem; } }
