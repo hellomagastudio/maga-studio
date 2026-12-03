@@ -52,11 +52,13 @@ const group = (d) => (d === 'branding' || d === 'packaging' ? d : 'otros');
 
 const base = (im) => im.original.split('/').pop().replace(/\.[a-z]+$/i, '');
 // Galería tipo moodboard (opcional): filas de imágenes a la misma altura, cada una en su formato
-// original (sin recortes). Nombres = archivo original sin extensión.
+// original (sin recortes). Nombres = archivo original sin extensión; { name, ratio } muestra esa imagen
+// en otro formato (recorte centrado solo en pantalla: el archivo se publica completo).
 const moodboards = {
   'champagne-pages': [
     ['champagne-pages-identidad-07', 'champagne-pages-identidad-01'],
-    ['champagne-pages-identidad-03', 'champagne-pages-identidad-05', 'champagne-pages-identidad-06'],
+    [{ name: 'champagne-pages-identidad-08', ratio: 21 / 9 }],
+    ['champagne-pages-identidad-05', 'champagne-pages-identidad-06'],
   ],
 };
 
@@ -65,10 +67,11 @@ const empty = { category: { es: '', en: '' }, line: { es: '', en: '' }, text: { 
 export const featured = featuredOrder.map((slug) => {
   const b = raw.brands.find((x) => x.slug === slug);
   const cover = b.images[(covers[slug] || 1) - 1];
-  const mood = moodboards[slug]?.map((row) => row.map((n) => {
-    const im = b.images.find((x) => base(x) === n);
-    if (!im) throw new Error(`moodboard ${slug}: no existe la imagen ${n}`);
-    return im;
+  const mood = moodboards[slug]?.map((row) => row.map((entry) => {
+    const { name, ratio } = typeof entry === 'string' ? { name: entry } : entry;
+    const im = b.images.find((x) => base(x) === name);
+    if (!im) throw new Error(`moodboard ${slug}: no existe la imagen ${name}`);
+    return { ...im, ratio };
   }));
   return { ...b, cover, images: b.images, mood, focus: '50% 50%', page: true, ...(content[slug] || empty) };
 });

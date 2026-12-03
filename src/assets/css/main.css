@@ -936,3 +936,4 @@ html { scroll-behavior: smooth; }
 .case-mood .case-fig .zoomable { display: block; width: 100%; }
 .case-mood .case-fig img { display: block; width: 100%; height: auto; }
 @media (max-width: 760px) { .case-mood { flex-direction: column; } .case-mood .case-fig { flex: none; } }
+.case-mood .case-fig--crop img { aspect-ratio: var(--r); object-fit: cover; }
