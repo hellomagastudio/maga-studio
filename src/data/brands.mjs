@@ -51,12 +51,27 @@ export const disciplineLabel = {
 const group = (d) => (d === 'branding' || d === 'packaging' ? d : 'otros');
 
 const base = (im) => im.original.split('/').pop().replace(/\.[a-z]+$/i, '');
+// Galería tipo moodboard (opcional): filas de imágenes a la misma altura, cada una en su formato
+// original (sin recortes). Nombres = archivo original sin extensión.
+const moodboards = {
+  'champagne-pages': [
+    ['champagne-pages-identidad-07', 'champagne-pages-identidad-03'],
+    ['champagne-pages-identidad-01', 'champagne-pages-identidad-05'],
+    ['champagne-pages-identidad-06', 'champagne-pages-identidad-04'],
+  ],
+};
+
 const empty = { category: { es: '', en: '' }, line: { es: '', en: '' }, text: { es: [], en: [] } };
 
 export const featured = featuredOrder.map((slug) => {
   const b = raw.brands.find((x) => x.slug === slug);
   const cover = b.images[(covers[slug] || 1) - 1];
-  return { ...b, cover, images: b.images, focus: '50% 50%', page: true, ...(content[slug] || empty) };
+  const mood = moodboards[slug]?.map((row) => row.map((n) => {
+    const im = b.images.find((x) => base(x) === n);
+    if (!im) throw new Error(`moodboard ${slug}: no existe la imagen ${n}`);
+    return im;
+  }));
+  return { ...b, cover, images: b.images, mood, focus: '50% 50%', page: true, ...(content[slug] || empty) };
 });
 
 export const more = others.map((o) => {

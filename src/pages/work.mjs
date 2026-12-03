@@ -152,8 +152,8 @@ export function caseStudy(ctx, b) {
   </header>
   <section class="band band--cream case-body" aria-label="${t('Galería', 'Gallery')}">
     <div class="container">
-      <div class="case-grid${portraits.length && grid.length % 2 ? ' case-grid--wide-last' : ''}">${grid.map((im) => figure(im, 'case-fig')).join('')}</div>
-      ${portraits.length ? `<div class="case-pair">${portraits.map((im) => figure(im, 'case-fig')).join('')}</div>` : ''}
+      ${b.mood ? b.mood.map((row) => `<div class="case-mood">${row.map((im) => figure(im, 'case-fig').replace('<figure class="case-fig', `<figure style="--r:${(im.w / im.h).toFixed(4)}" class="case-fig`)).join('')}</div>`).join('') : `<div class="case-grid${portraits.length && grid.length % 2 ? ' case-grid--wide-last' : ''}">${grid.map((im) => figure(im, 'case-fig')).join('')}</div>
+      ${portraits.length ? `<div class="case-pair">${portraits.map((im) => figure(im, 'case-fig')).join('')}</div>` : ''}`}
       ${tall.length ? `<div class="case-tall">${tall.map((im) => figure(im, 'case-fig case-fig--tall')).join('')}</div>` : ''}
     </div>
   </section>

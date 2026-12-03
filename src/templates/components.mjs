@@ -9,12 +9,14 @@ import { process, processIntro, ribbon } from '../data/services.mjs';
    - 'nombre'  → /assets/img/<archivo>      (redes, portadas de reels, retrato)
    - 'pf/<id>' → /assets/img/pf/<archivo>   (portafolio: copiado tal cual desde originales/) */
 const base = JSON.parse(readFileSync(new URL('../data/images.json', import.meta.url), 'utf8'));
+// Versión corta según el original: si un número de imagen pasa a otro archivo, el navegador no muestra la anterior.
+const ver = (s) => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h.toString(36); };
 const pf = JSON.parse(readFileSync(new URL('../data/portfolio.json', import.meta.url), 'utf8'));
 const registry = {};
 for (const [k, v] of Object.entries(base)) registry[k] = { ...v, src: '/assets/img/' + v.file };
 const brandOf = {};
-for (const b of pf.brands) for (const im of b.images) { registry['pf/' + im.id] = { ...im, src: '/assets/img/pf/' + im.file }; brandOf['pf/' + im.id] = { name: b.name.replace(/\s*\(.*\)$/, ''), kind: im.kind }; }
-for (const im of pf.social) registry['pf/' + im.id] = { ...im, src: '/assets/img/pf/' + im.file };
+for (const b of pf.brands) for (const im of b.images) { registry['pf/' + im.id] = { ...im, src: '/assets/img/pf/' + im.file + '?v=' + ver(im.original) }; brandOf['pf/' + im.id] = { name: b.name.replace(/\s*\(.*\)$/, ''), kind: im.kind }; }
+for (const im of pf.social) registry['pf/' + im.id] = { ...im, src: '/assets/img/pf/' + im.file + '?v=' + ver(im.original) };
 
 export const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
