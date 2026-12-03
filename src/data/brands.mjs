@@ -55,9 +55,8 @@ const base = (im) => im.original.split('/').pop().replace(/\.[a-z]+$/i, '');
 // original (sin recortes). Nombres = archivo original sin extensión.
 const moodboards = {
   'champagne-pages': [
-    ['champagne-pages-identidad-07', 'champagne-pages-identidad-03'],
-    ['champagne-pages-identidad-01', 'champagne-pages-identidad-05'],
-    ['champagne-pages-identidad-06', 'champagne-pages-identidad-04'],
+    ['champagne-pages-identidad-07', 'champagne-pages-identidad-01'],
+    ['champagne-pages-identidad-03', 'champagne-pages-identidad-05', 'champagne-pages-identidad-06'],
   ],
 };
 
