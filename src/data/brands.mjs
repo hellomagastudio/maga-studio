@@ -34,7 +34,7 @@ export const others = [
 ];
 
 // Portada de las destacadas: número de imagen dentro de la carpeta (1 = primera, en orden alfabético).
-const covers = { 'bare-skin': 4, aire: 2, 'champagne-pages': 3, ouro: 3 };
+const covers = { 'bare-skin': 4, aire: 2, 'champagne-pages': 2, ouro: 3 };
 
 // Todo lo que no está en estas dos listas no se publica (sus archivos siguen en originales/).
 const published = new Set([...featuredOrder, ...others.map((o) => o.slug)]);

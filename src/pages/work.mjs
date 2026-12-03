@@ -127,9 +127,12 @@ export function caseStudy(ctx, b) {
   const category = pick(b.category);
   const text = (pick(b.text) || []).filter(Boolean);
   // Galería: todas en 4:3 en cuadrícula pareja; las muy verticales van completas, aparte.
+  // Las verticales moderadas (fotos 4:5 o 3:4) van en pareja, en vertical, para no recortarlas a 4:3.
   const isTall = (im) => im.h / im.w > 1.6;
+  const isPortrait = (im) => im.h / im.w > 1.1 && !isTall(im);
   const ordered = [b.cover, ...b.images.filter((im) => im.id !== b.cover.id)];
-  const grid = ordered.filter((im) => !isTall(im));
+  const grid = ordered.filter((im) => !isTall(im) && !isPortrait(im));
+  const portraits = ordered.filter(isPortrait);
   const tall = ordered.filter(isTall);
   const figure = (im, cls) => `<figure class="${cls} reveal">
       <button class="zoomable" type="button" data-lightbox aria-label="${t('Ampliar imagen', 'Enlarge image')}">${img(ctx, 'pf/' + im.id, { alt: `${b.name}` })}</button>
@@ -149,7 +152,8 @@ export function caseStudy(ctx, b) {
   </header>
   <section class="band band--cream case-body" aria-label="${t('Galería', 'Gallery')}">
     <div class="container">
-      <div class="case-grid">${grid.map((im) => figure(im, 'case-fig')).join('')}</div>
+      <div class="case-grid${portraits.length && grid.length % 2 ? ' case-grid--wide-last' : ''}">${grid.map((im) => figure(im, 'case-fig')).join('')}</div>
+      ${portraits.length ? `<div class="case-pair">${portraits.map((im) => figure(im, 'case-fig')).join('')}</div>` : ''}
       ${tall.length ? `<div class="case-tall">${tall.map((im) => figure(im, 'case-fig case-fig--tall')).join('')}</div>` : ''}
     </div>
   </section>

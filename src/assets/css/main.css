@@ -919,3 +919,12 @@ html { scroll-behavior: smooth; }
 .product__media { border-radius: 18px; overflow: hidden; }
 /* Filtros de la tienda: las tarjetas filtradas se ocultan (prevalece sobre display:flex de la cuadrícula) */
 .shop-grid > .product[hidden] { display: none; }
+
+/* Caso: fotos verticales en pareja (sin recortarlas a 4:3) */
+.case-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.5rem); margin-top: clamp(1rem, 2vw, 1.5rem); }
+.case-pair .case-fig .zoomable { display: block; width: 100%; }
+.case-pair .case-fig img { display: block; width: 100%; aspect-ratio: 4 / 5; height: auto; object-fit: cover; }
+@media (max-width: 760px) { .case-pair { grid-template-columns: 1fr; } }
+/* Si después vienen las verticales y la cuadrícula queda impar, la última horizontal ocupa todo el ancho (sin hueco) */
+.case-grid--wide-last .case-fig:last-child { grid-column: 1 / -1; }
+.case-grid--wide-last .case-fig:last-child img { aspect-ratio: 16 / 9; }
