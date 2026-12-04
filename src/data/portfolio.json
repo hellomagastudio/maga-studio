@@ -590,6 +590,22 @@
      "file": "champagne-pages-06.jpg",
      "kind": "branding",
      "original": "01-marcas/14-champagne-pages/champagne-pages-identidad-08.jpg"
+    },
+    {
+     "id": "champagne-pages-07",
+     "w": 1598,
+     "h": 2000,
+     "file": "champagne-pages-07.webp",
+     "kind": "branding",
+     "original": "01-marcas/14-champagne-pages/champagne-pages-identidad-09.webp"
+    },
+    {
+     "id": "champagne-pages-08",
+     "w": 1600,
+     "h": 2000,
+     "file": "champagne-pages-08.webp",
+     "kind": "branding",
+     "original": "01-marcas/14-champagne-pages/champagne-pages-identidad-10.webp"
     }
    ]
   },
