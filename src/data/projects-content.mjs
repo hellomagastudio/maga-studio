@@ -9,8 +9,14 @@ export const content = {
     category: { es: 'Papelería y planners', en: 'Stationery & planners' },
     line: { es: '', en: '' },
     text: {
-      es: ['Agendas y diarios digitales para el bienestar y la productividad intencional. Una identidad editorial, serena y sofisticada: tipografía serif con detalles caligráficos, paleta de cinco colores y un monograma «CP» como sello.'],
-      en: ['Digital planners and journals for wellbeing and intentional productivity. An editorial, calm and sophisticated identity: a serif typeface with calligraphic details, a five-colour palette and a “CP” monogram as its seal.'],
+      es: [
+        'Champagne Pages crea planificadores para organizar metas, rutinas y hábitos con calma e intención. La marca invita a avanzar al propio ritmo y celebrar los pequeños logros.',
+        'Desarrollamos una propuesta de identidad visual con un logotipo tipográfico refinado y minimalista y un monograma pensado para formatos pequeños. También diseñamos las portadas de sus planners físicos y digitales, los stickers, el packaging y el calendario de escritorio.',
+      ],
+      en: [
+        'Champagne Pages creates planners for organising goals, routines and habits with calm and intention. The brand invites people to move forward at their own pace and celebrate the small wins.',
+        'We developed a visual identity proposal with a refined, minimalist wordmark and a monogram designed for small formats. We also designed the covers of its printed and digital planners, the stickers, the packaging and the desk calendar.',
+      ],
     },
   },
   ouro: {

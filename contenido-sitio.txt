@@ -13,7 +13,9 @@ nicho: Papelería y planners
 linea_tarjeta:
 descripcion:
 ---
-Agendas y diarios digitales para el bienestar y la productividad intencional. Una identidad editorial, serena y sofisticada: tipografía serif con detalles caligráficos, paleta de cinco colores y un monograma «CP» como sello.
+Champagne Pages crea planificadores para organizar metas, rutinas y hábitos con calma e intención. La marca invita a avanzar al propio ritmo y celebrar los pequeños logros.
+
+Desarrollamos una propuesta de identidad visual con un logotipo tipográfico refinado y minimalista y un monograma pensado para formatos pequeños. También diseñamos las portadas de sus planners físicos y digitales, los stickers, el packaging y el calendario de escritorio.
 ---
 
 [MARCA]
