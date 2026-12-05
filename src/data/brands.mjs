@@ -59,7 +59,7 @@ const moodboards = {
     [{ name: 'champagne-pages-identidad-07', zoom: 1.6 }, 'champagne-pages-identidad-14'],
     [{ name: 'champagne-pages-identidad-08', ratio: 21 / 9 }],
     ['champagne-pages-identidad-05', 'champagne-pages-identidad-06', 'champagne-pages-identidad-13'],
-    ['champagne-pages-identidad-11', 'champagne-pages-identidad-10', 'champagne-pages-identidad-15'],
+    ['champagne-pages-identidad-11', 'champagne-pages-identidad-16', 'champagne-pages-identidad-15'],
   ],
 };
 
