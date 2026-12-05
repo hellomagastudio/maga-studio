@@ -589,7 +589,7 @@
      "h": 1350,
      "file": "champagne-pages-06.webp",
      "kind": "branding",
-     "original": "01-marcas/14-champagne-pages/champagne-pages-identidad-11.webp"
+     "original": "01-marcas/14-champagne-pages/champagne-pages-identidad-13.webp"
     },
     {
      "id": "champagne-pages-07",
@@ -597,23 +597,23 @@
      "h": 1350,
      "file": "champagne-pages-07.webp",
      "kind": "branding",
-     "original": "01-marcas/14-champagne-pages/champagne-pages-identidad-13.webp"
-    },
-    {
-     "id": "champagne-pages-08",
-     "w": 1080,
-     "h": 1350,
-     "file": "champagne-pages-08.webp",
-     "kind": "branding",
      "original": "01-marcas/14-champagne-pages/champagne-pages-identidad-14.webp"
     },
     {
-     "id": "champagne-pages-09",
+     "id": "champagne-pages-08",
      "w": 880,
      "h": 1168,
-     "file": "champagne-pages-09.webp",
+     "file": "champagne-pages-08.webp",
      "kind": "branding",
      "original": "01-marcas/14-champagne-pages/champagne-pages-identidad-15.webp"
+    },
+    {
+     "id": "champagne-pages-09",
+     "w": 1497,
+     "h": 2000,
+     "file": "champagne-pages-09.webp",
+     "kind": "branding",
+     "original": "01-marcas/14-champagne-pages/champagne-pages-identidad-16.webp"
     },
     {
      "id": "champagne-pages-10",
@@ -621,7 +621,7 @@
      "h": 2000,
      "file": "champagne-pages-10.webp",
      "kind": "branding",
-     "original": "01-marcas/14-champagne-pages/champagne-pages-identidad-16.webp"
+     "original": "01-marcas/14-champagne-pages/champagne-pages-identidad-17.webp"
     }
    ]
   },
