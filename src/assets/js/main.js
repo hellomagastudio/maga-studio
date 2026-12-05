@@ -120,9 +120,10 @@
   const cursor = $('.cursor');
   if (cursor && finePointer && !reduced) {
     let x = -100, y = -100, cx = -100, cy = -100, raf = 0;
+    document.documentElement.classList.add('has-star-cursor'); // oculta la flecha del sistema: el puntero es solo la estrella
     const loop = () => {
-      cx += (x - cx) * 0.18; cy += (y - cy) * 0.18;
-      cursor.style.transform = `translate3d(${cx + 14}px, ${cy + 14}px, 0)`;
+      cx += (x - cx) * 0.5; cy += (y - cy) * 0.5;
+      cursor.style.transform = `translate3d(${cx - 11}px, ${cy - 11}px, 0)`;
       raf = Math.abs(x - cx) + Math.abs(y - cy) > 0.3 ? requestAnimationFrame(loop) : 0;
     };
     window.addEventListener('mousemove', (e) => {
@@ -298,13 +299,37 @@
   const dialog = $('[data-lightbox-dialog]');
   if (dialog && typeof dialog.showModal === 'function') {
     const big = $('[data-lightbox-img]', dialog);
-    let opener;
-    $$('[data-lightbox]').forEach((btn) => btn.addEventListener('click', () => {
-      const im = $('img', btn);
-      opener = btn;
-      big.srcset = im.srcset; big.sizes = '92vw'; big.src = im.currentSrc || im.src; big.alt = im.alt;
+    const count = $('[data-lightbox-count]', dialog);
+    const items = $$('[data-lightbox]');
+    let opener, current = 0;
+    // Muestra la imagen n (en el orden de la galería); las flechas dan la vuelta al llegar al final.
+    const show = (n) => {
+      current = (n + items.length) % items.length;
+      const im = $('img', items[current]);
+      big.removeAttribute('srcset'); big.src = im.currentSrc || im.src; big.alt = im.alt;
+      if (count) count.textContent = items.length > 1 ? `${current + 1} / ${items.length}` : '';
+    };
+    dialog.classList.toggle('is-single', items.length < 2);
+    items.forEach((btn, k) => btn.addEventListener('click', () => {
+      opener = btn; show(k);
       dialog.showModal();
+      // El visor queda por encima de toda la página: la estrella entra con él para seguir siendo el puntero
+      const star = $('.cursor'); if (star) dialog.append(star);
     }));
+    dialog.addEventListener('close', () => { const star = $('.cursor', dialog); if (star) document.body.append(star); });
+    $('[data-lightbox-prev]', dialog)?.addEventListener('click', () => show(current - 1));
+    $('[data-lightbox-next]', dialog)?.addEventListener('click', () => show(current + 1));
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); show(current - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); show(current + 1); }
+    });
+    // Celular: deslizar a la izquierda o a la derecha
+    let sx = 0, sy = 0;
+    dialog.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    dialog.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(current + (dx < 0 ? 1 : -1));
+    }, { passive: true });
     $('[data-lightbox-close]', dialog).addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
     dialog.addEventListener('close', () => opener?.focus());

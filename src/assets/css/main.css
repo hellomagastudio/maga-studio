@@ -939,3 +939,19 @@ html { scroll-behavior: smooth; }
 .case-mood .case-fig--crop img { aspect-ratio: var(--r); object-fit: cover; }
 .case-mood .case-fig--zoom img { transform: scale(var(--z)); }
 .case-mood .case-fig--zoom .zoomable:hover img { transform: scale(calc(var(--z) * 1.015)); }
+
+/* Puntero: solo la estrella (la flecha del sistema se oculta cuando el cursor estrella está activo) */
+.has-star-cursor, .has-star-cursor * { cursor: none !important; }
+
+/* Lightbox: pasar a la imagen anterior o siguiente */
+.lightbox__nav { position: absolute; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border: 1px solid var(--line); border-radius: 999px; color: var(--cream); transition: background 0.3s, color 0.3s; }
+.lightbox__nav:hover, .lightbox__nav:focus-visible { background: var(--lila); color: var(--dark); }
+.lightbox__nav--prev { left: 1.25rem; }
+.lightbox__nav--next { right: 1.25rem; }
+.lightbox__arrow--prev { transform: rotate(180deg); }
+.lightbox__count { position: absolute; bottom: 1.25rem; left: 50%; translate: -50% 0; font: 500 var(--fs-label)/1 var(--sans); letter-spacing: 0.12em; }
+.lightbox.is-single .lightbox__nav { display: none; }
+@media (max-width: 760px) {
+  .lightbox__nav { top: auto; bottom: 1rem; translate: none; }
+  .lightbox__count { bottom: 2.1rem; }
+}

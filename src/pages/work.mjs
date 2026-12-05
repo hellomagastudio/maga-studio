@@ -8,6 +8,9 @@ const lightbox = (ctx) => `
 <dialog class="lightbox" data-lightbox-dialog aria-label="${ctx.t('Imagen ampliada', 'Enlarged image')}">
   <button type="button" class="lightbox__close" data-lightbox-close>${ctx.t('Cerrar', 'Close')} ✕</button>
   <img alt="" data-lightbox-img>
+  <button type="button" class="lightbox__nav lightbox__nav--prev" data-lightbox-prev aria-label="${ctx.t('Imagen anterior', 'Previous image')}">${arrow('arrow lightbox__arrow--prev')}</button>
+  <button type="button" class="lightbox__nav lightbox__nav--next" data-lightbox-next aria-label="${ctx.t('Imagen siguiente', 'Next image')}">${arrow()}</button>
+  <p class="lightbox__count" data-lightbox-count aria-live="polite"></p>
 </dialog>`;
 
 const crumbs = (ctx, name, slug) => ({
