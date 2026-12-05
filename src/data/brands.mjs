@@ -34,7 +34,7 @@ export const others = [
 ];
 
 // Portada de las destacadas: número de imagen dentro de la carpeta (1 = primera, en orden alfabético).
-const covers = { 'bare-skin': 4, aire: 2, 'champagne-pages': 2, ouro: 3 };
+const covers = { 'bare-skin': 4, aire: 2, 'champagne-pages': 1, ouro: 3 };
 
 // Todo lo que no está en estas dos listas no se publica (sus archivos siguen en originales/).
 const published = new Set([...featuredOrder, ...others.map((o) => o.slug)]);
@@ -56,9 +56,9 @@ const base = (im) => im.original.split('/').pop().replace(/\.[a-z]+$/i, '');
 // en otro formato y { name, zoom } la acerca desde el centro (recortes solo en pantalla: el archivo se publica completo).
 const moodboards = {
   'champagne-pages': [
-    [{ name: 'champagne-pages-identidad-07', zoom: 1.6 }, 'champagne-pages-identidad-01'],
+    [{ name: 'champagne-pages-identidad-07', zoom: 1.6 }, 'champagne-pages-identidad-13'],
     [{ name: 'champagne-pages-identidad-08', ratio: 21 / 9 }],
-    ['champagne-pages-identidad-05', 'champagne-pages-identidad-06'],
+    ['champagne-pages-identidad-05', 'champagne-pages-identidad-14', 'champagne-pages-identidad-06'],
     ['champagne-pages-identidad-11', 'champagne-pages-identidad-10', 'champagne-pages-identidad-12'],
   ],
 };
