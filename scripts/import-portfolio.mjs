@@ -14,7 +14,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = join(root, 'originales/maga-portafolio');
 
 const KIND = { identidad: 'branding', empaque: 'packaging', papeleria: 'papeleria', digital: 'digital', redes: 'redes' };
-const isImg = (f) => /\.(webp|jpe?g|png)$/i.test(f);
+const isImg = (f) => /\.(webp|jpe?g|png|gif)$/i.test(f); // gif: animaciones (se publican tal cual)
 
 async function size(file) {
   const { stdout } = await run('identify', ['-ping', '-format', '%w %h', file + '[0]']);

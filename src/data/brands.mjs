@@ -56,7 +56,7 @@ const base = (im) => im.original.split('/').pop().replace(/\.[a-z]+$/i, '');
 // en otro formato y { name, zoom } la acerca desde el centro (recortes solo en pantalla: el archivo se publica completo).
 const moodboards = {
   'champagne-pages': [
-    [{ name: 'champagne-pages-identidad-07', zoom: 1.6 }, 'champagne-pages-identidad-14'],
+    [{ name: 'champagne-pages-identidad-18', zoom: 1.4 }, 'champagne-pages-identidad-14'],
     [{ name: 'champagne-pages-identidad-08', ratio: 21 / 9 }],
     ['champagne-pages-identidad-05', 'champagne-pages-identidad-06', 'champagne-pages-identidad-13'],
     ['champagne-pages-identidad-17', 'champagne-pages-identidad-16', 'champagne-pages-identidad-15'],
