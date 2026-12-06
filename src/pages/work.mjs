@@ -138,7 +138,7 @@ export function caseStudy(ctx, b) {
   const portraits = ordered.filter(isPortrait);
   const tall = ordered.filter(isTall);
   const figure = (im, cls) => `<figure class="${cls} reveal">
-      <button class="zoomable" type="button" data-lightbox aria-label="${t('Ampliar imagen', 'Enlarge image')}">${img(ctx, 'pf/' + im.id, { alt: `${b.name}` })}</button>
+      <button class="zoomable" type="button" data-lightbox aria-label="${t('Ampliar imagen', 'Enlarge image')}">${img(ctx, 'pf/' + im.id, { alt: im.alt ? pick(im.alt) : b.name })}</button>
     </figure>`;
   const body = `
 <article class="case">

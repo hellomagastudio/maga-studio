@@ -63,6 +63,19 @@ const moodboards = {
   ],
 };
 
+// Texto alternativo de cada imagen (SEO y accesibilidad). Sin texto, la imagen usa el nombre de la marca.
+const alts = {
+  'champagne-pages-identidad-18': { es: 'Monograma CP de Champagne Pages en letras caligráficas color vino dentro de un marco ovalado, sobre fondo azul claro.', en: 'CP monogram logo in burgundy calligraphic letters inside an oval frame on a light blue background.' },
+  'champagne-pages-identidad-14': { es: 'Dos planners de espiral sobre una base color vino: uno azul claro con lunares vino y otro con rayas vino y rosa y el monograma CP, junto a clips, tijeras y café.', en: 'Two spiral planners on a burgundy desk mat: one light blue with burgundy polka dots, one with burgundy and pink stripes and a CP monogram, with paper clips, scissors and coffee.' },
+  'champagne-pages-identidad-08': { es: 'Logotipo de Champagne Pages en letras serif azul claro con detalles caligráficos sobre fondo vino.', en: 'Champagne Pages wordmark logo in light blue serif letters with calligraphic details on a burgundy background.' },
+  'champagne-pages-identidad-05': { es: 'Mujer sonriente sosteniendo dos cuadernos de Champagne Pages: un Daily Planner con rayas vino y rosa y un Manifestation Journal azul claro.', en: 'Smiling woman holding two journals: a burgundy and pink striped Daily Planner and a light blue Manifestation Journal by Champagne Pages.' },
+  'champagne-pages-identidad-06': { es: 'Mano colocando una tarjeta de calendario de escritorio de enero de 2026 con forma de arco, monograma CP y borde a cuadros vino y azul, sobre una base de madera.', en: 'Hand placing a desk calendar card for January 2026 with an arch design, CP monogram and burgundy and blue checkered border on a wooden stand.' },
+  'champagne-pages-identidad-13': { es: 'iPad con la portada del planner digital «weekly» con rayas a cuadros vino, rosa y crema, junto a un tubo rosa y un lápiz azul claro.', en: 'iPad showing a "weekly" digital planner cover with burgundy, pink and cream checkered stripes, next to a pink lip tube and a light blue stylus.' },
+  'champagne-pages-identidad-17': { es: 'Stickers de planner rosa, verde, vino y azul claro con frases como «Happy Bday», «To Do», «Slow down» y «Time to pop the champagne» sobre fondo de rayas rosa y vino.', en: 'Pink, green, burgundy and light blue planner stickers with phrases like "Happy Bday", "To Do", "Slow down" and "Time to pop the champagne" on a pink and burgundy striped background.' },
+  'champagne-pages-identidad-16': { es: 'Primer plano de una plancha de stickers de Champagne Pages con encabezado vino y stickers rosa, azul y verde como «Me time», «Day off», «Self care» y «Note to self».', en: 'Close-up of a Champagne Pages sticker sheet with a burgundy header and pink, blue and green planner stickers such as "Me time", "Day off", "Self care" and "Note to self".' },
+  'champagne-pages-identidad-15': { es: 'Caja de envío color vino abierta con papel de seda azul claro de lunares vino, cerrado con un sticker redondo con el monograma CP.', en: 'Open burgundy mailer box with light blue polka-dot tissue paper sealed with a round burgundy sticker showing the CP monogram.' },
+};
+
 const empty = { category: { es: '', en: '' }, line: { es: '', en: '' }, text: { es: [], en: [] } };
 
 export const featured = featuredOrder.map((slug) => {
@@ -72,7 +85,7 @@ export const featured = featuredOrder.map((slug) => {
     const { name, ratio, zoom } = typeof entry === 'string' ? { name: entry } : entry;
     const im = b.images.find((x) => base(x) === name);
     if (!im) throw new Error(`moodboard ${slug}: no existe la imagen ${name}`);
-    return { ...im, ratio, zoom };
+    return { ...im, ratio, zoom, alt: alts[name] };
   }));
   return { ...b, cover, images: b.images, mood, focus: '50% 50%', page: true, ...(content[slug] || empty) };
 });
